@@ -29,10 +29,10 @@ We use Claude, Codex and Gemini as agents and will compare them.
 | ID | Date | Question | Result | Report |
 |---|---|---|---|---|
 | M00 | 2026-11-14 | Does MotionBricks run correctly on this laptop's processor, and can a motion start from one pose? | Yes: 0.18 s per generation, verified on 6 real recordings. One start pose works when standing still. Feet slide, and walking needs moving targets | [M00](experiments/M00-motionbricks-cpu.md) |
+| M01 | 2026-11-14 | Do the iTHOR kitchen, the SOMA-X body and a light renderer work together, and what should the agents know about the kitchen? | Yes: SOMA-X shares MotionBricks' skeleton (fitted to 0.75 cm), 0.08 s per video frame, a scene summary finds the egg in the fridge. Upright, the egg and bowl are out of reach: key poses need bending and object-dependent standing spots | [M01](experiments/M01-body-in-kitchen.md) |
 
 Planned:
 
-- **M01**: the SOMA-X body standing in the iTHOR kitchen, rendered.
 - **M02**: walking across the kitchen around furniture, with foot locking.
 - **M03**: picking up one egg and putting it into the pan, with no agents.
 - **M04**: all agent stages on the whole egg task.

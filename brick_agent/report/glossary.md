@@ -30,4 +30,12 @@
 
 **Foot sliding.** A planted foot moving along the floor. Real planted feet hardly move; sliding is a typical flaw of generated motion.
 
+**Absolute pose (SOMA-X).** SOMA-X's mode in which each joint rotation is given directly in the joint's own frame, as in a BVH file. In this mode MotionBricks' poses move the SOMA-X body without conversion.
+
+**Bone-length fit.** Changing SOMA-X's overall size and its 60 limb and finger lengths so its skeleton matches the skeleton MotionBricks' motion was made for.
+
+**Scene summary.** A file listing every object of a room with its position, size and what holds it ("on", "inside", "behind" a door that has to be opened first). It is what the agents know about the kitchen.
+
+**Clearance.** The smallest distance between the body surface and the furniture.
+
 **iTHOR, FloorPlan1.** iTHOR is a set of 120 single-room 3D scenes from the AI2-THOR project. FloorPlan1 is a kitchen. We use the Habitat version (`hssd/ai2thor-hab`), which stores the rooms as plain 3D files.

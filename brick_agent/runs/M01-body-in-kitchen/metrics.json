@@ -1,0 +1,225 @@
+{
+  "scene_load_seconds": 0.17,
+  "scene": {
+    "objects": 85,
+    "floor_x_range": [
+      -2.43,
+      2.4
+    ],
+    "floor_z_range": [
+      -2.9,
+      2.5
+    ],
+    "task_objects": {
+      "Fridge_1": {
+        "center": [
+          2.016,
+          0.973,
+          1.08
+        ],
+        "size": [
+          0.722,
+          1.963,
+          1.001
+        ]
+      },
+      "Egg_1": {
+        "center": [
+          2.038,
+          0.813,
+          1.244
+        ],
+        "size": [
+          0.059,
+          0.058,
+          0.074
+        ],
+        "inside": "Fridge_1",
+        "behind": "Fridge_1 door"
+      },
+      "Pan_22": {
+        "center": [
+          -0.721,
+          0.918,
+          -2.489
+        ],
+        "size": [
+          0.244,
+          0.036,
+          0.409
+        ],
+        "on": "StandardCounterHeightWidth"
+      },
+      "Stove": {
+        "center": [
+          0.25,
+          0.467,
+          -2.433
+        ],
+        "size": [
+          0.85,
+          0.934,
+          0.684
+        ]
+      },
+      "Plate_1": {
+        "center": [
+          -0.956,
+          1.655,
+          -2.606
+        ],
+        "size": [
+          0.209,
+          0.015,
+          0.209
+        ],
+        "on": "UpperCabinets",
+        "inside": "UpperCabinets",
+        "behind": "Cabinet_b69a8cbf"
+      },
+      "StoveKnob_39559252": {
+        "center": [
+          0.022,
+          0.886,
+          -2.183
+        ],
+        "size": [
+          0.073,
+          0.061,
+          0.061
+        ],
+        "on": "Stove"
+      },
+      "Spatula_1": {
+        "center": [
+          -0.41,
+          0.908,
+          -2.405
+        ],
+        "size": [
+          0.11,
+          0.015,
+          0.292
+        ],
+        "on": "StandardCounterHeightWidth"
+      }
+    },
+    "sizes_m": {
+      "counter_top_height": 0.9,
+      "island_top_height": 1.1,
+      "fridge_height": 1.963,
+      "door_height": 2.0,
+      "room_height": 2.5
+    }
+  },
+  "body_load_and_fit_seconds": 17.58,
+  "body_fit": {
+    "global_scale": 1.0289,
+    "limb_scale_range": [
+      0.892,
+      1.15
+    ],
+    "joint_difference_before_cm": {
+      "median": 3.69,
+      "max": 5.99
+    },
+    "joint_difference_after_cm": {
+      "median": 0.75,
+      "max": 1.85,
+      "worst_joint": "RightToeEnd"
+    }
+  },
+  "spots": {
+    "fridge": {
+      "hips_xz": [
+        1.255,
+        1.08
+      ],
+      "facing_deg": 90,
+      "clearance_to_furniture_cm": 22.0,
+      "closest_object": "Fridge_1",
+      "body_height_m": 1.751,
+      "lowest_point_cm": -1.04,
+      "reach_target": "Egg_1",
+      "nearer_shoulder": "Right",
+      "shoulder_to_target_m": 0.951,
+      "arm_length_to_fingertip_m": 0.739,
+      "within_reach": false,
+      "closest_upright_step_m": 0.19,
+      "shoulder_to_target_after_step_m": 0.806,
+      "reachable_upright_after_step": false
+    },
+    "stove": {
+      "hips_xz": [
+        0.25,
+        -1.691
+      ],
+      "facing_deg": 180,
+      "clearance_to_furniture_cm": 26.9,
+      "closest_object": "Stove",
+      "body_height_m": 1.751,
+      "lowest_point_cm": -1.04,
+      "reach_target": "StoveKnob_39559252",
+      "nearer_shoulder": "Left",
+      "shoulder_to_target_m": 0.695,
+      "arm_length_to_fingertip_m": 0.734,
+      "within_reach": true,
+      "closest_upright_step_m": 0.239,
+      "shoulder_to_target_after_step_m": 0.56,
+      "reachable_upright_after_step": true
+    },
+    "pan": {
+      "hips_xz": [
+        -0.721,
+        -1.691
+      ],
+      "facing_deg": 180,
+      "clearance_to_furniture_cm": 31.0,
+      "closest_object": "Drawer_814ccbab",
+      "body_height_m": 1.751,
+      "lowest_point_cm": -1.04,
+      "reach_target": "Pan_22",
+      "nearer_shoulder": "Right",
+      "shoulder_to_target_m": 0.921,
+      "arm_length_to_fingertip_m": 0.739,
+      "within_reach": false,
+      "closest_upright_step_m": 0.28,
+      "shoulder_to_target_after_step_m": 0.699,
+      "reachable_upright_after_step": true
+    },
+    "island": {
+      "hips_xz": [
+        1.022,
+        0.0
+      ],
+      "facing_deg": -90,
+      "clearance_to_furniture_cm": 22.6,
+      "closest_object": "StandardIslandHeight",
+      "body_height_m": 1.751,
+      "lowest_point_cm": -1.04,
+      "reach_target": "Bowl_1",
+      "nearer_shoulder": "Right",
+      "shoulder_to_target_m": 1.426,
+      "arm_length_to_fingertip_m": 0.739,
+      "within_reach": false,
+      "closest_upright_step_m": 0.196,
+      "shoulder_to_target_after_step_m": 1.253,
+      "reachable_upright_after_step": false
+    }
+  },
+  "render_times": {
+    "still_corner_door_s": 4.27,
+    "still_corner_shelf_s": 0.85,
+    "still_top_s": 0.83,
+    "video_seconds_per_frame": 0.078
+  },
+  "checks": {
+    "every task object found with a holder (on/inside)": true,
+    "egg is inside the fridge": true,
+    "counter top 0.85-0.95 m and fridge 1.6-2.0 m high": true,
+    "body fits MotionBricks skeleton within 1 cm (median joint)": true,
+    "every standing spot clear of furniture by at least 2 cm": true,
+    "body 1.6-1.9 m tall": true
+  },
+  "total_seconds": 40.8
+}
