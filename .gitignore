@@ -20,3 +20,6 @@ transcript.jsonl
 # Working files of a session
 .preview_count
 stderr.txt
+
+# Downloaded datasets (iTHOR scenes from hssd/ai2thor-hab): kept local, re-download with the script
+data/

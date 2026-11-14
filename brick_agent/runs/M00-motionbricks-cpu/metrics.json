@@ -1,0 +1,250 @@
+{
+  "machine": {
+    "cpu": "Intel64 Family 6 Model 142 Stepping 10, GenuineIntel",
+    "python": "3.12.10"
+  },
+  "model_load_seconds": 5.28,
+  "seconds_per_generation": {
+    "median": 0.181,
+    "max": 0.194
+  },
+  "A_fill_in_real_clips": {
+    "walk": {
+      "clip": "locomotion/bs_1d_linear/Neutral_walk_forward_002__A057.bvh",
+      "context_ends_s": 2.0,
+      "hips_travel_m": 2.04,
+      "raw_start_gap_cm": 1.66,
+      "raw_end_gap_cm": 2.49,
+      "corrected_gaps_cm": [
+        0.0,
+        0.0
+      ],
+      "mean_joint_error_vs_recording_cm": 1.77,
+      "same_for_plain_interpolation_cm": 11.46
+    },
+    "jog": {
+      "clip": "locomotion/bs_1d_linear/neutral_jog_ff_180_R_001__A534.bvh",
+      "context_ends_s": 2.0,
+      "hips_travel_m": 2.58,
+      "raw_start_gap_cm": 1.86,
+      "raw_end_gap_cm": 1.77,
+      "corrected_gaps_cm": [
+        0.0,
+        0.0
+      ],
+      "mean_joint_error_vs_recording_cm": 2.66,
+      "same_for_plain_interpolation_cm": 10.16
+    },
+    "crouch walk": {
+      "clip": "locomotion/bs_2d_directional_crouch/crouch_ff_loop_180_R_001__A196.bvh",
+      "context_ends_s": 2.0,
+      "hips_travel_m": 1.83,
+      "raw_start_gap_cm": 1.93,
+      "raw_end_gap_cm": 3.05,
+      "corrected_gaps_cm": [
+        0.0,
+        0.0
+      ],
+      "mean_joint_error_vs_recording_cm": 3.2,
+      "same_for_plain_interpolation_cm": 9.5
+    },
+    "idle": {
+      "clip": "locomotion/idle/idle_loop_001__A268.bvh",
+      "context_ends_s": 2.0,
+      "hips_travel_m": 0.0,
+      "raw_start_gap_cm": 1.36,
+      "raw_end_gap_cm": 1.46,
+      "corrected_gaps_cm": [
+        0.0,
+        0.0
+      ],
+      "mean_joint_error_vs_recording_cm": 1.44,
+      "same_for_plain_interpolation_cm": 0.4
+    },
+    "sit down": {
+      "clip": "sitting/sit_on_chair_start_R_001__A047.bvh",
+      "context_ends_s": 0.6,
+      "hips_travel_m": 0.26,
+      "raw_start_gap_cm": 1.62,
+      "raw_end_gap_cm": 2.34,
+      "corrected_gaps_cm": [
+        0.0,
+        0.0
+      ],
+      "mean_joint_error_vs_recording_cm": 4.01,
+      "same_for_plain_interpolation_cm": 8.97
+    },
+    "avoid obstacle": {
+      "clip": "avoidance/neutral_avoid_obstacle_bend_down_walk_ff_180_R_001__A543.bvh",
+      "context_ends_s": 1.0,
+      "hips_travel_m": 0.83,
+      "raw_start_gap_cm": 1.88,
+      "raw_end_gap_cm": 2.9,
+      "corrected_gaps_cm": [
+        0.0,
+        0.0
+      ],
+      "mean_joint_error_vs_recording_cm": 4.4,
+      "same_for_plain_interpolation_cm": 12.14
+    }
+  },
+  "B_bug_controls": {
+    "bug_left_right_swapped_start_gap_cm": 30.61,
+    "bug_6d_columns_swapped_start_gap_cm": 17.83,
+    "correct_encoding_start_gap_cm": 1.66
+  },
+  "C_one_pose_vs_four": {
+    "walk": {
+      "four_real_poses_error_cm": 1.77,
+      "one_pose_repeated_error_cm": 18.31
+    },
+    "idle": {
+      "four_real_poses_error_cm": 1.44,
+      "one_pose_repeated_error_cm": 1.43
+    }
+  },
+  "E_move_and_turn_input": {
+    "with_alignment_max_difference_cm": 0.0,
+    "control_without_alignment_max_difference_cm": 9.8561
+  },
+  "F_foot_slide_reference": {
+    "real_walk_planted_foot_speed_median_cmps": 1.66,
+    "real_walk_lowest_toe_joint_height_cm": 1.18,
+    "motionbricks_fill_in_planted_foot_speed_median_cmps": 5.92,
+    "motionbricks_fill_in_lowest_toe_joint_height_cm": 1.06
+  },
+  "D_walk_through_waypoints": {
+    "waypoints_xz_heading_deg": [
+      [
+        [
+          0.0,
+          2.0
+        ],
+        0
+      ],
+      [
+        [
+          1.8,
+          2.6
+        ],
+        90
+      ],
+      [
+        [
+          2.2,
+          0.6
+        ],
+        180
+      ],
+      [
+        [
+          0.0,
+          0.0
+        ],
+        -90
+      ]
+    ],
+    "D1_stop_and_go": {
+      "generations": 4,
+      "segments": [
+        [
+          1,
+          29,
+          9,
+          172.3
+        ],
+        [
+          30,
+          49,
+          14,
+          176.2
+        ],
+        [
+          79,
+          49,
+          14,
+          172.6
+        ],
+        [
+          128,
+          29,
+          9,
+          170.1
+        ]
+      ],
+      "compute_seconds": 0.69,
+      "seconds": 5.23,
+      "planted_foot_speed_median_cmps": 14.18,
+      "planted_foot_speed_p90_cmps": 38.64,
+      "lowest_toe_joint_height_cm": -3.56,
+      "fastest_joint_mps": 9.97,
+      "max_hips_ground_speed_mps": 4.31,
+      "hips_error_at_waypoints_cm": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "D2_continuous": {
+      "generations": 6,
+      "segments": [
+        [
+          1,
+          39,
+          14,
+          160.8
+        ],
+        [
+          40,
+          39,
+          14,
+          169.8
+        ],
+        [
+          79,
+          39,
+          14,
+          184.8
+        ],
+        [
+          118,
+          31,
+          12,
+          180.2
+        ],
+        [
+          149,
+          39,
+          14,
+          175.7
+        ],
+        [
+          188,
+          49,
+          14,
+          171.5
+        ]
+      ],
+      "compute_seconds": 1.05,
+      "final_hips_error_cm": 0.0,
+      "path_length_m": 8.22,
+      "seconds": 7.9,
+      "planted_foot_speed_median_cmps": 11.85,
+      "planted_foot_speed_p90_cmps": 24.76,
+      "lowest_toe_joint_height_cm": 0.47,
+      "fastest_joint_mps": 7.04,
+      "max_hips_ground_speed_mps": 2.23
+    }
+  },
+  "checks": {
+    "raw gaps under 5 cm on every clip": true,
+    "corrected gaps under 1 mm": true,
+    "bug controls at least 3x worse": true,
+    "moving and turning the input moves the output identically (under 0.01 cm)": true,
+    "starting from one repeated pose works when standing still (within 0.5 cm of four real poses)": true,
+    "generation under 0.5 s": true,
+    "D1 reaches every waypoint within 1 cm": true
+  },
+  "total_seconds": 308.8
+}
