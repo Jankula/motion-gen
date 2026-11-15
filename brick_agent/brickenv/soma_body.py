@@ -18,10 +18,13 @@ from .soma_skeleton import Skeleton, load_clip, CLIP_DIR, soma_skeleton
 
 SOMA_X_DATA = DATA / "soma-x"
 FIT_CLIP = "locomotion/bs_1d_linear/Neutral_walk_forward_002__A057.bvh"
+STAND_CLIP = "locomotion/idle/idle_loop_001__A268.bvh"
 
 
 class SomaBody:
-    def __init__(self, lod="low", skeleton: Skeleton | None = None):
+    def __init__(self, lod="low", skeleton: Skeleton | None = None, sole_lift=False):
+        """sole_lift: raise the surface so the soles of a person standing in a real recording touch
+        the floor (SOMA-X's soles lie about 1 cm lower than MotionBricks' foot joints; M01)."""
         import torch
         from soma import SOMALayer
 
@@ -37,6 +40,11 @@ class SomaBody:
             raise ValueError("SOMA-X joints differ from MotionBricks' skeleton")
         self.faces = self.layer.faces.cpu().numpy().astype(np.int64) if hasattr(self.layer, "faces") else None
         self.fit = self._fit_bone_lengths()
+        self.lift = 0.0
+        if sole_lift:
+            _, idle = load_clip(CLIP_DIR / STAND_CLIP)
+            p, q = idle.frames_at([1.0])
+            self.lift = -float(self.vertices(p, q)[0][:, 1].min())
 
     def _pose_torch(self, pos, quat):
         from scipy.spatial.transform import Rotation as R
@@ -82,4 +90,6 @@ class SomaBody:
         for i in range(0, len(aa), batch):
             o = self.layer.pose(aa[i:i + batch], transl=tr[i:i + batch], absolute_pose=True, apply_correctives=False)
             out.append(o["vertices"].numpy())
-        return np.concatenate(out).astype(np.float64)
+        v = np.concatenate(out).astype(np.float64)
+        v[..., 1] += self.lift
+        return v

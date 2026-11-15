@@ -1,6 +1,6 @@
 # Agentic long-horizon human motion in iTHOR scenes: experiment report
 
-*Last updated: 2026-11-14*
+*Last updated: 2026-11-15*
 
 ## What this project is about
 
@@ -22,7 +22,7 @@ Our reference is **DyCraft** (Tan et al., 2026, [arXiv 2610.40754](https://arxiv
 | Objects | code, from the state of each step | held objects move with the hand; placed objects stay put; doors turn on hinges |
 | Checking | code | penetration and floating (as defined by DyCraft), foot sliding, hand–object contact |
 
-We use Claude, Codex and Gemini as agents and will compare them.
+We use Claude, Codex and Gemini as agents and will compare them. The first agent runs use Codex with GPT-6.1 Sol at high reasoning effort.
 
 ## Experiments
 
@@ -30,10 +30,10 @@ We use Claude, Codex and Gemini as agents and will compare them.
 |---|---|---|---|---|
 | M00 | 2026-11-14 | Does MotionBricks run correctly on this laptop's processor, and can a motion start from one pose? | Yes: 0.18 s per generation, verified on 6 real recordings. One start pose works when standing still. Feet slide, and walking needs moving targets | [M00](experiments/M00-motionbricks-cpu.md) |
 | M01 | 2026-11-14 | Do the iTHOR kitchen, the SOMA-X body and a light renderer work together, and what should the agents know about the kitchen? | Yes: SOMA-X shares MotionBricks' skeleton (fitted to 0.75 cm), 0.08 s per video frame, a scene summary finds the egg in the fridge. Upright, the egg and bowl are out of reach: key poses need bending and object-dependent standing spots | [M01](experiments/M01-body-in-kitchen.md) |
+| M02 | 2026-11-15 | Can MotionBricks walk a person through the furnished kitchen without touching the furniture, stopping at working spots, with feet that do not slide? | Yes, when steered by a target kept 1.4 m ahead on a planned path (targets fixed in advance cut into the island). Foot locking: sliding 0.6 cm/s, penetration 3.3% of frames, floating 1.4%. 19.5 s of walking made in 4.3 s | [M02](experiments/M02-walk-kitchen.md) |
 
 Planned:
 
-- **M02**: walking across the kitchen around furniture, with foot locking.
 - **M03**: picking up one egg and putting it into the pan, with no agents.
 - **M04**: all agent stages on the whole egg task.
 - **M05**: comparison with DyCraft: time, cost, penetration and floating.

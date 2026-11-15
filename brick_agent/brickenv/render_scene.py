@@ -48,10 +48,12 @@ def standard_views(scene: Scene):
 
 
 class SceneRenderer:
-    def __init__(self, scene: Scene, faces=None, size=(960, 600), highlight=(), labels=True):
+    def __init__(self, scene: Scene, faces=None, size=(960, 600), highlight=(), labels=True, lines=()):
+        """lines: (points (N, 3), colour) polylines drawn on top, such as planned paths."""
         self.scene, self.faces, self.size = scene, faces, size
         self.highlight = set(highlight)
         self.labels = labels
+        self.lines = list(lines)
 
     def _build(self, view, body_verts):
         import pyvista as pv
@@ -82,11 +84,16 @@ class SceneRenderer:
         if label_pts:
             pl.add_point_labels(np.array(label_pts), label_txt, font_size=14, point_size=1, shape_opacity=0.7,
                                 text_color="#202020", shape_color="#ffffff", always_visible=True)
+        for pts, color in self.lines:
+            pl.add_mesh(pv.lines_from_points(np.asarray(pts, float)), color=color, line_width=4)
         body = None
         if body_verts is not None and self.faces is not None:
-            body = pv.PolyData.from_regular_faces(np.array(body_verts, float), self.faces)
-            body.point_data.active_normals = _vertex_normals(body.points, self.faces)
-            pl.add_mesh(body, color=BODY_COLOR, interpolation="phong", ambient=0.3, diffuse=0.7, specular=0.1)
+            bodies = [body_verts] if np.ndim(body_verts) == 2 else list(body_verts)
+            for k, bv in enumerate(bodies):
+                mesh = pv.PolyData.from_regular_faces(np.array(bv, float), self.faces)
+                mesh.point_data.active_normals = _vertex_normals(mesh.points, self.faces)
+                pl.add_mesh(mesh, color=BODY_COLOR, interpolation="phong", ambient=0.3, diffuse=0.7, specular=0.1)
+                body = mesh if k == 0 else body
         pl.add_light(pv.Light(position=(0.5, 6.0, 1.0), focal_point=(0, 0, 0), light_type="scene light", intensity=0.8))
         pl.add_light(pv.Light(light_type="headlight", intensity=0.4))
         pl.camera.position = view["position"]
@@ -101,6 +108,7 @@ class SceneRenderer:
         return pl, body
 
     def still(self, view, body_verts=None, path=None):
+        """body_verts: one body (V, 3), or several (K, V, 3) drawn together."""
         pl, _ = self._build(view, body_verts)
         img = pl.screenshot(return_img=True)
         pl.close()

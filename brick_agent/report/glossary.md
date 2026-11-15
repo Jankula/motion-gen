@@ -39,3 +39,17 @@
 **Clearance.** The smallest distance between the body surface and the furniture.
 
 **iTHOR, FloorPlan1.** iTHOR is a set of 120 single-room 3D scenes from the AI2-THOR project. FloorPlan1 is a kitchen. We use the Habitat version (`hssd/ai2thor-hab`), which stores the rooms as plain 3D files.
+
+**Floor map.** A grid of 2.5 cm cells over the floor, marking where furniture stands between ankle and head height. Paths and standing spots are found on it.
+
+**Path follower (steering).** Every 0.67 s we look where the person is, find that point on the planned path, and give MotionBricks a walking target 1.4 m further along the path. Targets fixed in advance made the person cut corners.
+
+**Standing spot.** Where the person stands to work at an object: the free floor point closest to it, squarely in front of the furniture.
+
+**Foot locking.** Holding a planted heel or toe still and on the floor, by bending hip and knee (and lowering the hips slightly when needed). It uses the foot contacts MotionBricks predicts.
+
+**Re-planting.** When MotionBricks keeps a foot "planted" while it moves it during a turn, the foot is planted anew every 4 cm: a small step, as people make when they turn.
+
+**Penetration rate (DyCraft).** The share of frames in which a moving body overlaps another body by at least 5 mm.
+
+**Floating rate (DyCraft).** The share of frames in which a moving body has no support within 5 mm.

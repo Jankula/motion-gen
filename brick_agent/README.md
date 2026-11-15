@@ -29,6 +29,7 @@ Each experiment has an ID such as `M00-motionbricks-cpu`, used for its folder `r
 ```powershell
 ..\walking\.venv\Scripts\python -m brickenv.m00_motionbricks_cpu     # M00: MotionBricks on the CPU (about 5 min)
 ..\walking\.venv\Scripts\python -m brickenv.m01_body_in_kitchen      # M01: SOMA-X body in the kitchen (about 40 s)
+..\walking\.venv\Scripts\python -m brickenv.m02_walk_kitchen         # M02: walking through the kitchen (about 6 min, --no-video: 3 min)
 ..\walking\.venv\Scripts\python -m brickenv.ithor_scene FloorPlan1   # print the scene summary the agents read
 ```
 
@@ -37,7 +38,9 @@ Each experiment has an ID such as `M00-motionbricks-cpu`, used for its folder `r
 ```
 brickenv/      quat.py (rotations), soma_skeleton.py (SOMA skeleton and clips), motionbricks_cpu.py (the engine),
                glb.py + ithor_scene.py (iTHOR rooms and their summary), soma_body.py (SOMA-X body),
-               render_skeleton.py (stick figures), render_scene.py (kitchen + body), m00_*.py, m01_*.py (experiments)
+               floor_plan.py (free floor, paths, standing spots), walk.py (steering MotionBricks along a path),
+               foot_lock.py (foot locking), contact_checks.py (penetration and floating, as DyCraft measures them),
+               render_skeleton.py (stick figures), render_scene.py (kitchen + body), m00_*.py ... m02_*.py (experiments)
 runs/          one folder per experiment: measurements, motions, videos (videos and pictures stay local)
 report/        the documentation: overview, glossary, one page per experiment
 ```

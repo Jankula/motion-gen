@@ -1,0 +1,32 @@
+Warp CUDA error: Failed to get function cuGetProcAddress
+Warp 1.19.0 initialized:
+   CUDA Toolkit 13.4, CUDA driver not available (NVRTC compilation available)
+   Devices:
+     "cpu"      : "Intel64 Family 6 Model 142 Stepping 10, GenuineIntel"
+   Kernel cache:
+     \\?\C:\Users\janku\AppData\Local\NVIDIA\warp\Cache\1.19.0
+Module soma.geometry.align_vectors_warp 652dec6 load on device 'cpu' took 6.50 ms  (cached)
+Module soma.geometry.lbs_warp f189fdb load on device 'cpu' took 1.51 ms  (cached)
+== walk straight off: MotionBricks 4.28 s, foot lock 0.186 s
+ before_foot_lock: {"seconds": 19.47, "generations": 20, "planted_foot_speed_median_cmps": 4.91, "planted_foot_speed_p90_cmps": 17.35, "lowest_toe_joint_height_cm": -0.02, "fastest_joint_mps": 5.42, "max_hips_ground_speed_mps": 1.7, "mean_walking_speed_mps": 1.01, "largest_distance_from_path_cm": [4.5, 6.3, 12.5, 32.0], "smallest_hips_clearance_m": 0.261}
+    contacts: {"penetration_rate": 0.101, "penetration_rate_furniture_and_walls": 0.0051, "penetration_rate_floor": 0.0959, "deepest_penetration_cm": 2.63, "frames_per_object": {"Floor": 56, "Drawer_8f754799": 3, "StandardCounterHeightWidth": 3, "Cabinet_67e9cbea": 2}, "floating_rate": 0.1729, "largest_support_gap_cm": 3.2, "lowest_body_point_cm": -1.45}
+ after_foot_lock: {"seconds": 19.47, "generations": 20, "planted_foot_speed_median_cmps": 0.62, "planted_foot_speed_p90_cmps": 10.64, "lowest_toe_joint_height_cm": 0.9, "fastest_joint_mps": 5.42, "max_hips_ground_speed_mps": 1.7, "mean_walking_speed_mps": 1.01, "largest_distance_from_path_cm": [4.5, 6.3, 12.5, 32.0], "smallest_hips_clearance_m": 0.261}
+    contacts: {"penetration_rate": 0.0325, "penetration_rate_furniture_and_walls": 0.0068, "penetration_rate_floor": 0.0257, "deepest_penetration_cm": 2.73, "frames_per_object": {"Floor": 15, "Drawer_8f754799": 4, "StandardCounterHeightWidth": 3, "Cabinet_67e9cbea": 2}, "floating_rate": 0.0137, "largest_support_gap_cm": 3.26, "lowest_body_point_cm": -1.06}
+ stops: [{"leg": "door to fridge", "hips_error_cm": 0.0, "heading_error_deg": 0.0, "hips_speed_on_arrival_mps": 0.035, "hips_speed_end_of_stop_mps": 0.014}, {"leg": "fridge to stove", "hips_error_cm": 0.0, "heading_error_deg": 0.0, "hips_speed_on_arrival_mps": 0.026, "hips_speed_end_of_stop_mps": 0.013}, {"leg": "stove to island end", "hips_error_cm": 0.0, "heading_error_deg": 0.0, "hips_speed_on_arrival_mps": 0.182, "hips_speed_end_of_stop_mps": 0.013}, {"leg": "island end to door", "hips_error_cm": 0.0, "heading_error_deg": 0.0, "hips_speed_on_arrival_mps": 0.032, "hips_speed_end_of_stop_mps": 0.032}]
+ lock: {"Left": {"planted_frames": 408, "heel_runs": 12, "toe_runs": 13, "heel_plantings_after_splitting": 22, "toe_plantings_after_splitting": 26, "largest_ankle_move_cm": 4.27, "median_ankle_move_when_planted_cm": 0.79, "frames_out_of_reach": 12, "largest_shortfall_cm": 0.11, "solved_ankle_error_max_mm": 0.0}, "Right": {"planted_frames": 404, "heel_runs": 14, "toe_runs": 14, "heel_plantings_after_splitting": 25, "toe_plantings_after_splitting": 24, "largest_ankle_move_cm": 2.79, "median_ankle_move_when_planted_cm": 0.65, "frames_out_of_reach": 7, "largest_shortfall_cm": 0.06, "solved_ankle_error_max_mm": 0.0}, "hips_lowered_frames": 437, "hips_lowered_max_cm": 2.29, "bone_length_change_max_mm": 0.0}
+== turn on the spot first: MotionBricks 5.06 s, foot lock 0.245 s
+ before_foot_lock: {"seconds": 25.17, "generations": 24, "planted_foot_speed_median_cmps": 8.25, "planted_foot_speed_p90_cmps": 22.59, "lowest_toe_joint_height_cm": -0.3, "fastest_joint_mps": 5.42, "max_hips_ground_speed_mps": 1.74, "mean_walking_speed_mps": 1.0, "largest_distance_from_path_cm": [4.5, 7.2, 5.7, 37.9], "smallest_hips_clearance_m": 0.3}
+    contacts: {"penetration_rate": 0.0834, "penetration_rate_furniture_and_walls": 0.057, "penetration_rate_floor": 0.0265, "deepest_penetration_cm": 3.48, "frames_per_object": {"StandardIslandHeight": 40, "Floor": 20, "DoorFrame": 3}, "floating_rate": 0.1735, "largest_support_gap_cm": 3.03, "lowest_body_point_cm": -1.52}
+ after_foot_lock: {"seconds": 25.17, "generations": 24, "planted_foot_speed_median_cmps": 0.82, "planted_foot_speed_p90_cmps": 31.47, "lowest_toe_joint_height_cm": 0.9, "fastest_joint_mps": 5.42, "max_hips_ground_speed_mps": 1.74, "mean_walking_speed_mps": 1.0, "largest_distance_from_path_cm": [4.5, 7.2, 5.7, 37.9], "smallest_hips_clearance_m": 0.3}
+    contacts: {"penetration_rate": 0.0702, "penetration_rate_furniture_and_walls": 0.057, "penetration_rate_floor": 0.0132, "deepest_penetration_cm": 3.48, "frames_per_object": {"StandardIslandHeight": 40, "Floor": 10, "DoorFrame": 3}, "floating_rate": 0.0066, "largest_support_gap_cm": 1.0, "lowest_body_point_cm": -0.97}
+ stops: [{"leg": "door to fridge", "hips_error_cm": 0.0, "heading_error_deg": 0.0, "hips_speed_on_arrival_mps": 0.035, "hips_speed_end_of_stop_mps": 0.014}, {"leg": "fridge to stove", "hips_error_cm": 0.0, "heading_error_deg": 0.0, "hips_speed_on_arrival_mps": 0.028, "hips_speed_end_of_stop_mps": 0.014}, {"leg": "stove to island end", "hips_error_cm": 0.0, "heading_error_deg": 0.0, "hips_speed_on_arrival_mps": 0.104, "hips_speed_end_of_stop_mps": 0.016}, {"leg": "island end to door", "hips_error_cm": 0.0, "heading_error_deg": 0.0, "hips_speed_on_arrival_mps": 0.027, "hips_speed_end_of_stop_mps": 0.027}]
+ lock: {"Left": {"planted_frames": 589, "heel_runs": 11, "toe_runs": 14, "heel_plantings_after_splitting": 43, "toe_plantings_after_splitting": 48, "largest_ankle_move_cm": 3.74, "median_ankle_move_when_planted_cm": 0.76, "frames_out_of_reach": 11, "largest_shortfall_cm": 0.11, "solved_ankle_error_max_mm": 0.0}, "Right": {"planted_frames": 576, "heel_runs": 13, "toe_runs": 13, "heel_plantings_after_splitting": 41, "toe_plantings_after_splitting": 47, "largest_ankle_move_cm": 2.97, "median_ankle_move_when_planted_cm": 0.68, "frames_out_of_reach": 13, "largest_shortfall_cm": 0.08, "solved_ankle_error_max_mm": 0.0}, "hips_lowered_frames": 634, "hips_lowered_max_cm": 3.41, "bone_length_change_max_mm": 0.0}
+{
+ "1_paths_keep_body_radius": true,
+ "3_measures_find_planted_errors": true,
+ "2_stops_at_every_spot": true,
+ "4_foot_lock_keeps_bones_and_reaches": true,
+ "5_planted_feet_as_still_as_real_walking": true,
+ "6_motion_faster_than_real_time": true
+} 
+all pass: True | whole run 376.2 s
