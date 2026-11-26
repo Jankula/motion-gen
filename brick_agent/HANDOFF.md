@@ -1,8 +1,8 @@
 # Handoff: agentic motion pipeline (brick_agent), state on 2026-11-26
 
 Written for a fresh agent who takes over this work. Read it fully before you change anything.
-Everything below is in `C:\Projects\motion-gen` on the branch `agentic_geometry_1`. Nothing from this
-phase is committed: `brick_agent/agentenv/`, the M04/M05 scripts and all `runs/` folders are untracked.
+Everything below is in `C:\Projects\motion-gen` on the branch `motionbrick1` (renamed from `agentic_geometry_1`,
+pushed to origin on 2026-11-26). Only text is in git; videos, pictures, .npz motion and other binaries stay local (.gitignore).
 
 ---------------------------------------------------------------------------------------------------
 
