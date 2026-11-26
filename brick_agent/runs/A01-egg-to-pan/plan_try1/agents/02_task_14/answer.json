@@ -1,0 +1,58 @@
+{
+  "done": false,
+  "reason": "The egg is held securely, but the refrigerator still needs closing before transport to the pan.",
+  "task": {
+    "title": "Carry the egg around the island's left side",
+    "instruction": "Keep Egg_1 gently cradled in the right hand close to the torso. Walk along the verified clear path from hips (-1.043, 1.437) through (-1.493, 0.937), (-1.443, -0.938), and (-0.768, -1.463) to (-0.743, -1.463). Follow the aisle without cutting the island's corners. Turn naturally without swinging the egg outward and finish facing 90 degrees, ready to continue toward the refrigerator handle's accessible side. Stop upright and balanced. Keep the left hand empty and relaxed. Leave Fridge_1 door stationary at 90 degrees; do not place the egg in the pan yet.",
+    "start": {
+      "hips_xz": [-1.043, 1.437],
+      "facing_deg": -135,
+      "posture": "Standing upright and balanced near the island's left approach, feet comfortably planted, completely clear of the refrigerator door's closing sweep.",
+      "left_hand": "Empty and relaxed.",
+      "right_hand": "Gently cradling intact Egg_1 close to the front of the torso, with the right elbow comfortably bent."
+    },
+    "end": {
+      "hips_xz": [-0.743, -1.463],
+      "facing_deg": 90,
+      "posture": "Standing upright and balanced in the clear aisle beyond the island's left corner, feet comfortably planted.",
+      "left_hand": "Empty and relaxed.",
+      "right_hand": "Gently cradling intact Egg_1 close to the front of the torso, with the right elbow comfortably bent."
+    },
+    "objects": [
+      {
+        "id": "Egg_1",
+        "position": [],
+        "before": "Intact and securely supported in the right hand close to the torso at hips (-1.043, 1.437); its centre follows the carrying hand.",
+        "after": "Intact and securely supported in the right hand close to the torso at hips (-0.743, -1.463)."
+      },
+      {
+        "id": "StandardIslandHeight",
+        "position": [0.06, 0.55, -0.005],
+        "before": "Fixed central obstacle.",
+        "after": "Unchanged."
+      },
+      {
+        "id": "Fridge_1 door",
+        "position": [1.762, 0.64, 1.081],
+        "before": "Stationary at 90 degrees; handle at (0.939, 0.95, 0.442), released.",
+        "after": "Unchanged at 90 degrees; untouched."
+      },
+      {
+        "id": "Fridge_1",
+        "position": [2.016, 0.973, 1.08],
+        "before": "Stationary with door open to 90 degrees; Egg_1 has been removed.",
+        "after": "Unchanged."
+      }
+    ],
+    "doors": [
+      {
+        "id": "Fridge_1 door",
+        "before_deg": 90,
+        "after_deg": 90
+      }
+    ],
+    "hands": "The right hand maintains a gentle, secure hold on Egg_1 close to the torso throughout walking and turning. The left hand remains empty and relaxed.",
+    "success": "Reach hips (-0.743, -1.463), facing 90 degrees, along the verified path without contacting furniture or the door. Egg_1 remains intact and securely held in the right hand. The left hand is empty, and the refrigerator door remains at 90 degrees.",
+    "duration_s": 5
+  }
+}

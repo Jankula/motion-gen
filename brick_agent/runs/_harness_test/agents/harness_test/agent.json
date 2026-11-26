@@ -1,0 +1,37 @@
+{
+ "name": "harness_test",
+ "kind": "rich_prompt",
+ "model": "gpt-6.1-sol",
+ "effort": "high",
+ "server_load_s": 17.7,
+ "agent_s": 21.6,
+ "codex_exit": 0,
+ "usage": {
+  "input_tokens": 39620,
+  "cached_input_tokens": 19456,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 163,
+  "reasoning_output_tokens": 0
+ },
+ "tool_calls": {
+  "count": 1,
+  "by_tool": {
+   "scene": {
+    "count": 1,
+    "seconds": 0.5,
+    "errors": 0
+   }
+  }
+ },
+ "total_s": 45.4,
+ "answer": {
+  "id": "Egg_1",
+  "centre": [
+   2.038,
+   0.813,
+   1.244
+  ],
+  "inside": "Fridge_1",
+  "tool_calls_made": 1
+ }
+}

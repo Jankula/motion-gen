@@ -1,0 +1,1 @@
+﻿{"action":"add","step":{"type":"pose","label":"pull fridge door along its arc to 50 degrees","pose":"door50_roomside","seconds":1.5,"hands":{"Right":{"do":"door","door":"Fridge_1 door","to_deg":50},"Left":"free"},"fingers":{"Right":"keep"}}}

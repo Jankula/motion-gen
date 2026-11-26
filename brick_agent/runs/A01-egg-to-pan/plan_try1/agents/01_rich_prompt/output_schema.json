@@ -1,0 +1,47 @@
+{
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "rich_prompt",
+  "objects",
+  "end_state"
+ ],
+ "properties": {
+  "rich_prompt": {
+   "type": "string"
+  },
+  "objects": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "id",
+     "role",
+     "position",
+     "where"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "role": {
+      "type": "string"
+     },
+     "position": {
+      "type": "array",
+      "items": {
+       "type": "number"
+      }
+     },
+     "where": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "end_state": {
+   "type": "string"
+  }
+ }
+}

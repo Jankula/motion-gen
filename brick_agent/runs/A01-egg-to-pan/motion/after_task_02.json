@@ -1,0 +1,46 @@
+{
+ "frames": 231,
+ "fps": 30.0,
+ "steps": [
+  {
+   "label": "Turn and step from doorway to route waypoint",
+   "start": 1,
+   "end": 50,
+   "task": 1
+  },
+  {
+   "label": "Continue to fridge operating area and settle upright",
+   "start": 50,
+   "end": 99,
+   "task": 1
+  },
+  {
+   "label": "reach right hand to fridge handle",
+   "start": 99,
+   "end": 132,
+   "task": 2
+  },
+  {
+   "label": "grasp the fridge handle",
+   "start": 132,
+   "end": 149,
+   "task": 2
+  },
+  {
+   "label": "pull fridge door smoothly to 50 degrees",
+   "start": 149,
+   "end": 198,
+   "task": 2
+  },
+  {
+   "label": "release handle and lower right hand to rest",
+   "start": 198,
+   "end": 231,
+   "task": 2
+  }
+ ],
+ "fingers": {
+  "Right": {}
+ },
+ "held": {}
+}

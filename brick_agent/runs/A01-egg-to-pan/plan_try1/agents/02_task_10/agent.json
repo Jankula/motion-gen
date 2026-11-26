@@ -1,0 +1,107 @@
+{
+ "name": "02_task_10",
+ "kind": "task",
+ "model": "gpt-6.1-sol",
+ "effort": "high",
+ "server_load_s": 16.7,
+ "agent_s": 69.4,
+ "codex_exit": 0,
+ "usage": {
+  "input_tokens": 159399,
+  "cached_input_tokens": 138368,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 1716,
+  "reasoning_output_tokens": 398
+ },
+ "tool_calls": {
+  "count": 4,
+  "by_tool": {
+   "scene": {
+    "count": 4,
+    "seconds": 3.2,
+    "errors": 0
+   }
+  }
+ },
+ "total_s": 91.2,
+ "answer": {
+  "done": false,
+  "reason": "The fully open door blocks the direct walking route to the egg. Begin following the verified clear route around the island to reach the refrigerator interior.",
+  "task": {
+   "title": "Release the handle and walk around the island's far end",
+   "instruction": "Release the refrigerator handle with the left hand and withdraw it clear, leaving Fridge_1 door stationary at 90 degrees. Walk along the verified clear route from hips (1.007, 0.062) through (1.007, -1.313) and (0.707, -1.513) to (-0.743, -1.463). Follow the aisle without cutting the island's corners or passing through the open door. Turn naturally and finish facing -90 degrees, ready to continue around the island toward the refrigerator interior. Stop balanced with both hands empty and relaxed. Leave Egg_1 untouched.",
+   "start": {
+    "hips_xz": [
+     1.007,
+     0.062
+    ],
+    "facing_deg": -10.2,
+    "posture": "Standing balanced on the accessible side of the fully open refrigerator door, feet comfortably planted, facing the handle.",
+    "left_hand": "Gripping the handle at (0.939, 0.95, 0.442), holding the door stationary at 90 degrees.",
+    "right_hand": "Empty and relaxed."
+   },
+   "end": {
+    "hips_xz": [
+     -0.743,
+     -1.463
+    ],
+    "facing_deg": -90,
+    "posture": "Standing upright and balanced in the clear aisle beyond the island, feet comfortably planted.",
+    "left_hand": "Empty and relaxed.",
+    "right_hand": "Empty and relaxed."
+   },
+   "objects": [
+    {
+     "id": "Fridge_1 door",
+     "position": [
+      1.762,
+      0.64,
+      1.081
+     ],
+     "before": "Open to 90 degrees; handle at (0.939, 0.95, 0.442), held by the left hand.",
+     "after": "Stationary at 90 degrees; handle released."
+    },
+    {
+     "id": "Fridge_1",
+     "position": [
+      2.016,
+      0.973,
+      1.08
+     ],
+     "before": "Stationary with door open to 90 degrees; contains Egg_1.",
+     "after": "Unchanged."
+    },
+    {
+     "id": "Egg_1",
+     "position": [
+      2.038,
+      0.813,
+      1.244
+     ],
+     "before": "Intact and untouched inside Fridge_1.",
+     "after": "Intact and untouched in its original position inside Fridge_1."
+    },
+    {
+     "id": "StandardIslandHeight",
+     "position": [
+      0.06,
+      0.55,
+      -0.005
+     ],
+     "before": "Fixed central obstacle.",
+     "after": "Unchanged."
+    }
+   ],
+   "doors": [
+    {
+     "id": "Fridge_1 door",
+     "before_deg": 90,
+     "after_deg": 90
+    }
+   ],
+   "hands": "The left hand releases the handle and withdraws clear before walking. Both hands then swing naturally and relax at the sides upon stopping.",
+   "success": "Reach hips (-0.743, -1.463), facing -90 degrees, along the verified route without contacting the door or furniture. Both hands are empty and relaxed. The refrigerator door remains at 90 degrees and Egg_1 remains intact and untouched.",
+   "duration_s": 5
+  }
+ }
+}

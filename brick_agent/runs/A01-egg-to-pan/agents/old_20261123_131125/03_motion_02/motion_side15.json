@@ -1,0 +1,1 @@
+﻿{"action":"add","step":{"type":"pose","label":"pull fridge door to 15 degrees","pose":"task2_side15","seconds":0.6,"hands":{"Right":{"do":"door","door":"Fridge_1 door","to_deg":15}},"fingers":{"Right":"keep"}}}

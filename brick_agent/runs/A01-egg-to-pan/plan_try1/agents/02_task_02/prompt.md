@@ -1,0 +1,168 @@
+You write ONE task of a plan for animating a person in a 3D kitchen (the iTHOR kitchen FloorPlan1).
+The plan is made one task at a time, by a new agent for each task; you write the next one.
+
+## The rich prompt (what the whole plan must achieve)
+
+{
+ "rich_prompt": "In FloorPlan1, begin at M02 with hips at (x, z) = (0.21, 2.16), facing 180 degrees into the kitchen, with both hands empty and relaxed. All object positions below are centres in metres, in (x, y, z) order.\n\nEgg_1 is at (2.038, 0.813, 1.244), inside Fridge_1, whose centre is (2.016, 0.973, 1.08). Access is blocked by the closed Fridge_1 door, centred at (1.762, 0.64, 1.081), with its closed handle at (1.695, 0.95, 1.494). Pan_22 is openly accessible at (-0.721, 0.918, -2.489), resting on StandardCounterHeightWidth, the countertop whose centre is (0.487, 0.45, -1.188). No cabinet needs opening to reach the pan.\n\nFirst go to the fridge and open Fridge_1 door to approximately 90 degrees, using the left hand for the door. Gently take Egg_1 from inside Fridge_1 with the right hand, keeping its shell intact. Once the egg is completely clear of the refrigerator and the door's closing path, close Fridge_1 door fully with the left hand while retaining the egg securely in the right hand. Carry Egg_1 through the clear aisle around the kitchen island to Pan_22. Leave the pan resting in its existing position on the countertop. Gently place Egg_1 inside the pan's bowl, away from its rim, and release it only when supported by the pan.\n\nFinish standing comfortably in front of Pan_22, with hips near (x, z) = (-0.718, -1.813), facing approximately -179.7 degrees toward the pan. Both hands are empty and relaxed.",
+ "objects": [
+  {
+   "id": "Egg_1",
+   "role": "Object to transfer intact into the pan",
+   "position": [
+    2.038,
+    0.813,
+    1.244
+   ],
+   "where": "Inside Fridge_1, behind the initially closed Fridge_1 door."
+  },
+  {
+   "id": "Fridge_1",
+   "role": "Source container",
+   "position": [
+    2.016,
+    0.973,
+    1.08
+   ],
+   "where": "On the floor along the kitchen's +X side; contains Egg_1."
+  },
+  {
+   "id": "Fridge_1 door",
+   "role": "Access door to open and then close",
+   "position": [
+    1.762,
+    0.64,
+    1.081
+   ],
+   "where": "Initially closed on Fridge_1; handle at (1.695, 0.95, 1.494)."
+  },
+  {
+   "id": "Pan_22",
+   "role": "Destination receptacle",
+   "position": [
+    -0.721,
+    0.918,
+    -2.489
+   ],
+   "where": "On StandardCounterHeightWidth along the -Z wall, to the left of the stove; openly accessible."
+  },
+  {
+   "id": "StandardCounterHeightWidth",
+   "role": "Support for the pan",
+   "position": [
+    0.487,
+    0.45,
+    -1.188
+   ],
+   "where": "Kitchen countertop with its top at y = 0.9; supports Pan_22."
+  },
+  {
+   "id": "StandardIslandHeight",
+   "role": "Fixed obstacle to pass around during transport",
+   "position": [
+    0.06,
+    0.55,
+    -0.005
+   ],
+   "where": "Central kitchen island between the starting area and the far counter."
+  }
+ ],
+ "end_state": "Egg_1 rests intact and fully inside Pan_22. Pan_22 remains on its original countertop location. Fridge_1 door is fully closed at 0 degrees. Other kitchen objects remain in place. The person stands near hips (x, z) = (-0.718, -1.813), facing approximately -179.7 degrees toward the pan, with both hands empty and relaxed."
+}
+
+## Where the person starts (before the first task)
+
+Standing at hips (x, z) = (0.21, 2.16), facing 180 degrees (0 = +Z, 90 = +X), hands empty and relaxed. at the kitchen door, facing into the kitchen (M02)
+
+## The tasks so far
+
+### Task 1: Walk to the refrigerator
+```json
+{
+ "title": "Walk to the refrigerator",
+ "instruction": "Walk from M02 to the fridge approach spot, following the verified clear path through hips waypoint (0.582, 1.862) to (1.332, 1.487). Turn naturally during the approach and finish facing 89 degrees toward the closed handle at (1.695, 0.95, 1.494). Stop comfortably with both hands empty and relaxed. Keep the refrigerator door fully closed throughout this task; opening it will require a subsequent task that accounts for its outward swing.",
+ "start": {
+  "hips_xz": [
+   0.21,
+   2.16
+  ],
+  "facing_deg": 180,
+  "posture": "Standing upright at M02, facing into the kitchen.",
+  "left_hand": "Empty and relaxed.",
+  "right_hand": "Empty and relaxed."
+ },
+ "end": {
+  "hips_xz": [
+   1.332,
+   1.487
+  ],
+  "facing_deg": 89,
+  "posture": "Standing upright and balanced at the fridge approach spot, feet comfortably planted.",
+  "left_hand": "Empty and relaxed.",
+  "right_hand": "Empty and relaxed."
+ },
+ "objects": [
+  {
+   "id": "Fridge_1",
+   "position": [
+    2.016,
+    0.973,
+    1.08
+   ],
+   "before": "Stationary; door fully closed; contains Egg_1.",
+   "after": "Unchanged."
+  },
+  {
+   "id": "Fridge_1 door",
+   "position": [
+    1.762,
+    0.64,
+    1.081
+   ],
+   "before": "Fully closed at 0 degrees; handle at (1.695, 0.95, 1.494).",
+   "after": "Fully closed at 0 degrees; untouched."
+  },
+  {
+   "id": "Egg_1",
+   "position": [
+    2.038,
+    0.813,
+    1.244
+   ],
+   "before": "Intact inside Fridge_1.",
+   "after": "Intact and untouched inside Fridge_1."
+  }
+ ],
+ "doors": [
+  {
+   "id": "Fridge_1 door",
+   "before_deg": 0,
+   "after_deg": 0
+  }
+ ],
+ "hands": "Both hands remain empty, swinging naturally during walking and relaxing at the sides upon stopping.",
+ "success": "Reach hips (1.332, 1.487), facing 89 degrees, without contacting furniture or objects. Both hands are empty and relaxed, and the refrigerator remains closed.",
+ "duration_s": 3
+}
+```
+
+## Your job
+
+Write the next task, or say that the plan is complete (`done: true`, `task: null`) when the tasks so
+far achieve everything the rich prompt asks, including its end state.
+
+A task is a short action of the person: a few seconds, one thing (walk to a place; open a door;
+take an object; carry it somewhere; put it down; close a door). It is animated later by an agent
+that sees only your task, the rich prompt and the earlier tasks, so it must be precise and complete:
+- where the person is and how they stand at the start (hips position x, z in metres; facing; posture;
+  what each hand holds) and at the end;
+- every object the task involves, with its position now, its state before and after;
+- door angles before and after, if a door moves;
+- which hand does what;
+- what counts as success.
+The start of your task must be exactly the end of the previous task (or the starting position for
+the first task). Look positions up with the scene tool (see TOOLS.md, `scene` only): standing
+spots that are free (`spots`), doors (`door`), walking paths (`path`). Do not guess positions. Keep
+the person out of a door's swing while it moves, and keep walking paths free.
+
+Answer with the JSON your output format asks for.

@@ -83,6 +83,18 @@ class SomaBody:
                 "joint_difference_after_cm": {"median": round(float(np.median(err) * 100), 2), "max": round(float(err.max() * 100), 2),
                                               "worst_joint": self.skel.names[int(err.argmax())]}}
 
+    def joints(self, pos, quat, batch=256):
+        """Joint positions (F, 77, 3) of the posed surface model. The surface keeps SOMA-X's own
+        (fitted) segment lengths and is posed from the rotations alone, so its joints differ from
+        MotionBricks' skeleton by 1-2 cm, depending on the pose (M03); use these when a hand must
+        touch something."""
+        aa, tr = self._pose_torch(pos, quat)
+        out = [self.layer.pose(aa[i:i + batch], transl=tr[i:i + batch], absolute_pose=True, apply_correctives=False,
+                               fk_only=True)["joints"].numpy() for i in range(0, len(aa), batch)]
+        j = np.concatenate(out).astype(np.float64)
+        j[..., 1] += self.lift
+        return j
+
     def vertices(self, pos, quat, batch=64):
         """Body surface (F, V, 3) for MotionBricks poses pos (F, 77, 3), quat (F, 77, 4)."""
         aa, tr = self._pose_torch(pos, quat)

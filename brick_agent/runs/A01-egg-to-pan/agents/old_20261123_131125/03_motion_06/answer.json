@@ -1,0 +1,13 @@
+{
+  "done": false,
+  "summary": "Task 6 cannot begin from the saved scene: its required starting state is missing. No motion was added.",
+  "steps": [
+    "Queried the person, egg, and fridge door; inspected the current pose from three angles."
+  ],
+  "known_problems": [
+    "Person is at hips (1.382, 1.412), facing 104.4°, rather than (1.050, 1.650), facing 103.6°.",
+    "Both hands are empty; Egg_1 remains inside the fridge.",
+    "Fridge_1 door is already closed at 0°, rather than open at 50°.",
+    "The completed Task 5 state must be restored before animating this task."
+  ]
+}

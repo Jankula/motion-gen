@@ -1,0 +1,24 @@
+Backbone params: 1424138
+seed 0: 3 grasps
+Dataset loaded in 0.00 sec, 3 samples
+  restart 1/1 done, 43 s
+  timing {'deepcontact_s': 2.2969226837158203, 'optimisation_s': 42.77393817901611, 'batch': 3}
+  mug       {'loss': 3.0762665271759033, 'hand_move_mm': 37.582794189453125}
+  drill     {'loss': 3.245521306991577, 'hand_move_mm': 31.314712524414062}
+  softball  {'loss': 3.3511972427368164, 'hand_move_mm': 32.37916946411133}
+seed 1: 3 grasps
+Dataset loaded in 0.00 sec, 3 samples
+  restart 1/1 done, 26 s
+  timing {'deepcontact_s': 2.0920112133026123, 'optimisation_s': 26.422839879989624, 'batch': 3}
+  mug       {'loss': 3.275969982147217, 'hand_move_mm': 35.54753494262695}
+  drill     {'loss': 1.5116111040115356, 'hand_move_mm': 29.830671310424805}
+  softball  {'loss': 2.7205166816711426, 'hand_move_mm': 29.937255859375}
+seed 2: 3 grasps
+Dataset loaded in 0.00 sec, 3 samples
+  restart 1/1 done, 27 s
+  timing {'deepcontact_s': 1.9228928089141846, 'optimisation_s': 26.536195993423462, 'batch': 3}
+  mug       {'loss': 3.1482038497924805, 'hand_move_mm': 24.975608825683594}
+  drill     {'loss': 3.7296550273895264, 'hand_move_mm': 31.270280838012695}
+  softball  {'loss': 1.4124596118927002, 'hand_move_mm': 38.094112396240234}
+saved 9 results
+total 195 s

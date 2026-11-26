@@ -72,6 +72,35 @@ class FloorMap:
             raise ValueError(f"start {start_xz} has only {self.clearance[s[0], s[1]]:.2f} m clearance")
         return lab == lab[s[0], s[1]]
 
+    def walk_distance(self, start_xz, radius=WALK_RADIUS, leave=0.5):
+        """Walking distance (m) of the hips from start_xz to every cell, around furniture (keeping
+        `radius` from it); inf where it cannot be reached. A start closer to furniture than `radius`
+        (a working spot) is left along a straight line to the free cells within `leave` m (M03)."""
+        from scipy.sparse import coo_matrix
+        from scipy.sparse.csgraph import dijkstra
+        free = self.clearance >= radius
+        cells = np.argwhere(free)
+        idx = -np.ones(free.shape, int)
+        idx[free] = np.arange(len(cells))
+        rows, cols, w = [], [], []
+        for di, dj in ((1, 0), (0, 1), (1, 1), (1, -1)):
+            b = cells + np.array([di, dj])
+            ok = (b[:, 0] < free.shape[0]) & (b[:, 1] >= 0) & (b[:, 1] < free.shape[1])
+            a, b = cells[ok], b[ok]
+            ok = free[b[:, 0], b[:, 1]]
+            rows.append(idx[a[ok, 0], a[ok, 1]]); cols.append(idx[b[ok, 0], b[ok, 1]])
+            w.append(np.full(int(ok.sum()), CELL * np.hypot(di, dj)))
+        s = np.asarray(start_xz, float)
+        d0 = np.linalg.norm(self.xz(cells) - s, axis=1)
+        near = [k for k in np.flatnonzero(d0 < leave) if self.line_clear(s, self.xz(cells[k]), 0.05)]
+        n = len(cells)
+        rows.append(np.full(len(near), n)); cols.append(np.asarray(near, int)); w.append(d0[near])
+        g = coo_matrix((np.concatenate(w), (np.concatenate(rows), np.concatenate(cols))), shape=(n + 1, n + 1))
+        dist = dijkstra(g, directed=False, indices=n)
+        out = np.full(free.shape, np.inf)
+        out[free] = dist[:n]
+        return out
+
     def line_clear(self, a, b, radius):
         n = max(2, int(np.linalg.norm(np.asarray(b) - np.asarray(a)) / (CELL / 2)) + 1)
         pts = np.linspace(a, b, n)

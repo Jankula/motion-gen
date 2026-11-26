@@ -1,0 +1,1 @@
+﻿{"action":"add","step":{"type":"pose","label":"release handle and lower right hand to rest","pose":"finish_upright","seconds":1,"hands":{"Right":"free","Left":"free"},"fingers":{"Right":"open"}}}

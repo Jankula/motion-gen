@@ -1,0 +1,12 @@
+{
+  "done": false,
+  "summary": "Animated a 2.1-second approach to hips (1.382, 1.412), facing 104.4°, finishing upright with empty, relaxed hands.",
+  "steps": [
+    "Advanced with two small steps and settled into balanced footing.",
+    "Reviewed multiple views; all 63 frames passed body and collision checks.",
+    "Confirmed Egg_1 remained untouched."
+  ],
+  "known_problems": [
+    "The inherited scene had Fridge_1 door at 0°, not the required 50°. It remained stationary and untouched at 0°."
+  ]
+}

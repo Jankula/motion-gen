@@ -1,0 +1,52 @@
+{
+  "done": false,
+  "reason": "The door is only open to 30 degrees. Reposition while holding it stationary before opening farther.",
+  "task": {
+    "title": "Step around the partially open refrigerator door",
+    "instruction": "Keep Fridge_1 door stationary at 30 degrees, maintaining the left-hand grip on its handle at (1.263, 0.95, 1.299). Take short, controlled steps along the verified clear path from hips (1.407, 1.862) through (0.882, 1.712) to (0.857, 1.462). Let the left arm adjust naturally while the handle remains fixed. Turn naturally to finish facing 112 degrees toward the handle, balanced and clear of the door. Keep the right hand empty and relaxed, and leave Egg_1 untouched. Do not open the door farther during this repositioning.",
+    "start": {
+      "hips_xz": [1.407, 1.862],
+      "facing_deg": 142,
+      "posture": "Standing balanced outside the refrigerator door's swing, feet planted, with a slight forward reach to hold the handle.",
+      "left_hand": "Gripping the handle at (1.263, 0.95, 1.299), holding the door stationary at 30 degrees.",
+      "right_hand": "Empty and relaxed."
+    },
+    "end": {
+      "hips_xz": [0.857, 1.462],
+      "facing_deg": 112,
+      "posture": "Standing balanced outside the refrigerator door's swing, feet comfortably planted, facing the handle.",
+      "left_hand": "Gripping the handle at (1.263, 0.95, 1.299), holding the door stationary at 30 degrees.",
+      "right_hand": "Empty and relaxed."
+    },
+    "objects": [
+      {
+        "id": "Fridge_1 door",
+        "position": [1.762, 0.64, 1.081],
+        "before": "Open to 30 degrees about hinge xz (1.843, 0.59); handle at (1.263, 0.95, 1.299), held by the left hand.",
+        "after": "Unchanged at 30 degrees; handle remains fixed and held by the left hand."
+      },
+      {
+        "id": "Fridge_1",
+        "position": [2.016, 0.973, 1.08],
+        "before": "Stationary with door open to 30 degrees; contains Egg_1.",
+        "after": "Unchanged."
+      },
+      {
+        "id": "Egg_1",
+        "position": [2.038, 0.813, 1.244],
+        "before": "Intact and untouched inside Fridge_1.",
+        "after": "Intact and untouched in its original position inside Fridge_1."
+      }
+    ],
+    "doors": [
+      {
+        "id": "Fridge_1 door",
+        "before_deg": 30,
+        "after_deg": 30
+      }
+    ],
+    "hands": "The left hand maintains its handle grip and holds the door stationary throughout the steps. The right hand remains empty and relaxed.",
+    "success": "Reach hips (0.857, 1.462), facing 112 degrees, along the verified path without contacting furniture or the door. The left hand still holds the fixed handle, the door remains at 30 degrees, and Egg_1 remains untouched.",
+    "duration_s": 3
+  }
+}

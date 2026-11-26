@@ -1,0 +1,26 @@
+{
+ "name": "02_task_09",
+ "kind": "task",
+ "model": "gpt-6.1-sol",
+ "effort": "high",
+ "server_load_s": 16.7,
+ "agent_s": 8.5,
+ "codex_exit": 0,
+ "usage": {
+  "input_tokens": 29927,
+  "cached_input_tokens": 0,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 129,
+  "reasoning_output_tokens": 40
+ },
+ "tool_calls": {
+  "count": 0,
+  "by_tool": {}
+ },
+ "total_s": 30.3,
+ "answer": {
+  "done": true,
+  "reason": "Task 8 achieves the requested end state: Egg_1 rests whole and uncracked inside Pan_22, the pan remains on its counter, the fridge door is closed at 0\u00b0, and the person stands at (-0.718,-1.863), facing -179.7\u00b0, with both hands empty and relaxed.",
+  "task": null
+ }
+}

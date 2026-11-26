@@ -1,0 +1,1 @@
+﻿{"action":"add","step":{"type":"pose","label":"reach right hand to fridge handle","pose":"handle_pregrasp+handle_grip","seconds":1,"hands":{"Right":"free","Left":"stay"}}}

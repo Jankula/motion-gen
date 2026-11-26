@@ -1,0 +1,1 @@
+﻿{"action":"add","step":{"type":"walk","label":"walk the closed-fridge aisle to the pan","seconds":7.2,"walk":{"to_xz":[-0.718,-1.863],"via":[[1.057,-1.263]],"facing_deg":-179.7},"hands":{"Left":"carry","Right":"free"},"fingers":{"Left":"keep","Right":"keep"}}}

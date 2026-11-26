@@ -1,0 +1,73 @@
+{
+ "name": "03_motion_03",
+ "kind": "motion",
+ "model": "gpt-6.1-sol",
+ "effort": "high",
+ "server_load_s": 30.1,
+ "agent_s": 280.6,
+ "codex_exit": 0,
+ "usage": {
+  "input_tokens": 1017025,
+  "cached_input_tokens": 952832,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 5560,
+  "reasoning_output_tokens": 1886
+ },
+ "commit": {
+  "committed_frames": 63,
+  "total_frames": 162
+ },
+ "tool_calls": {
+  "count": 30,
+  "by_tool": {
+   "scene": {
+    "count": 9,
+    "seconds": 4.3,
+    "errors": 0
+   },
+   "view": {
+    "count": 4,
+    "seconds": 50.1,
+    "errors": 0
+   },
+   "pose": {
+    "count": 3,
+    "seconds": 13.5,
+    "errors": 0
+   },
+   "motion": {
+    "count": 7,
+    "seconds": 4.8,
+    "errors": 0
+   },
+   "body_check": {
+    "count": 2,
+    "seconds": 0.2,
+    "errors": 0
+   },
+   "collision_check": {
+    "count": 4,
+    "seconds": 6.9,
+    "errors": 1
+   },
+   "_commit": {
+    "count": 1,
+    "seconds": 0.0,
+    "errors": 0
+   }
+  }
+ },
+ "total_s": 317.5,
+ "answer": {
+  "done": false,
+  "summary": "Animated a 2.1-second approach to hips (1.382, 1.412), facing 104.4\u00b0, finishing upright with empty, relaxed hands.",
+  "steps": [
+   "Advanced with two small steps and settled into balanced footing.",
+   "Reviewed multiple views; all 63 frames passed body and collision checks.",
+   "Confirmed Egg_1 remained untouched."
+  ],
+  "known_problems": [
+   "The inherited scene had Fridge_1 door at 0\u00b0, not the required 50\u00b0. It remained stationary and untouched at 0\u00b0."
+  ]
+ }
+}

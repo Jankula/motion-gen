@@ -1,0 +1,1 @@
+﻿{"action":"add","step":{"type":"pose","label":"withdraw right hand and return upright","pose":"task2_rest","seconds":1.0,"hands":{"Right":{"do":"reach","via":[[1.43,0.93,1.71]]}},"fingers":{"Right":"open"}}}

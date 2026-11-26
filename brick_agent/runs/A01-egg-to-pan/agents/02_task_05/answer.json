@@ -1,0 +1,57 @@
+{
+  "done": false,
+  "reason": "Follow the existing plan. The scene check confirms the return path with the door at 50° is 0.41 m long with 0.300 m minimum clearance.",
+  "task": {
+    "title": "Carry the egg back to the fridge operating area",
+    "instruction": "From hips (1.382,1.412), facing 104.4°, take small controlled steps along the checked straight return route to hips (1.050,1.650). Keep Egg_1 gently secured in the left hand close in front of the torso, with the left elbow bent and little arm movement. Keep the egg, feet, torso and arms clear of the fridge and open panel. Keep the right hand empty and free. Leave Fridge_1 door stationary at 50°. Finish upright with balanced footing, facing 103.6°, still holding the whole, uncracked egg. Do not reach for the handle or begin closing the door yet.",
+    "start": {
+      "hips_xz": [1.382, 1.412],
+      "facing_deg": 104.4,
+      "posture": "Standing upright with balanced footing at the egg access spot, left elbow bent to support the egg close in front of the torso.",
+      "left_hand": "Gently holding Egg_1 whole and uncracked, fully outside the fridge.",
+      "right_hand": "Empty and relaxed."
+    },
+    "end": {
+      "hips_xz": [1.05, 1.65],
+      "facing_deg": 103.6,
+      "posture": "Standing upright with balanced footing in the fridge operating area, left elbow bent to support the egg close in front of the torso.",
+      "left_hand": "Gently holding Egg_1 whole and uncracked, fully outside the fridge.",
+      "right_hand": "Empty and relaxed."
+    },
+    "objects": [
+      {
+        "id": "Egg_1",
+        "position": [],
+        "before": "Whole and uncracked, supported in the left hand close in front of the torso at hips (1.382,1.412); its current position follows the hand rather than its former fridge coordinates.",
+        "after": "Whole and uncracked, still supported in the left hand close in front of the torso at hips (1.050,1.650)."
+      },
+      {
+        "id": "Fridge_1",
+        "position": [2.016, 0.973, 1.08],
+        "before": "Stationary; Egg_1 has been removed and its door is open to 50°.",
+        "after": "Unchanged; Egg_1 remains outside and its door remains open to 50°."
+      },
+      {
+        "id": "Fridge_1 door",
+        "position": [1.055, 0.95, 1.058],
+        "before": "Stationary at 50°; position identifies its approximate current handle location.",
+        "after": "Unchanged at 50°; untouched throughout the return walk."
+      }
+    ],
+    "doors": [
+      {
+        "id": "Fridge_1 door",
+        "before_deg": 50,
+        "after_deg": 50
+      }
+    ],
+    "hands": "Left hand maintains a gentle secure hold on Egg_1 throughout, with the elbow bent and the egg close to the torso. Right hand remains empty and relaxed, clear of the door.",
+    "success": "Reach hips (1.050,1.650), facing 103.6°, balanced and upright, without contacting the fridge or open door. Egg_1 remains whole, uncracked and secure in the left hand. The right hand is empty and the fridge door remains at 50°.",
+    "duration_s": 2.5,
+    "plan_after_this_task": [
+      "Keep Egg_1 secure in the left hand while using the right hand to close Fridge_1 door completely from 50° to 0° at the operating spot; release the handle.",
+      "With the fridge closed, carry the egg along the checked 4.79 m route via (1.057,-1.263) to hips (-0.718,-1.863), finishing facing -179.7° toward Pan_22.",
+      "Gently lower Egg_1 whole and uncracked into the bowl of Pan_22 at (-0.721,0.918,-2.489), release it once supported on the interior base, and finish upright at the same standing spot with both hands empty and relaxed."
+    ]
+  }
+}

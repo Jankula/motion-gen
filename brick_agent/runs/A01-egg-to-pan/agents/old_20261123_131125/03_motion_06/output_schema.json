@@ -1,0 +1,30 @@
+{
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "done",
+  "summary",
+  "steps",
+  "known_problems"
+ ],
+ "properties": {
+  "done": {
+   "type": "boolean"
+  },
+  "summary": {
+   "type": "string"
+  },
+  "steps": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "known_problems": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  }
+ }
+}

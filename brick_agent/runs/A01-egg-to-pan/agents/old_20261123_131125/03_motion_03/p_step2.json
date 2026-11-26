@@ -1,0 +1,1 @@
+{"name":"short_step_right","base":"standing","stance":{"hips_xz":[1.30,1.47],"facing_deg":104.2},"feet":{"Left":{"forward":-0.038,"left":0.015,"lift":0},"Right":{"forward":0.04,"left":-0.015,"lift":0.04}},"joint_angles":{"shoulder_flexion.Left":3,"shoulder_flexion.Right":-3},"doors":{"Fridge_1 door":50},"view":["right","feet","top"]}

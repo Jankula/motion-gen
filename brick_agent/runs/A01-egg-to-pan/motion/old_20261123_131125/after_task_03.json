@@ -1,0 +1,38 @@
+{
+ "frames": 162,
+ "fps": 30.0,
+ "steps": [
+  {
+   "label": "Turn and step from doorway to route waypoint",
+   "start": 1,
+   "end": 50,
+   "task": 1
+  },
+  {
+   "label": "Continue to fridge operating area and settle upright",
+   "start": 50,
+   "end": 99,
+   "task": 1
+  },
+  {
+   "label": "Lift left foot for short approach step",
+   "start": 99,
+   "end": 120,
+   "task": 3
+  },
+  {
+   "label": "Transfer weight and advance right foot",
+   "start": 120,
+   "end": 141,
+   "task": 3
+  },
+  {
+   "label": "Settle upright at egg access spot",
+   "start": 141,
+   "end": 162,
+   "task": 3
+  }
+ ],
+ "fingers": {},
+ "held": {}
+}

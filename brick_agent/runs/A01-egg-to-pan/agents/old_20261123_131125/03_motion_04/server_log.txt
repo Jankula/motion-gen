@@ -1,0 +1,9 @@
+Warp CUDA error: Failed to get function cuGetProcAddress
+Warp 1.19.0 initialized:
+   CUDA Toolkit 13.4, CUDA driver not available (NVRTC compilation available)
+   Devices:
+     "cpu"      : "Intel64 Family 6 Model 142 Stepping 10, GenuineIntel"
+   Kernel cache:
+     \\?\C:\Users\janku\AppData\Local\NVIDIA\warp\Cache\1.19.0
+Module soma.geometry.align_vectors_warp 652dec6 load on device 'cpu' took 4.42 ms  (cached)
+Module soma.geometry.lbs_warp f189fdb load on device 'cpu' took 1.72 ms  (cached)

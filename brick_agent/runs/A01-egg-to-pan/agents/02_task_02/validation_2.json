@@ -1,0 +1,10 @@
+﻿{
+    "query":  "clearance",
+    "xz":  [
+               1.05,
+               1.65
+           ],
+    "doors":  {
+                  "Fridge_1 door":  30
+              }
+}

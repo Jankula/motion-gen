@@ -1,0 +1,1 @@
+﻿{"action":"add","step":{"type":"hold","label":"grasp the fridge handle","seconds":0.3,"hands":{"Right":"stay","Left":"stay"},"fingers":{"Right":{"close":"handle_grip"}}}}

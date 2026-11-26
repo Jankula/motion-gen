@@ -1,0 +1,319 @@
+You animate ONE task of a person in a 3D kitchen (the iTHOR kitchen FloorPlan1): you make the
+whole movement of the task, from where the person is now to the task's end, with the tools in
+TOOLS.md. The motion of the earlier tasks is already made; yours continues it.
+
+## Your task
+
+### Task 3: Walk to the egg standing spot
+```json
+{
+ "title": "Walk to the egg standing spot",
+ "instruction": "From hips (1.050,1.650), facing 103.6\u00b0, walk the checked short straight route to hips (1.382,1.412), keeping Fridge_1 door stationary at 50\u00b0. Take small natural steps, keeping feet, torso and arms clear of the open panel and fridge. Finish facing 104.4\u00b0 toward Egg_1, upright with balanced footing and both hands empty and relaxed. Do not reach for or touch the egg yet.",
+ "start": {
+  "hips_xz": [
+   1.05,
+   1.65
+  ],
+  "facing_deg": 103.6,
+  "posture": "Standing upright with balanced footing in the fridge operating area, arms relaxed.",
+  "left_hand": "Empty and relaxed.",
+  "right_hand": "Empty and relaxed."
+ },
+ "end": {
+  "hips_xz": [
+   1.382,
+   1.412
+  ],
+  "facing_deg": 104.4,
+  "posture": "Standing upright with balanced footing at the egg access spot, arms relaxed.",
+  "left_hand": "Empty and relaxed.",
+  "right_hand": "Empty and relaxed."
+ },
+ "objects": [
+  {
+   "id": "Fridge_1",
+   "position": [
+    2.016,
+    0.973,
+    1.08
+   ],
+   "before": "Stationary; contains Egg_1, accessible through its door opened to 50\u00b0.",
+   "after": "Unchanged; contains Egg_1 with its door remaining at 50\u00b0."
+  },
+  {
+   "id": "Fridge_1 door",
+   "position": [
+    1.055,
+    0.95,
+    1.058
+   ],
+   "before": "Stationary at 50\u00b0, released; position identifies its approximate current handle location.",
+   "after": "Unchanged at 50\u00b0; untouched throughout the walk."
+  },
+  {
+   "id": "Egg_1",
+   "position": [
+    2.038,
+    0.813,
+    1.244
+   ],
+   "before": "Whole and uncracked inside Fridge_1.",
+   "after": "Unchanged, whole and uncracked inside Fridge_1; untouched."
+  }
+ ],
+ "doors": [
+  {
+   "id": "Fridge_1 door",
+   "before_deg": 50,
+   "after_deg": 50
+  }
+ ],
+ "hands": "Both hands remain empty with relaxed fingers and small natural arm movement, clear of the open door; settle beside the body on stopping.",
+ "success": "Reach hips (1.382,1.412), facing 104.4\u00b0, without contacting the fridge or open door. Finish balanced with both hands empty. The door remains at 50\u00b0 and Egg_1 remains untouched inside the fridge.",
+ "duration_s": 2,
+ "plan_after_this_task": [
+  "Gently grasp Egg_1 at (2.038,0.813,1.244) with the left hand and withdraw it fully from the fridge, keeping it whole and secure; leave the door at 50\u00b0.",
+  "Carry the egg in the left hand along the checked 0.41 m return route to hips (1.050,1.650), keeping the right hand free and the door at 50\u00b0.",
+  "Keep the egg secure in the left hand while using the right hand to close Fridge_1 door completely from 50\u00b0 to 0\u00b0; release the handle.",
+  "With the fridge closed, carry the egg along the checked 4.79 m route via (1.057,-1.263) to hips (-0.718,-1.863), finishing facing -179.7\u00b0 toward Pan_22.",
+  "Gently lower Egg_1 whole into the bowl of Pan_22 at (-0.721,0.918,-2.489), release it once supported on the interior base, and finish upright at the same standing spot with both hands empty and relaxed."
+ ]
+}
+```
+
+## The rich prompt (what the whole plan achieves; for context)
+
+{
+ "rich_prompt": "In iTHOR FloorPlan1, begin at the kitchen doorway M02 with hips at (x,z)=(0.21,2.16), facing 180\u00b0, hands empty and relaxed. Coordinates are metres, Y up.\n\nRetrieve Egg_1, centred at (2.038,0.813,1.244) inside Fridge_1, behind the initially closed Fridge_1 door. Fridge_1 is centred at (2.016,0.973,1.080). The door's closed handle is at (1.695,0.950,1.494), with hinge at (x,z)=(1.843,0.590). The destination is the bowl of Pan_22, centred at (-0.721,0.918,-2.489), resting on StandardCounterHeightWidth, whose top is at y=0.900. The pan is directly accessible without opening anything.\n\nFirst take the short clear route to the fridge operating area near hips (1.050,1.650), via (0.582,1.862). Open Fridge_1 door with the right hand to approximately 50\u00b0, only far enough to retrieve the egg. Keep clear of its swing. This operating location has checked clearances of at least 0.336 m at the sampled door angles 0\u00b0,15\u00b0,30\u00b0,45\u00b0,50\u00b0.\n\nWith the door held at 50\u00b0, access Egg_1 from the checked standing spot hips (1.382,1.412), facing 104.4\u00b0. This spot has 0.300 m clearance and puts the egg 0.676 m horizontally from the hips. Take the intact egg gently in the left hand and remove it fully from the fridge. Keep it secure while returning to the operating area, then use the free right hand to close Fridge_1 door completely to 0\u00b0. The open-door route between the operating area and egg spot is 0.41 m, essentially its straight distance, with 0.300 m minimum clearance.\n\nClose the fridge before walking toward the pan: the scene checks show that a 50\u00b0 opening obstructs the short fridge-side aisle route. From the operating area, the open-door route to the pan would be 5.77 m versus 3.93 m straight distance. Closing the door restores a checked 4.79 m route with 0.300 m minimum clearance. Carry the egg along that route, down the clear aisle via (1.057,-1.263), then to the pan standing spot at hips (-0.718,-1.863), facing -179.7\u00b0. This spot has 0.300 m clearance and a 0.626 m horizontal reach to the pan.\n\nGently place Egg_1 whole and uncracked inside the bowl of Pan_22, resting on its interior base, and release it once supported. Leave the pan on its counter. Finish standing comfortably at the pan, facing it, with both hands empty and relaxed.",
+ "objects": [
+  {
+   "id": "Egg_1",
+   "role": "Object to transfer intact into the pan",
+   "position": [
+    2.038,
+    0.813,
+    1.244
+   ],
+   "where": "Inside Fridge_1, behind the initially closed Fridge_1 door."
+  },
+  {
+   "id": "Fridge_1",
+   "role": "Source container",
+   "position": [
+    2.016,
+    0.973,
+    1.08
+   ],
+   "where": "Contains Egg_1; access requires opening Fridge_1 door."
+  },
+  {
+   "id": "Fridge_1 door",
+   "role": "Access door to open and close",
+   "position": [
+    1.695,
+    0.95,
+    1.494
+   ],
+   "where": "Position identifies its closed handle; hinge is at x=1.843, z=0.590. Initially at 0\u00b0."
+  },
+  {
+   "id": "Pan_22",
+   "role": "Destination receptacle",
+   "position": [
+    -0.721,
+    0.918,
+    -2.489
+   ],
+   "where": "On StandardCounterHeightWidth; directly accessible."
+  },
+  {
+   "id": "StandardCounterHeightWidth",
+   "role": "Support surface for Pan_22",
+   "position": [
+    0.487,
+    0.45,
+    -1.188
+   ],
+   "where": "Counter assembly supporting the pan; top surface at y=0.900."
+  }
+ ],
+ "end_state": "Egg_1 rests whole and uncracked inside Pan_22. Pan_22 remains on StandardCounterHeightWidth. Fridge_1 door is fully closed at 0\u00b0. The person stands at hips approximately (-0.718,-1.863), facing -179.7\u00b0 toward the pan, hands empty and relaxed."
+}
+
+## The tasks before yours (already animated)
+
+### Task 1: Walk to the fridge operating area
+```json
+{
+ "title": "Walk to the fridge operating area",
+ "instruction": "Walk from doorway M02 at hips (0.210, 2.160) through (0.582, 1.862) to hips (1.050, 1.650). Turn naturally while walking and finish facing 103.6\u00b0, toward the closed fridge handle. Stop upright with balanced footing, both hands empty and relaxed. Leave the fridge door closed and do not reach for it yet.",
+ "start": {
+  "hips_xz": [
+   0.21,
+   2.16
+  ],
+  "facing_deg": 180,
+  "posture": "Standing upright at kitchen doorway M02, arms relaxed.",
+  "left_hand": "Empty and relaxed.",
+  "right_hand": "Empty and relaxed."
+ },
+ "end": {
+  "hips_xz": [
+   1.05,
+   1.65
+  ],
+  "facing_deg": 103.6,
+  "posture": "Standing upright with balanced footing in the fridge operating area, arms relaxed.",
+  "left_hand": "Empty and relaxed.",
+  "right_hand": "Empty and relaxed."
+ },
+ "objects": [
+  {
+   "id": "Fridge_1",
+   "position": [
+    2.016,
+    0.973,
+    1.08
+   ],
+   "before": "Stationary; contains Egg_1 behind its closed door.",
+   "after": "Unchanged; contains Egg_1 behind its closed door."
+  },
+  {
+   "id": "Fridge_1 door",
+   "position": [
+    1.695,
+    0.95,
+    1.494
+   ],
+   "before": "Fully closed at 0\u00b0; position identifies the handle.",
+   "after": "Fully closed at 0\u00b0; handle untouched."
+  }
+ ],
+ "doors": [
+  {
+   "id": "Fridge_1 door",
+   "before_deg": 0,
+   "after_deg": 0
+  }
+ ],
+ "hands": "Both hands remain empty, with relaxed fingers and natural arm swing during walking; settle beside the body on stopping.",
+ "success": "Reach hips (1.050, 1.650), facing 103.6\u00b0, without contacting furniture or the closed fridge door; finish standing comfortably with both hands empty.",
+ "duration_s": 3,
+ "plan_after_this_task": [
+  "From the operating area, use the right hand to open Fridge_1 door from 0\u00b0 to 50\u00b0, keeping the body clear of its swing; release the handle with the door remaining at 50\u00b0.",
+  "With the door remaining at 50\u00b0, walk the checked 0.41 m route to hips (1.382, 1.412), facing 104.4\u00b0, with both hands empty.",
+  "Gently grasp Egg_1 at (2.038, 0.813, 1.244) with the left hand and withdraw it fully from the fridge, keeping it whole and secure.",
+  "Carry the egg in the left hand along the checked 0.41 m return route to hips (1.050, 1.650), keeping the right hand free and the door at 50\u00b0.",
+  "Keep the egg secure in the left hand while using the right hand to close Fridge_1 door completely from 50\u00b0 to 0\u00b0; release the handle.",
+  "With the fridge closed, carry the egg along the checked 4.79 m route via (1.057, -1.263) to hips (-0.718, -1.863), finishing facing -179.7\u00b0 toward Pan_22.",
+  "Gently lower Egg_1 whole into the bowl of Pan_22 at (-0.721, 0.918, -2.489), release it once supported on the interior base, and finish upright at the same standing spot with both hands empty and relaxed."
+ ]
+}
+```
+
+### Task 2: Open the fridge door to 50°
+```json
+{
+ "title": "Open the fridge door to 50\u00b0",
+ "instruction": "Remain at hips (1.050, 1.650), initially facing 103.6\u00b0. Reach with the right hand to the closed fridge handle at (1.695, 0.950, 1.494), using a slight balanced lean if needed, and grasp it. Pull Fridge_1 door smoothly from 0\u00b0 to 50\u00b0, following the handle's curved path around hinge (x,z)=(1.843,0.590). The handle passes approximately through (1.466,0.950,1.425) at 15\u00b0, (1.263,0.950,1.299) at 30\u00b0, and (1.099,0.950,1.125) at 45\u00b0, reaching approximately (1.055,0.950,1.058) at 50\u00b0. Keep hips at the operating spot and feet, torso and left arm clear of the swinging panel; allow a small natural upper-body turn. Stop the door at 50\u00b0, release the handle, and lower the right hand. Leave the door stationary at 50\u00b0. Finish upright, facing 103.6\u00b0, with both hands empty and relaxed. Do not approach or take the egg yet.",
+ "start": {
+  "hips_xz": [
+   1.05,
+   1.65
+  ],
+  "facing_deg": 103.6,
+  "posture": "Standing upright with balanced footing in the fridge operating area, arms relaxed.",
+  "left_hand": "Empty and relaxed.",
+  "right_hand": "Empty and relaxed."
+ },
+ "end": {
+  "hips_xz": [
+   1.05,
+   1.65
+  ],
+  "facing_deg": 103.6,
+  "posture": "Standing upright with balanced footing in the fridge operating area, arms relaxed.",
+  "left_hand": "Empty and relaxed.",
+  "right_hand": "Empty and relaxed."
+ },
+ "objects": [
+  {
+   "id": "Fridge_1",
+   "position": [
+    2.016,
+    0.973,
+    1.08
+   ],
+   "before": "Stationary; contains Egg_1 behind its closed door.",
+   "after": "Stationary; contains Egg_1, now accessible through its door opened to 50\u00b0."
+  },
+  {
+   "id": "Fridge_1 door",
+   "position": [
+    1.695,
+    0.95,
+    1.494
+   ],
+   "before": "Fully closed at 0\u00b0; position identifies its closed handle. Hinge at (x,z)=(1.843,0.590).",
+   "after": "Stationary at 50\u00b0 with handle approximately at (1.055,0.950,1.058); released by the right hand."
+  },
+  {
+   "id": "Egg_1",
+   "position": [
+    2.038,
+    0.813,
+    1.244
+   ],
+   "before": "Whole and uncracked inside Fridge_1.",
+   "after": "Unchanged, whole and uncracked inside Fridge_1; untouched."
+  }
+ ],
+ "doors": [
+  {
+   "id": "Fridge_1 door",
+   "before_deg": 0,
+   "after_deg": 50
+  }
+ ],
+ "hands": "Right hand reaches, grasps the handle, guides the door to 50\u00b0, releases, and returns to rest. Left hand stays empty and relaxed, clear of the moving door.",
+ "success": "Door remains at 50\u00b0 after handle release. Hips remain at (1.050,1.650), the body stays clear of the door's swing, and both hands finish empty and relaxed. Egg_1 remains untouched inside the fridge.",
+ "duration_s": 4.5,
+ "plan_after_this_task": [
+  "With the door remaining at 50\u00b0, walk the checked 0.41 m route to hips (1.382,1.412), finishing facing 104.4\u00b0 with both hands empty.",
+  "Gently grasp Egg_1 at (2.038,0.813,1.244) with the left hand and withdraw it fully from the fridge, keeping it whole and secure.",
+  "Carry the egg in the left hand along the checked 0.41 m return route to hips (1.050,1.650), keeping the right hand free and the door at 50\u00b0.",
+  "Keep the egg secure in the left hand while using the right hand to close Fridge_1 door completely from 50\u00b0 to 0\u00b0; release the handle.",
+  "With the fridge closed, carry the egg along the checked 4.79 m route via (1.057,-1.263) to hips (-0.718,-1.863), finishing facing -179.7\u00b0 toward Pan_22.",
+  "Gently lower Egg_1 whole into the bowl of Pan_22 at (-0.721,0.918,-2.489), release it once supported on the interior base, and finish upright at the same standing spot with both hands empty and relaxed."
+ ]
+}
+```
+
+## The kitchen and the person now (end of the motion so far)
+
+99 frames (3.3 s) made so far. Holding: nothing. Doors: {'Fridge_1 door': 0.0}. Ask the scene tool (query person, objects) for exact positions.
+
+## How to work
+
+1. Look at the situation: `scene` (person, objects, doors, spots), and `view` the current pose.
+2. Plan the movement as a short sequence of poses, as a person would really move: weight shifts, a
+   step toward what they reach for, the torso bending as well as the knees, the head looking at
+   what the hands do. Make each pose with the `pose` tool and check its answer and its picture.
+3. For taking hold of an object or a handle: make a pose with the hand open just around it, then
+   call the `grasp` tool (Meta's ContactOpt places the fingers); use the ready pose it gives.
+4. Build the motion with the `motion` tool, one step at a time, and look at every step's checks.
+   MotionBricks moves the person between your poses; if what it does in between is wrong (a leg
+   twists, a hand passes through a shelf, the person turns oddly), add a pose in between or give the
+   hand a `reach` path, `undo` and try again.
+5. Look at your motion with `view` from several angles (several frames per step). Numbers alone do
+   not show whether a movement looks natural.
+6. Finish when the motion reaches the task's end state, the body check has no errors and the
+   collision check has no penetration (a hand may touch what it holds), or when you cannot improve it
+   further: then say what is left in `known_problems`.
+
+The body must always look like a real person: knees and elbows bend only one way, legs do not
+cross or twist, feet stay planted while standing, the person keeps balance, nothing goes through
+furniture, doors, objects or the floor. Objects move only when a hand moves them or when they fall.
+
+Your motion is saved when you answer; nothing else is needed. Answer with the JSON your output
+format asks for.

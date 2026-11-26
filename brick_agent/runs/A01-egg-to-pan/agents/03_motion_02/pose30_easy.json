@@ -1,0 +1,1 @@
+﻿{"name":"door_at_30_easy","base":"current","hips_fixed":true,"hands":{"Right":{"palm_centre":[1.263,0.95,1.299],"palm_facing":[0.5,0,-0.866],"fingers_pointing":[0.866,0,0.5],"elbow_swivel_deg":10}},"joint_angles":{"spine_flexion":5,"spine_rotation":-25,"spine_lateral":0},"look_at":[1.263,1.1,1.299],"doors":{"Fridge_1 door":30},"view":["front","right","top"]}

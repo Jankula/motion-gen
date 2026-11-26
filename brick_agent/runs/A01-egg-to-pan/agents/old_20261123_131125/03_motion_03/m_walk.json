@@ -1,0 +1,1 @@
+{"action":"add","step":{"type":"walk","label":"Small steps to egg standing spot","seconds":2.0,"walk":{"to_xz":[1.382,1.412],"facing_deg":104.4},"hands":{"Left":"free","Right":"free"},"fingers":{"Left":"keep","Right":"keep"}}}

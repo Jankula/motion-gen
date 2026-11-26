@@ -1,0 +1,15 @@
+Namespace(batch_size=64, split='demo', lr=0.01, n_iter=250, partial=-1, w_cont_hand=2.5, sharpen_thresh=-1, ncomps=15, w_cont_asym=2, w_opt_trans=0.3, w_opt_rot=1, w_opt_pose=1.0, caps_rad=0.001, caps_hand=False, cont_method=0, caps_top=0.0005, caps_bot=-0.001, w_pen_cost=320, pen_it=0, w_obj_rot=0, rand_re=8, rand_re_trans=0.02, rand_re_rot=5, vis_method=1, vis=False, video=False, min_cont=1, test_dataset='data/ho3d_image_demo.pkl')
+Running split demo
+Cutting samples with less than 1 points in contact. Was size 11
+Dataset loaded in 0.02 sec, 10 samples
+Shuffle: False
+Loading checkpoint file: checkpoints\deepcontact_checkpoint.pt
+Backbone params: 1424138
+  0%|          | 0/1 [00:00<?, ?it/s]100%|##########| 1/1 [07:53<00:00, 473.46s/it]100%|##########| 1/1 [07:57<00:00, 477.57s/it]
+Doing random optimization restarts
+Saving to data/optimized_demo.pkl. Len 10
+Elapsed time: 478.9968795776367
+
+real	8m11.812s
+user	0m0.047s
+sys	0m0.015s

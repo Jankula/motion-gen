@@ -29,6 +29,8 @@ REPLAN_FRAMES = 15        # a new target every 0.5 s
 STOP_DISTANCE = 1.3       # switch to the stop when this little path is left and no corner is ahead
 CORNER_DEG = 20.0         # turns sharper than this count as corners
 CORNER_NEAR = 0.5         # the target may go round a corner once the person is this close to it
+GUARD_CLEARANCE = 0.20    # hips to furniture, at least (m); the path itself keeps WALK_RADIUS = 0.28
+GUARD_TRIES = 3           # remakes of one walking piece, the target 0.6 times nearer each time
 
 
 @dataclass
@@ -37,6 +39,8 @@ class Leg:
     path: np.ndarray           # (N, 2) xz polyline of the hips
     end_heading: float         # facing at the stop (0 = +Z, pi/2 = +X)
     pause: bool = True         # stand for one more generation at the stop
+    floor: object = None       # FloorMap: if given, a walking piece whose hips come closer to furniture
+                               # than GUARD_CLEARANCE is undone and made again with a nearer target (M03)
 
 
 @dataclass
@@ -99,8 +103,8 @@ class Walker:
         self.lookahead, self.replan, self.stop_distance = lookahead, replan, stop_distance
         self.hold_at_corners = hold_at_corners
 
-    def _play(self, walk, ctx, target, label, frames=None):
-        g = self.eng.generate(ctx[0], ctx[1], target[0], target[1])
+    def _play(self, walk, ctx, target, label, frames=None, cfg=None):
+        g = self.eng.generate(ctx[0], ctx[1], target[0], target[1], cfg)
         n = g.num_frames if frames is None else min(frames + 1, g.num_frames)
         start = len(walk.pos)
         walk.pos = np.concatenate([walk.pos, g.pos[1:n]])
@@ -134,16 +138,26 @@ class Walker:
             ahead = [c for c in corners if c > s + 1e-6]
             if L - s <= self.stop_distance and not [c for c in ahead if c - s > CORNER_NEAR]:
                 break
-            d = s + self.lookahead
-            if self.hold_at_corners and ahead and ahead[0] - s > CORNER_NEAR:
-                d = min(d, ahead[0])
-            d = min(d, L)
-            xz, direction = point_along(path, min(d, L - 1e-6))
-            if ahead and abs(d - ahead[0]) < 1e-6:                        # at a corner: face halfway round it
-                after = point_along(path, min(d + 1e-3, L - 1e-6))[1]
-                direction = direction + after
-            target = face_pose(*self.window, xz, heading_of(direction))
-            ctx = self._play(walk, ctx, target, f"{leg.name}: walk ({s:.1f} of {L:.1f} m)", frames=self.replan)
+            for attempt in range(GUARD_TRIES + 1):
+                d = s + self.lookahead * 0.6 ** attempt
+                if self.hold_at_corners and ahead and ahead[0] - s > CORNER_NEAR:
+                    d = min(d, ahead[0])
+                d = min(d, L)
+                xz, direction = point_along(path, min(d, L - 1e-6))
+                if ahead and abs(d - ahead[0]) < 1e-6:                        # at a corner: face halfway round it
+                    after = point_along(path, min(d + 1e-3, L - 1e-6))[1]
+                    direction = direction + after
+                target = face_pose(*self.window, xz, heading_of(direction))
+                n0, ctx0 = len(walk.pos), ctx
+                ctx = self._play(walk, ctx, target, f"{leg.name}: walk ({s:.1f} of {L:.1f} m)", frames=self.replan)
+                if leg.floor is None or attempt == GUARD_TRIES:
+                    break
+                if float(np.min(leg.floor.clearance_at(walk.pos[n0:, 0][:, [0, 2]]))) >= GUARD_CLEARANCE:
+                    break
+                walk.pos, walk.quat, walk.contacts = walk.pos[:n0], walk.quat[:n0], walk.contacts[:n0]   # undo, try nearer
+                walk.segments.pop()
+                self.remade = getattr(self, "remade", 0) + 1
+                ctx = ctx0
         stop = face_pose(*self.stand, path[-1], leg.end_heading)
         ctx = self._play(walk, ctx, stop, f"{leg.name}: stop")
         if leg.pause:

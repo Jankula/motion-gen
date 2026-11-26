@@ -1,0 +1,7 @@
+﻿{
+    "query":  "spots",
+    "doors":  {
+                  "Fridge_1 door":  50
+              },
+    "for":  "Egg_1"
+}

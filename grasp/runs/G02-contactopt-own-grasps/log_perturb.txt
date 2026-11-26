@@ -1,0 +1,14 @@
+Backbone params: 1424138
+perturbation study: 27 grasps
+Dataset loaded in 0.00 sec, 27 samples
+  restart 1/8 done, 181 s
+  restart 2/8 done, 322 s
+  restart 3/8 done, 456 s
+  restart 4/8 done, 592 s
+  restart 5/8 done, 731 s
+  restart 6/8 done, 873 s
+  restart 7/8 done, 1002 s
+  restart 8/8 done, 1141 s
+  timing {'deepcontact_s': 16.842161893844604, 'optimisation_s': 1140.5962972640991, 'batch': 27}
+saved 27 results
+total 1367 s

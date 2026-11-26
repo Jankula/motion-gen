@@ -1,0 +1,13 @@
+{
+  "done": false,
+  "summary": "Task 2 remains incomplete. Previous motion is preserved.",
+  "steps": [
+    "Inspected the scene and tested handle grasps and opening motions.",
+    "Undid all attempts after validation failures."
+  ],
+  "known_problems": [
+    "No Task 2 frames were added; the fridge door remains at 0°.",
+    "Opening attempts produced joint-limit errors, arm overlap, or penetration.",
+    "The person remains at the starting pose, hands relaxed. Egg_1 is untouched."
+  ]
+}

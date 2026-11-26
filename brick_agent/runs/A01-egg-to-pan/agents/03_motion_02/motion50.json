@@ -1,0 +1,1 @@
+﻿{"action":"add","step":{"type":"pose","label":"finish opening fridge door to 50 degrees","pose":"door_at_50_balanced","seconds":0.8,"hands":{"Right":{"do":"door","door":"Fridge_1 door","to_deg":50},"Left":"free"},"fingers":{"Right":"keep"}}}

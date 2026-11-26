@@ -18,7 +18,8 @@ but NVIDIA's runtime does not use this, and planted feet slide (M00: 6-14 cm/s).
    are nearly straight when planted, at 99.5-99.9% of their length);
 5. bend each leg to reach its ankle position: a two-bone solution for hip and knee that
    keeps the knee in the plane in which MotionBricks bent it. A swinging foot keeps its
-   generated position, also where the hips were lowered;
+   generated position, also where the hips were lowered; optionally (lift_swing) it is lifted
+   where it would go below its standing height, i.e. through the floor;
 6. keep the foot's orientation as generated, except when heel and toe are both planted:
    then the foot is turned so the toe reaches its pinned point too.
 
@@ -92,7 +93,7 @@ def _joints(skel, side):
     return tuple(skel.index(f"{side}{n}") for n in ("Leg", "Shin", "Foot", "ToeBase"))
 
 
-def _pins(skel, wp, contacts, s, side, ground, planted, fade, restep):
+def _pins(skel, wp, contacts, s, side, ground, planted, fade, restep, lift_swing=False):
     """Where the ankle should be in every frame, the toe pins, and bookkeeping."""
     hip, knee, ankle, toe = _joints(skel, side)
     F = len(wp)
@@ -115,14 +116,24 @@ def _pins(skel, wp, contacts, s, side, ground, planted, fade, restep):
     offset[heel_on] = heel_pin[heel_on] - wp[heel_on, ankle]
     offset[use_toe] = toe_pin[use_toe] - wp[use_toe, toe]
     any_on = heel_on | toe_on
+    fade_w = _fade_weights(any_on, fade)
     if any_on.any():
-        offset = _carry(offset, any_on) * _fade_weights(any_on, fade)[:, None]
+        offset = _carry(offset, any_on) * fade_w[:, None]
     # Smooth the switches between pins (heel to toe, one re-planting to the next) over a few frames.
     offset = ndimage.gaussian_filter1d(offset, 1.0, axis=0, mode="nearest") * any_on[:, None] + offset * ~any_on[:, None]
+    lifted = np.zeros(F)
+    if lift_swing and ground:
+        # A swinging foot that goes below its standing height (ankle or toe) is lifted to it.
+        need = np.maximum(ground[side][0] - (wp[:, ankle, 1] + offset[:, 1]), ground[side][1] - (wp[:, toe, 1] + offset[:, 1]))
+        need = ndimage.gaussian_filter1d(ndimage.maximum_filter1d(np.maximum(need, 0.0), 5), 1.0, mode="nearest")
+        lifted = need * (1.0 - fade_w)
+        offset[:, 1] += lifted
     info = {"planted_frames": int(any_on.sum()), "heel_runs": len(_runs(heel_on)), "toe_runs": len(_runs(toe_on)),
             "heel_plantings_after_splitting": len(heel_runs), "toe_plantings_after_splitting": len(toe_runs),
             "largest_ankle_move_cm": round(float(np.linalg.norm(offset, axis=1).max() * 100), 2),
             "median_ankle_move_when_planted_cm": round(float(np.median(np.linalg.norm(offset[any_on], axis=1)) * 100), 2) if any_on.any() else 0.0}
+    if lift_swing:
+        info.update({"swing_frames_lifted": int((lifted > 1e-4).sum()), "swing_lift_max_cm": round(float(lifted.max() * 100), 2)})
     return wp[:, ankle] + offset, heel_on & toe_on, toe_pin, info
 
 
@@ -136,16 +147,18 @@ def _hips_drop(H, T, R):
 
 
 def lock_feet(skel: Skeleton, pos, quat, contacts, ground=None, planted=PLANTED, fade=FADE_FRAMES, restep=RESTEP,
-              lower_hips=True):
+              lower_hips=True, lift_swing=False):
     """Return (pos, quat, report) with planted feet held still. contacts: (F, 4) heel L, toe L, heel R, toe R.
 
     ground: {side: (ankle height, toe height)} when standing flat (standing_heights); planted points are
-    pinned at these heights. Without it they keep their median generated height."""
+    pinned at these heights. Without it they keep their median generated height. lift_swing (needs
+    ground): a swinging foot whose ankle or toe goes below its standing height is lifted to it
+    (M03; M02 ran without)."""
     pos, quat = np.array(pos, float), np.array(quat, float)
     wp, wq = skel.fk(pos, quat)
     report, plan = {}, {}
     for s, side in enumerate(SIDES):
-        target, both, toe_pin, info = _pins(skel, wp, contacts, s, side, ground, planted, fade, restep)
+        target, both, toe_pin, info = _pins(skel, wp, contacts, s, side, ground, planted, fade, restep, lift_swing)
         plan[side] = (target, both, toe_pin)
         report[side] = info
 

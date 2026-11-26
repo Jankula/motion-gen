@@ -1,0 +1,59 @@
+{
+ "name": "03_motion_06",
+ "kind": "motion",
+ "model": "gpt-6.1-sol",
+ "effort": "high",
+ "server_load_s": 20.5,
+ "agent_s": 65.2,
+ "codex_exit": 0,
+ "usage": {
+  "input_tokens": 218693,
+  "cached_input_tokens": 183552,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 1051,
+  "reasoning_output_tokens": 328
+ },
+ "commit": {
+  "committed_frames": 0,
+  "total_frames": 162
+ },
+ "tool_calls": {
+  "count": 6,
+  "by_tool": {
+   "scene": {
+    "count": 3,
+    "seconds": 2.3,
+    "errors": 0
+   },
+   "motion": {
+    "count": 1,
+    "seconds": 0.0,
+    "errors": 0
+   },
+   "view": {
+    "count": 1,
+    "seconds": 6.0,
+    "errors": 0
+   },
+   "_commit": {
+    "count": 1,
+    "seconds": 0.0,
+    "errors": 0
+   }
+  }
+ },
+ "total_s": 91.9,
+ "answer": {
+  "done": false,
+  "summary": "Task 6 cannot begin from the saved scene: its required starting state is missing. No motion was added.",
+  "steps": [
+   "Queried the person, egg, and fridge door; inspected the current pose from three angles."
+  ],
+  "known_problems": [
+   "Person is at hips (1.382, 1.412), facing 104.4\u00b0, rather than (1.050, 1.650), facing 103.6\u00b0.",
+   "Both hands are empty; Egg_1 remains inside the fridge.",
+   "Fridge_1 door is already closed at 0\u00b0, rather than open at 50\u00b0.",
+   "The completed Task 5 state must be restored before animating this task."
+  ]
+ }
+}

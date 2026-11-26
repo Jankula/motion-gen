@@ -1,0 +1,370 @@
+{
+ "s3_hands_up": {
+  "poses_given": 2,
+  "frames": 50,
+  "motion_s": 1.67,
+  "generation_s_cpu": 0.22,
+  "segments": [
+   {
+    "to_pose": 2,
+    "frames": 49,
+    "seconds": 1.63,
+    "tokens": 14,
+    "ms": 216.8
+   }
+  ],
+  "largest_joint_turn_between_frames": {
+   "deg": 8.3,
+   "frame": 38,
+   "joint": "LeftArm"
+  },
+  "hand_height_m": {
+   "start": [
+    0.87,
+    0.84
+   ],
+   "end": [
+    1.91,
+    1.89
+   ]
+  },
+  "render_s": 3.7
+ },
+ "s1_walk_1m": {
+  "poses_given": 10,
+  "frames": 442,
+  "motion_s": 14.73,
+  "generation_s_cpu": 1.49,
+  "segments": [
+   {
+    "to_pose": 2,
+    "frames": 49,
+    "seconds": 1.63,
+    "tokens": 14,
+    "ms": 198.6
+   },
+   {
+    "to_pose": 3,
+    "frames": 49,
+    "seconds": 1.63,
+    "tokens": 14,
+    "ms": 161.9
+   },
+   {
+    "to_pose": 4,
+    "frames": 49,
+    "seconds": 1.63,
+    "tokens": 14,
+    "ms": 168.2
+   },
+   {
+    "to_pose": 5,
+    "frames": 49,
+    "seconds": 1.63,
+    "tokens": 14,
+    "ms": 155.8
+   },
+   {
+    "to_pose": 6,
+    "frames": 49,
+    "seconds": 1.63,
+    "tokens": 14,
+    "ms": 163.6
+   },
+   {
+    "to_pose": 7,
+    "frames": 49,
+    "seconds": 1.63,
+    "tokens": 14,
+    "ms": 157.8
+   },
+   {
+    "to_pose": 8,
+    "frames": 49,
+    "seconds": 1.63,
+    "tokens": 14,
+    "ms": 146.2
+   },
+   {
+    "to_pose": 9,
+    "frames": 49,
+    "seconds": 1.63,
+    "tokens": 14,
+    "ms": 150.2
+   },
+   {
+    "to_pose": 10,
+    "frames": 49,
+    "seconds": 1.63,
+    "tokens": 14,
+    "ms": 183.4
+   }
+  ],
+  "largest_joint_turn_between_frames": {
+   "deg": 14.1,
+   "frame": 71,
+   "joint": "LeftShin"
+  },
+  "foot_skate_while_in_contact": {
+   "median_cm_s": 7.1,
+   "p95_cm_s": 14.0
+  },
+  "hips_path_m": 9.05,
+  "hips_speed_m_s": {
+   "mean": 0.61,
+   "max": 1.48
+  },
+  "render_s": 24.8
+ },
+ "s2_walk_035m": {
+  "poses_given": 10,
+  "frames": 442,
+  "motion_s": 14.73,
+  "generation_s_cpu": 1.52,
+  "segments": [
+   {
+    "to_pose": 2,
+    "frames": 49,
+    "seconds": 1.63,
+    "tokens": 14,
+    "ms": 235.3
+   },
+   {
+    "to_pose": 3,
+    "frames": 49,
+    "seconds": 1.63,
+    "tokens": 14,
+    "ms": 156.8
+   },
+   {
+    "to_pose": 4,
+    "frames": 49,
+    "seconds": 1.63,
+    "tokens": 14,
+    "ms": 171.5
+   },
+   {
+    "to_pose": 5,
+    "frames": 49,
+    "seconds": 1.63,
+    "tokens": 14,
+    "ms": 160.1
+   },
+   {
+    "to_pose": 6,
+    "frames": 49,
+    "seconds": 1.63,
+    "tokens": 14,
+    "ms": 165.3
+   },
+   {
+    "to_pose": 7,
+    "frames": 49,
+    "seconds": 1.63,
+    "tokens": 14,
+    "ms": 163.3
+   },
+   {
+    "to_pose": 8,
+    "frames": 49,
+    "seconds": 1.63,
+    "tokens": 14,
+    "ms": 150.8
+   },
+   {
+    "to_pose": 9,
+    "frames": 49,
+    "seconds": 1.63,
+    "tokens": 14,
+    "ms": 166.7
+   },
+   {
+    "to_pose": 10,
+    "frames": 49,
+    "seconds": 1.63,
+    "tokens": 14,
+    "ms": 148.0
+   }
+  ],
+  "largest_joint_turn_between_frames": {
+   "deg": 4.2,
+   "frame": 114,
+   "joint": "LeftShin"
+  },
+  "foot_skate_while_in_contact": {
+   "median_cm_s": 9.4,
+   "p95_cm_s": 24.5
+  },
+  "hips_path_m": 3.23,
+  "hips_speed_m_s": {
+   "mean": 0.22,
+   "max": 0.45
+  },
+  "render_s": 21.8
+ },
+ "s4_walk_wave": {
+  "poses_given": 10,
+  "frames": 442,
+  "motion_s": 14.73,
+  "generation_s_cpu": 1.5,
+  "segments": [
+   {
+    "to_pose": 2,
+    "frames": 49,
+    "seconds": 1.63,
+    "tokens": 14,
+    "ms": 155.2
+   },
+   {
+    "to_pose": 3,
+    "frames": 49,
+    "seconds": 1.63,
+    "tokens": 14,
+    "ms": 171.4
+   },
+   {
+    "to_pose": 4,
+    "frames": 49,
+    "seconds": 1.63,
+    "tokens": 14,
+    "ms": 159.0
+   },
+   {
+    "to_pose": 5,
+    "frames": 49,
+    "seconds": 1.63,
+    "tokens": 14,
+    "ms": 164.7
+   },
+   {
+    "to_pose": 6,
+    "frames": 49,
+    "seconds": 1.63,
+    "tokens": 14,
+    "ms": 150.5
+   },
+   {
+    "to_pose": 7,
+    "frames": 49,
+    "seconds": 1.63,
+    "tokens": 14,
+    "ms": 165.3
+   },
+   {
+    "to_pose": 8,
+    "frames": 49,
+    "seconds": 1.63,
+    "tokens": 14,
+    "ms": 192.3
+   },
+   {
+    "to_pose": 9,
+    "frames": 49,
+    "seconds": 1.63,
+    "tokens": 14,
+    "ms": 177.5
+   },
+   {
+    "to_pose": 10,
+    "frames": 49,
+    "seconds": 1.63,
+    "tokens": 14,
+    "ms": 162.8
+   }
+  ],
+  "largest_joint_turn_between_frames": {
+   "deg": 16.5,
+   "frame": 105,
+   "joint": "RightArm"
+  },
+  "foot_skate_while_in_contact": {
+   "median_cm_s": 13.1,
+   "p95_cm_s": 29.9
+  },
+  "hips_path_m": 9.05,
+  "hips_speed_m_s": {
+   "mean": 0.61,
+   "max": 1.47
+  },
+  "render_s": 21.0
+ },
+ "s5_fingers": {
+  "poses_given": 10,
+  "frames": 418,
+  "motion_s": 13.93,
+  "generation_s_cpu": 1.48,
+  "segments": [
+   {
+    "to_pose": 2,
+    "frames": 25,
+    "seconds": 0.83,
+    "tokens": 8,
+    "ms": 181.8
+   },
+   {
+    "to_pose": 3,
+    "frames": 49,
+    "seconds": 1.63,
+    "tokens": 14,
+    "ms": 188.3
+   },
+   {
+    "to_pose": 4,
+    "frames": 49,
+    "seconds": 1.63,
+    "tokens": 14,
+    "ms": 156.7
+   },
+   {
+    "to_pose": 5,
+    "frames": 49,
+    "seconds": 1.63,
+    "tokens": 14,
+    "ms": 154.0
+   },
+   {
+    "to_pose": 6,
+    "frames": 49,
+    "seconds": 1.63,
+    "tokens": 14,
+    "ms": 152.5
+   },
+   {
+    "to_pose": 7,
+    "frames": 49,
+    "seconds": 1.63,
+    "tokens": 14,
+    "ms": 144.6
+   },
+   {
+    "to_pose": 8,
+    "frames": 49,
+    "seconds": 1.63,
+    "tokens": 14,
+    "ms": 171.0
+   },
+   {
+    "to_pose": 9,
+    "frames": 49,
+    "seconds": 1.63,
+    "tokens": 14,
+    "ms": 148.7
+   },
+   {
+    "to_pose": 10,
+    "frames": 49,
+    "seconds": 1.63,
+    "tokens": 14,
+    "ms": 171.4
+   }
+  ],
+  "largest_joint_turn_between_frames": {
+   "deg": 28.0,
+   "frame": 222,
+   "joint": "RightHand"
+  },
+  "fingers_max_deg_from_plain_interpolation": 8.54,
+  "hips_moved_m": 0.005,
+  "render_s": 31.6
+ }
+}

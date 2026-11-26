@@ -1,0 +1,20 @@
+{
+ "frames": 99,
+ "fps": 30.0,
+ "steps": [
+  {
+   "label": "Turn and step from doorway to route waypoint",
+   "start": 1,
+   "end": 50,
+   "task": 1
+  },
+  {
+   "label": "Continue to fridge operating area and settle upright",
+   "start": 50,
+   "end": 99,
+   "task": 1
+  }
+ ],
+ "fingers": {},
+ "held": {}
+}

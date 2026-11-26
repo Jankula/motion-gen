@@ -1,0 +1,70 @@
+{
+ "name": "03_motion_02",
+ "kind": "motion",
+ "model": "gpt-6.1-sol",
+ "effort": "high",
+ "server_load_s": 25.1,
+ "agent_s": 1471.7,
+ "codex_exit": 0,
+ "usage": {
+  "input_tokens": 9024933,
+  "cached_input_tokens": 8880384,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 26604,
+  "reasoning_output_tokens": 12875
+ },
+ "commit": {
+  "committed_frames": 132,
+  "total_frames": 231
+ },
+ "tool_calls": {
+  "count": 59,
+  "by_tool": {
+   "scene": {
+    "count": 9,
+    "seconds": 3.2,
+    "errors": 0
+   },
+   "view": {
+    "count": 5,
+    "seconds": 48.5,
+    "errors": 0
+   },
+   "pose": {
+    "count": 16,
+    "seconds": 272.7,
+    "errors": 0
+   },
+   "grasp": {
+    "count": 1,
+    "seconds": 68.9,
+    "errors": 0
+   },
+   "motion": {
+    "count": 27,
+    "seconds": 254.0,
+    "errors": 0
+   },
+   "_commit": {
+    "count": 1,
+    "seconds": 0.1,
+    "errors": 0
+   }
+  }
+ },
+ "total_s": 1508.1,
+ "answer": {
+  "done": true,
+  "summary": "Completed 4.4 seconds of motion. Door remains at 50\u00b0. Finished upright at hips (1.050, 1.650), facing 103.6\u00b0, with both hands empty and relaxed. Egg untouched.",
+  "steps": [
+   "Reached and grasped the handle with the right hand.",
+   "Pulled the door to 50\u00b0.",
+   "Released the handle and returned to rest."
+  ],
+  "known_problems": [
+   "Transient foot-floor penetration up to 1.0 cm and hand-door penetration up to 0.6 cm.",
+   "Brief wrist and shoulder speed warnings at step boundaries; no body-limit errors.",
+   "Small hip shifts and foot pivots occur during the reach and pull."
+  ]
+ }
+}

@@ -1,0 +1,1 @@
+{"action":"add","step":{"type":"pose","label":"Settle upright at egg access spot","pose":"egg_spot_balanced","seconds":0.6,"hands":{"Left":"free","Right":"free"},"fingers":{"Left":"keep","Right":"keep"}}}

@@ -1,0 +1,40 @@
+{
+ "frames": 174,
+ "fps": 30.0,
+ "steps": [
+  {
+   "label": "walk to the fridge",
+   "start": 1,
+   "end": 50,
+   "task": 1
+  },
+  {
+   "label": "reach for the handle",
+   "start": 50,
+   "end": 83,
+   "task": 1
+  },
+  {
+   "label": "take hold of the handle",
+   "start": 83,
+   "end": 100,
+   "task": 1
+  },
+  {
+   "label": "pull the door open",
+   "start": 100,
+   "end": 149,
+   "task": 1
+  },
+  {
+   "label": "let go",
+   "start": 149,
+   "end": 174,
+   "task": 1
+  }
+ ],
+ "fingers": {
+  "Right": {}
+ },
+ "held": {}
+}

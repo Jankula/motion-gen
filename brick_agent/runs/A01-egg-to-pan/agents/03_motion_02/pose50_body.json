@@ -1,0 +1,1 @@
+﻿{"name":"door50_body_lean","base":"standing","stance":{"hips_xz":[1.05,1.65],"facing_deg":175},"hips_fixed":true,"joint_angles":{"spine_flexion":30,"spine_rotation":15,"spine_lateral":20},"look_at":[1.055,1.12,1.058],"doors":{"Fridge_1 door":50},"view":["front","right","top"]}

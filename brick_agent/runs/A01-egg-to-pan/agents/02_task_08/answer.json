@@ -1,0 +1,59 @@
+{
+  "done": false,
+  "reason": "The egg still needs to be placed in the pan. Scene checks confirm the current standing spot has 0.300 m clearance and a 0.626 m horizontal reach to Pan_22.",
+  "task": {
+    "title": "Place the whole egg gently inside the pan",
+    "instruction": "Remain at hips (-0.718,-1.863), facing -179.7°. Look toward the bowl of Pan_22, centred at (-0.721,0.918,-2.489). With balanced footing, soften the knees and lean forward naturally while extending the left hand, maintaining its gentle hold on Egg_1. Bring the egg above the bowl with enough clearance over the rim, then lower it slowly inside until it rests on the interior base. Keep supporting the egg until the base bears its weight, then gently open the fingers and release it without dropping, cracking or rolling it. Withdraw the left hand upward clear of the rim and back toward the body, straighten upright, and relax both arms beside the body. Keep the right hand empty throughout. Leave the pan stationary on its counter and Fridge_1 door fully closed at 0°. Finish comfortably at the same hips position and facing, with both hands empty and relaxed.",
+    "start": {
+      "hips_xz": [-0.718, -1.863],
+      "facing_deg": -179.7,
+      "posture": "Standing upright with balanced footing at the pan standing spot, left elbow bent to support the egg close in front of the torso.",
+      "left_hand": "Gently holding Egg_1 whole and uncracked, fully outside the fridge.",
+      "right_hand": "Empty and relaxed."
+    },
+    "end": {
+      "hips_xz": [-0.718, -1.863],
+      "facing_deg": -179.7,
+      "posture": "Standing comfortably upright with balanced footing at the pan standing spot, arms relaxed beside the body.",
+      "left_hand": "Empty and relaxed.",
+      "right_hand": "Empty and relaxed."
+    },
+    "objects": [
+      {
+        "id": "Egg_1",
+        "position": [],
+        "before": "Whole and uncracked, securely supported in the left hand close in front of the torso; its current position follows the hand.",
+        "after": "Whole and uncracked, released and resting securely on the interior base inside the bowl of Pan_22."
+      },
+      {
+        "id": "Pan_22",
+        "position": [-0.721, 0.918, -2.489],
+        "before": "Stationary on StandardCounterHeightWidth; Egg_1 is not yet inside. Rim reaches approximately y=0.936.",
+        "after": "Stationary in the same position on StandardCounterHeightWidth, containing Egg_1 on its interior base."
+      },
+      {
+        "id": "StandardCounterHeightWidth",
+        "position": [0.487, 0.45, -1.188],
+        "before": "Stationary counter assembly supporting Pan_22; top at y=0.900.",
+        "after": "Unchanged, supporting Pan_22 with Egg_1 inside."
+      },
+      {
+        "id": "Fridge_1 door",
+        "position": [1.695, 0.95, 1.494],
+        "before": "Fully closed at 0°; position identifies its closed handle.",
+        "after": "Unchanged, fully closed at 0° and untouched."
+      }
+    ],
+    "doors": [
+      {
+        "id": "Fridge_1 door",
+        "before_deg": 0,
+        "after_deg": 0
+      }
+    ],
+    "hands": "Left hand gently carries the egg over the rim, lowers it onto the pan's interior base, releases only once supported, then withdraws and relaxes. Right hand remains empty and relaxed.",
+    "success": "Egg_1 rests whole and uncracked on the interior base inside Pan_22, with no hand contact remaining. Pan_22 stays on its counter, the fridge door remains fully closed, and the person finishes upright at hips (-0.718,-1.863), facing -179.7°, with both hands empty and relaxed.",
+    "duration_s": 5,
+    "plan_after_this_task": []
+  }
+}

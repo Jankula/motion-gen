@@ -1,0 +1,83 @@
+{
+ "name": "01_rich_prompt",
+ "kind": "rich_prompt",
+ "model": "gpt-6.1-sol",
+ "effort": "high",
+ "server_load_s": 20.9,
+ "agent_s": 239.4,
+ "codex_exit": 0,
+ "usage": {
+  "input_tokens": 343612,
+  "cached_input_tokens": 305024,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 6003,
+  "reasoning_output_tokens": 2802
+ },
+ "tool_calls": {
+  "count": 38,
+  "by_tool": {
+   "scene": {
+    "count": 38,
+    "seconds": 31.4,
+    "errors": 0
+   }
+  }
+ },
+ "total_s": 267.5,
+ "answer": {
+  "rich_prompt": "In iTHOR FloorPlan1, begin at the kitchen doorway M02 with hips at (x,z)=(0.21,2.16), facing 180\u00b0, hands empty and relaxed. Coordinates are metres, Y up.\n\nRetrieve Egg_1, centred at (2.038,0.813,1.244) inside Fridge_1, behind the initially closed Fridge_1 door. Fridge_1 is centred at (2.016,0.973,1.080). The door's closed handle is at (1.695,0.950,1.494), with hinge at (x,z)=(1.843,0.590). The destination is the bowl of Pan_22, centred at (-0.721,0.918,-2.489), resting on StandardCounterHeightWidth, whose top is at y=0.900. The pan is directly accessible without opening anything.\n\nFirst take the short clear route to the fridge operating area near hips (1.050,1.650), via (0.582,1.862). Open Fridge_1 door with the right hand to approximately 50\u00b0, only far enough to retrieve the egg. Keep clear of its swing. This operating location has checked clearances of at least 0.336 m at the sampled door angles 0\u00b0,15\u00b0,30\u00b0,45\u00b0,50\u00b0.\n\nWith the door held at 50\u00b0, access Egg_1 from the checked standing spot hips (1.382,1.412), facing 104.4\u00b0. This spot has 0.300 m clearance and puts the egg 0.676 m horizontally from the hips. Take the intact egg gently in the left hand and remove it fully from the fridge. Keep it secure while returning to the operating area, then use the free right hand to close Fridge_1 door completely to 0\u00b0. The open-door route between the operating area and egg spot is 0.41 m, essentially its straight distance, with 0.300 m minimum clearance.\n\nClose the fridge before walking toward the pan: the scene checks show that a 50\u00b0 opening obstructs the short fridge-side aisle route. From the operating area, the open-door route to the pan would be 5.77 m versus 3.93 m straight distance. Closing the door restores a checked 4.79 m route with 0.300 m minimum clearance. Carry the egg along that route, down the clear aisle via (1.057,-1.263), then to the pan standing spot at hips (-0.718,-1.863), facing -179.7\u00b0. This spot has 0.300 m clearance and a 0.626 m horizontal reach to the pan.\n\nGently place Egg_1 whole and uncracked inside the bowl of Pan_22, resting on its interior base, and release it once supported. Leave the pan on its counter. Finish standing comfortably at the pan, facing it, with both hands empty and relaxed.",
+  "objects": [
+   {
+    "id": "Egg_1",
+    "role": "Object to transfer intact into the pan",
+    "position": [
+     2.038,
+     0.813,
+     1.244
+    ],
+    "where": "Inside Fridge_1, behind the initially closed Fridge_1 door."
+   },
+   {
+    "id": "Fridge_1",
+    "role": "Source container",
+    "position": [
+     2.016,
+     0.973,
+     1.08
+    ],
+    "where": "Contains Egg_1; access requires opening Fridge_1 door."
+   },
+   {
+    "id": "Fridge_1 door",
+    "role": "Access door to open and close",
+    "position": [
+     1.695,
+     0.95,
+     1.494
+    ],
+    "where": "Position identifies its closed handle; hinge is at x=1.843, z=0.590. Initially at 0\u00b0."
+   },
+   {
+    "id": "Pan_22",
+    "role": "Destination receptacle",
+    "position": [
+     -0.721,
+     0.918,
+     -2.489
+    ],
+    "where": "On StandardCounterHeightWidth; directly accessible."
+   },
+   {
+    "id": "StandardCounterHeightWidth",
+    "role": "Support surface for Pan_22",
+    "position": [
+     0.487,
+     0.45,
+     -1.188
+    ],
+    "where": "Counter assembly supporting the pan; top surface at y=0.900."
+   }
+  ],
+  "end_state": "Egg_1 rests whole and uncracked inside Pan_22. Pan_22 remains on StandardCounterHeightWidth. Fridge_1 door is fully closed at 0\u00b0. The person stands at hips approximately (-0.718,-1.863), facing -179.7\u00b0 toward the pan, hands empty and relaxed."
+ }
+}

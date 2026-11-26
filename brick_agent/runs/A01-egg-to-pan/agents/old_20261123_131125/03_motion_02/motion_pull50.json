@@ -1,0 +1,1 @@
+﻿{"action":"add","step":{"type":"pose","label":"pull fridge door smoothly to 50 degrees","pose":"task2_pull50_final","seconds":1.5,"hands":{"Right":{"do":"door","door":"Fridge_1 door","to_deg":50}},"fingers":{"Right":"keep"}}}

@@ -1,0 +1,1 @@
+This is a test of your tools, not a real task. Use the scene tool described below to find the egg (query objects, match egg) and report its id, its centre position and what it is inside. Then stop.

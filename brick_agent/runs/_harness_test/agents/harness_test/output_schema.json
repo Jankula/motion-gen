@@ -1,0 +1,27 @@
+{
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "id",
+  "centre",
+  "inside",
+  "tool_calls_made"
+ ],
+ "properties": {
+  "id": {
+   "type": "string"
+  },
+  "centre": {
+   "type": "array",
+   "items": {
+    "type": "number"
+   }
+  },
+  "inside": {
+   "type": "string"
+  },
+  "tool_calls_made": {
+   "type": "integer"
+  }
+ }
+}

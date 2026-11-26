@@ -1,0 +1,14 @@
+{
+  "done": true,
+  "summary": "Completed 4.4 seconds of motion. Door remains at 50°. Finished upright at hips (1.050, 1.650), facing 103.6°, with both hands empty and relaxed. Egg untouched.",
+  "steps": [
+    "Reached and grasped the handle with the right hand.",
+    "Pulled the door to 50°.",
+    "Released the handle and returned to rest."
+  ],
+  "known_problems": [
+    "Transient foot-floor penetration up to 1.0 cm and hand-door penetration up to 0.6 cm.",
+    "Brief wrist and shoulder speed warnings at step boundaries; no body-limit errors.",
+    "Small hip shifts and foot pivots occur during the reach and pull."
+  ]
+}

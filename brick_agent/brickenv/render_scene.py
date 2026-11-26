@@ -55,8 +55,13 @@ class SceneRenderer:
         self.labels = labels
         self.lines = list(lines)
 
-    def _build(self, view, body_verts):
+    def _build(self, view, body_verts, moving=None):
+        """moving: {object id: (q, t)} rigid transforms of objects that move; they are drawn as separate meshes."""
         import pyvista as pv
+
+        from . import quat as Q
+
+        moving = moving or {}
 
         pl = pv.Plotter(off_screen=True, window_size=list(self.size), lighting="none")
         pl.set_background("#f5f7fa", top="#c9d6e3")
@@ -77,6 +82,8 @@ class SceneRenderer:
             if top_limit is not None and o.category == "UpperCabinets":
                 continue
             color = HIGHLIGHT if o.id in self.highlight else CATEGORY_COLORS.get(o.category, SMALL_COLOR)
+            if o.id in moving:
+                continue
             pl.add_mesh(pv.PolyData.from_regular_faces(o.vertices, o.faces), color=color, ambient=0.4, diffuse=0.6, specular=0.05)
             if o.id in self.highlight and self.labels:
                 label_pts.append([(lo[0] + hi[0]) / 2, hi[1] + 0.12, (lo[2] + hi[2]) / 2])
@@ -94,6 +101,14 @@ class SceneRenderer:
                 mesh.point_data.active_normals = _vertex_normals(mesh.points, self.faces)
                 pl.add_mesh(mesh, color=BODY_COLOR, interpolation="phong", ambient=0.3, diffuse=0.7, specular=0.1)
                 body = mesh if k == 0 else body
+        dyn = {}
+        for oid, (q, t) in moving.items():
+            o = self.scene.get(oid)
+            color = HIGHLIGHT if oid in self.highlight else CATEGORY_COLORS.get(o.category, SMALL_COLOR)
+            mesh = pv.PolyData.from_regular_faces(Q.rotate(np.asarray(q)[None], o.vertices) + np.asarray(t), o.faces)
+            pl.add_mesh(mesh, color=color, ambient=0.4, diffuse=0.6, specular=0.05)
+            dyn[oid] = mesh
+        self._dyn = dyn
         pl.add_light(pv.Light(position=(0.5, 6.0, 1.0), focal_point=(0, 0, 0), light_type="scene light", intensity=0.8))
         pl.add_light(pv.Light(light_type="headlight", intensity=0.4))
         pl.camera.position = view["position"]
@@ -107,9 +122,9 @@ class SceneRenderer:
         pl.show(auto_close=False)
         return pl, body
 
-    def still(self, view, body_verts=None, path=None):
-        """body_verts: one body (V, 3), or several (K, V, 3) drawn together."""
-        pl, _ = self._build(view, body_verts)
+    def still(self, view, body_verts=None, path=None, moving=None):
+        """body_verts: one body (V, 3), or several (K, V, 3) drawn together; moving: {id: (q, t)}."""
+        pl, _ = self._build(view, body_verts, moving)
         img = pl.screenshot(return_img=True)
         pl.close()
         if path:
@@ -118,11 +133,17 @@ class SceneRenderer:
             Image.fromarray(img).save(path)
         return img
 
-    def video(self, view, body_frames, path, fps=30, title=None):
+    def video(self, view, body_frames, path, fps=30, title=None, moving=None, captions=None):
+        """moving: {object id: (q (F, 4), t (F, 3))} per frame; captions: one text per frame (or None)."""
         import imageio.v2 as imageio
         from PIL import Image, ImageDraw, ImageFont
 
-        pl, body = self._build(view, body_frames[0])
+        from . import quat as Q
+
+        moving = moving or {}
+        pl, body = self._build(view, body_frames[0], {k: (q[0], t[0]) for k, (q, t) in moving.items()})
+        dyn = self._dyn
+        rest = {k: self.scene.get(k).vertices for k in moving}
         Path(path).parent.mkdir(parents=True, exist_ok=True)
         font = ImageFont.load_default(size=18)
         with imageio.get_writer(path, fps=fps, codec="libx264", quality=7, macro_block_size=8,
@@ -130,11 +151,17 @@ class SceneRenderer:
             for i, v in enumerate(body_frames):
                 body.points = v
                 body.point_data.active_normals = _vertex_normals(body.points, self.faces)
+                for k, (q, t) in moving.items():
+                    dyn[k].points = Q.rotate(np.asarray(q[i])[None], rest[k]) + np.asarray(t[i])
                 pl.render()
                 img = pl.screenshot(return_img=True)
-                if title:
+                if title or captions:
                     im = Image.fromarray(img)
-                    ImageDraw.Draw(im).text((12, 8), f"{title}   t = {i / fps:5.2f} s", fill=(20, 20, 20), font=font)
+                    d = ImageDraw.Draw(im)
+                    if title:
+                        d.text((12, 8), f"{title}   t = {i / fps:5.2f} s", fill=(20, 20, 20), font=font)
+                    if captions and captions[i]:
+                        d.text((12, 32), captions[i], fill=(20, 20, 20), font=font)
                     img = np.asarray(im)
                 w.append_data(img)
         pl.close()

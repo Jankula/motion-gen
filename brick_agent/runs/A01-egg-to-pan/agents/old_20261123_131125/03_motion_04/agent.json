@@ -1,0 +1,62 @@
+{
+ "name": "03_motion_04",
+ "kind": "motion",
+ "model": "gpt-6.1-sol",
+ "effort": "high",
+ "server_load_s": 20.6,
+ "agent_s": 118.7,
+ "codex_exit": 0,
+ "usage": {
+  "input_tokens": 387568,
+  "cached_input_tokens": 344960,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 2384,
+  "reasoning_output_tokens": 999
+ },
+ "commit": {
+  "committed_frames": 0,
+  "total_frames": 162
+ },
+ "tool_calls": {
+  "count": 8,
+  "by_tool": {
+   "scene": {
+    "count": 4,
+    "seconds": 4.7,
+    "errors": 0
+   },
+   "view": {
+    "count": 1,
+    "seconds": 7.9,
+    "errors": 0
+   },
+   "pose": {
+    "count": 1,
+    "seconds": 24.1,
+    "errors": 0
+   },
+   "motion": {
+    "count": 1,
+    "seconds": 0.0,
+    "errors": 0
+   },
+   "_commit": {
+    "count": 1,
+    "seconds": 0.0,
+    "errors": 0
+   }
+  }
+ },
+ "total_s": 145.4,
+ "answer": {
+  "done": false,
+  "summary": "Retrieval is blocked by the starting scene: the fridge door is closed.",
+  "steps": [
+   "Inspected the person, egg, door, and current pose.",
+   "Added no motion; preserved the existing scene."
+  ],
+  "known_problems": [
+   "Fridge_1 door is at 0\u00b0, but Task 4 requires it stationary at 50\u00b0. The starting state must be corrected, or opening the door must be authorized, before retrieval can proceed."
+  ]
+ }
+}

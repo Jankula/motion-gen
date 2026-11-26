@@ -1,0 +1,171 @@
+{
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "done",
+  "reason",
+  "task"
+ ],
+ "properties": {
+  "done": {
+   "type": "boolean"
+  },
+  "reason": {
+   "type": "string"
+  },
+  "task": {
+   "anyOf": [
+    {
+     "type": "null"
+    },
+    {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "title",
+      "instruction",
+      "start",
+      "end",
+      "objects",
+      "doors",
+      "hands",
+      "success",
+      "duration_s"
+     ],
+     "properties": {
+      "title": {
+       "type": "string"
+      },
+      "instruction": {
+       "type": "string"
+      },
+      "start": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "hips_xz",
+        "facing_deg",
+        "posture",
+        "left_hand",
+        "right_hand"
+       ],
+       "properties": {
+        "hips_xz": {
+         "type": "array",
+         "items": {
+          "type": "number"
+         }
+        },
+        "facing_deg": {
+         "type": "number"
+        },
+        "posture": {
+         "type": "string"
+        },
+        "left_hand": {
+         "type": "string"
+        },
+        "right_hand": {
+         "type": "string"
+        }
+       }
+      },
+      "end": {
+       "type": "object",
+       "additionalProperties": false,
+       "required": [
+        "hips_xz",
+        "facing_deg",
+        "posture",
+        "left_hand",
+        "right_hand"
+       ],
+       "properties": {
+        "hips_xz": {
+         "type": "array",
+         "items": {
+          "type": "number"
+         }
+        },
+        "facing_deg": {
+         "type": "number"
+        },
+        "posture": {
+         "type": "string"
+        },
+        "left_hand": {
+         "type": "string"
+        },
+        "right_hand": {
+         "type": "string"
+        }
+       }
+      },
+      "objects": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "id",
+         "position",
+         "before",
+         "after"
+        ],
+        "properties": {
+         "id": {
+          "type": "string"
+         },
+         "position": {
+          "type": "array",
+          "items": {
+           "type": "number"
+          }
+         },
+         "before": {
+          "type": "string"
+         },
+         "after": {
+          "type": "string"
+         }
+        }
+       }
+      },
+      "doors": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+         "id",
+         "before_deg",
+         "after_deg"
+        ],
+        "properties": {
+         "id": {
+          "type": "string"
+         },
+         "before_deg": {
+          "type": "number"
+         },
+         "after_deg": {
+          "type": "number"
+         }
+        }
+       }
+      },
+      "hands": {
+       "type": "string"
+      },
+      "success": {
+       "type": "string"
+      },
+      "duration_s": {
+       "type": "number"
+      }
+     }
+    }
+   ]
+  }
+ }
+}

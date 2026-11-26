@@ -1,0 +1,835 @@
+{
+ "door": {
+  "pieces_faces": 1012,
+  "hinge_xz": [
+   1.843,
+   0.59
+  ],
+  "handle": [
+   1.695,
+   0.95,
+   1.494
+  ],
+  "handle_at_deg": {
+   "0": [
+    1.695,
+    0.95,
+    1.494
+   ],
+   "30": [
+    1.263,
+    0.95,
+    1.299
+   ],
+   "45": [
+    1.099,
+    0.95,
+    1.125
+   ],
+   "65": [
+    0.961,
+    0.95,
+    0.838
+   ],
+   "90": [
+    0.939,
+    0.95,
+    0.442
+   ]
+  }
+ },
+ "pan": {
+  "bowl_centre": [
+   -0.721,
+   0.918,
+   -2.411
+  ],
+  "inner_bottom_y": 0.9048
+ },
+ "grasps": {
+  "egg": {
+   "offset_cm": [
+    -1.0,
+    3.0,
+    1.0
+   ],
+   "curls_deg": {
+    "Thumb": 30.0,
+    "Index": 50.0,
+    "Middle": 42.5,
+    "Ring": 47.5,
+    "Pinky": 85.0
+   },
+   "contact": {
+    "Thumb": 0.05,
+    "Index": -1.37,
+    "Middle": 2.2,
+    "Ring": -0.07,
+    "Pinky": 1.85,
+    "palm_and_fingers_in_contact": [
+     "Thumb",
+     "Index",
+     "Middle",
+     "Ring",
+     "Pinky"
+    ],
+    "deepest_mm": 1.37
+   }
+  },
+  "handle, right hand": {
+   "offset_cm": [
+    4.0,
+    2.5,
+    0.0
+   ],
+   "curls_deg": {
+    "Thumb": 70.0,
+    "Index": 85.0,
+    "Middle": 85.0,
+    "Ring": 85.0,
+    "Pinky": 85.0
+   },
+   "contact": {
+    "Thumb": 23.59,
+    "Index": 0.82,
+    "Middle": 2.23,
+    "Ring": 7.98,
+    "Pinky": 14.07,
+    "palm_and_fingers_in_contact": [
+     "Index",
+     "Middle"
+    ],
+    "deepest_mm": 0.0
+   }
+  },
+  "handle, left hand": {
+   "offset_cm": [
+    4.0,
+    2.5,
+    0.0
+   ],
+   "curls_deg": {
+    "Thumb": 70.0,
+    "Index": 85.0,
+    "Middle": 85.0,
+    "Ring": 85.0,
+    "Pinky": 85.0
+   },
+   "contact": {
+    "Thumb": 23.56,
+    "Index": 1.73,
+    "Middle": 4.83,
+    "Ring": 2.19,
+    "Pinky": 10.36,
+    "palm_and_fingers_in_contact": [
+     "Index",
+     "Middle",
+     "Ring"
+    ],
+    "deepest_mm": 0.0
+   }
+  }
+ },
+ "spots": {
+  "open the door": {
+   "xz": [
+    1.15,
+    1.75
+   ],
+   "clearance_m": 0.581
+  },
+  "door pulled open": {
+   "xz": [
+    0.535,
+    1.33
+   ],
+   "facing_deg": 125.0,
+   "clearance_m": 0.3,
+   "walk_m": 0.75
+  },
+  "take the egg": {
+   "xz": [
+    1.407,
+    1.637
+   ],
+   "facing_deg": 122.0
+  },
+  "take the open door": {
+   "xz": [
+    0.535,
+    1.33
+   ],
+   "facing_deg": 95.0,
+   "clearance_m": 0.3,
+   "walk_m": 0.96
+  },
+  "door pushed to 30 degrees": {
+   "xz": [
+    0.672,
+    1.403
+   ],
+   "facing_deg": 85.0,
+   "clearance_m": 0.4,
+   "walk_m": 0.17
+  },
+  "the pan": {
+   "xz": [
+    -0.718,
+    -1.863
+   ],
+   "facing_deg": -179.6
+  }
+ },
+ "place": {
+  "tries": [
+   {
+    "fingers_down_deg": 0.0,
+    "shortfall_cm": 0.42
+   }
+  ],
+  "fingers_down_deg": 0.0
+ },
+ "grasp_in_place": {
+  "fingers": {
+   "Thumb": {
+    "curl_deg": 27.5,
+    "touches": true,
+    "gap_mm": 0.44,
+    "depth_at_start_mm": 0.0,
+    "clear_curl_deg": 0.0
+   },
+   "Index": {
+    "curl_deg": 47.5,
+    "touches": true,
+    "gap_mm": 0.01,
+    "depth_at_start_mm": 0.0,
+    "clear_curl_deg": 0.0
+   },
+   "Middle": {
+    "curl_deg": 42.5,
+    "touches": true,
+    "gap_mm": 0.17,
+    "depth_at_start_mm": 0.0,
+    "clear_curl_deg": 0.0
+   },
+   "Ring": {
+    "curl_deg": 45.0,
+    "touches": true,
+    "gap_mm": 0.49,
+    "depth_at_start_mm": 0.0,
+    "clear_curl_deg": 0.0
+   },
+   "Pinky": {
+    "curl_deg": 85.0,
+    "touches": false,
+    "gap_mm": 2.68,
+    "depth_at_start_mm": 0.0,
+    "clear_curl_deg": 0.0
+   }
+  },
+  "contact": {
+   "Thumb": 0.44,
+   "Index": -1.87,
+   "Middle": -1.83,
+   "Ring": 0.49,
+   "Pinky": 2.68,
+   "palm_and_fingers_in_contact": [
+    "Thumb",
+    "Index",
+    "Middle",
+    "Ring",
+    "Pinky"
+   ],
+   "deepest_mm": 1.87
+  }
+ },
+ "handle_grip_in_place": {
+  "right": {
+   "Thumb": {
+    "curl_deg": 70.0,
+    "touches": false,
+    "gap_mm": 21.23,
+    "depth_at_start_mm": 6.79,
+    "clear_curl_deg": 30.0
+   },
+   "Index": {
+    "curl_deg": 32.5,
+    "touches": true,
+    "gap_mm": 0.08,
+    "depth_at_start_mm": 35.46,
+    "clear_curl_deg": 25.0
+   },
+   "Middle": {
+    "curl_deg": 30.0,
+    "touches": true,
+    "gap_mm": 0.01,
+    "depth_at_start_mm": 37.73,
+    "clear_curl_deg": 25.0
+   },
+   "Ring": {
+    "curl_deg": 85.0,
+    "touches": false,
+    "gap_mm": 6.13,
+    "depth_at_start_mm": 26.76,
+    "clear_curl_deg": 75.0
+   },
+   "Pinky": {
+    "curl_deg": 85.0,
+    "touches": false,
+    "gap_mm": 11.7,
+    "depth_at_start_mm": 7.29,
+    "clear_curl_deg": 52.5
+   }
+  },
+  "left": {
+   "Thumb": {
+    "curl_deg": 70.0,
+    "touches": false,
+    "gap_mm": 22.7,
+    "depth_at_start_mm": 5.3,
+    "clear_curl_deg": 30.0
+   },
+   "Index": {
+    "curl_deg": 22.5,
+    "touches": true,
+    "gap_mm": 0.02,
+    "depth_at_start_mm": 31.14,
+    "clear_curl_deg": 22.5
+   },
+   "Middle": {
+    "curl_deg": 85.0,
+    "touches": false,
+    "gap_mm": 3.72,
+    "depth_at_start_mm": 34.78,
+    "clear_curl_deg": 80.0
+   },
+   "Ring": {
+    "curl_deg": 20.0,
+    "touches": true,
+    "gap_mm": 0.18,
+    "depth_at_start_mm": 23.57,
+    "clear_curl_deg": 20.0
+   },
+   "Pinky": {
+    "curl_deg": 85.0,
+    "touches": false,
+    "gap_mm": 10.07,
+    "depth_at_start_mm": 6.66,
+    "clear_curl_deg": 57.5
+   }
+  }
+ },
+ "walking_pieces_remade": 0,
+ "elbow_turned": {
+  "at the egg": {
+   "frames_turned": 73,
+   "largest_turn_deg": 59.9,
+   "least_clearance_before_cm": -4.51,
+   "least_clearance_after_cm": -3.65
+  },
+  "at the pan": {
+   "frames_turned": 0,
+   "largest_turn_deg": 0.0,
+   "least_clearance_before_cm": 6.89,
+   "least_clearance_after_cm": 6.89
+  }
+ },
+ "egg_drop_on_release": {
+  "mm": 2.17,
+  "frames": 1
+ },
+ "egg": {
+  "attached_frame": 287,
+  "released_frame": 800,
+  "final_centre": [
+   -0.7225,
+   0.9345,
+   -2.3718
+  ],
+  "target_centre": [
+   -0.7209,
+   0.9366,
+   -2.3712
+  ],
+  "final_centre_error_cm": 0.27,
+  "gap_to_pan_surface_mm": 0.0
+ },
+ "steps": [
+  {
+   "step": "reach for the handle",
+   "frames": 49,
+   "seconds": 1.63,
+   "penetrating_frames": 1,
+   "deepest_cm": 0.51,
+   "objects": {
+    "Fridge_1 door": 1
+   }
+  },
+  {
+   "step": "take hold of the handle",
+   "frames": 17,
+   "seconds": 0.57,
+   "penetrating_frames": 0,
+   "deepest_cm": 0.0,
+   "objects": {}
+  },
+  {
+   "step": "pull the door open, stepping back",
+   "frames": 49,
+   "seconds": 1.63,
+   "penetrating_frames": 3,
+   "deepest_cm": 0.0,
+   "objects": {}
+  },
+  {
+   "step": "let go of the handle",
+   "frames": 17,
+   "seconds": 0.57,
+   "penetrating_frames": 0,
+   "deepest_cm": 0.0,
+   "objects": {}
+  },
+  {
+   "step": "step to the fridge",
+   "frames": 89,
+   "seconds": 2.97,
+   "penetrating_frames": 18,
+   "deepest_cm": 0.81,
+   "objects": {
+    "Fridge_1 door": 10
+   }
+  },
+  {
+   "step": "reach for the egg",
+   "frames": 49,
+   "seconds": 1.63,
+   "penetrating_frames": 15,
+   "deepest_cm": 2.44,
+   "objects": {
+    "Fridge_1": 15,
+    "Egg_1": 4
+   }
+  },
+  {
+   "step": "close the fingers on the egg",
+   "frames": 17,
+   "seconds": 0.57,
+   "penetrating_frames": 17,
+   "deepest_cm": 2.1,
+   "objects": {
+    "Fridge_1": 17
+   }
+  },
+  {
+   "step": "lift the egg out",
+   "frames": 49,
+   "seconds": 1.63,
+   "penetrating_frames": 25,
+   "deepest_cm": 3.59,
+   "objects": {
+    "Fridge_1": 25
+   }
+  },
+  {
+   "step": "step back out past the door",
+   "frames": 89,
+   "seconds": 2.97,
+   "penetrating_frames": 32,
+   "deepest_cm": 3.65,
+   "objects": {
+    "StandardIslandHeight": 30
+   }
+  },
+  {
+   "step": "left hand to the door's handle",
+   "frames": 49,
+   "seconds": 1.63,
+   "penetrating_frames": 33,
+   "deepest_cm": 3.37,
+   "objects": {
+    "StandardIslandHeight": 26,
+    "Fridge_1 door": 7
+   }
+  },
+  {
+   "step": "take hold of the handle (left hand)",
+   "frames": 17,
+   "seconds": 0.57,
+   "penetrating_frames": 0,
+   "deepest_cm": 0.0,
+   "objects": {}
+  },
+  {
+   "step": "push the door shut",
+   "frames": 49,
+   "seconds": 1.63,
+   "penetrating_frames": 25,
+   "deepest_cm": 0.79,
+   "objects": {
+    "Fridge_1 door": 25
+   }
+  },
+  {
+   "step": "let go of the handle (left hand); the door swings shut",
+   "frames": 25,
+   "seconds": 0.83,
+   "penetrating_frames": 4,
+   "deepest_cm": 0.64,
+   "objects": {
+    "Fridge_1 door": 4
+   }
+  },
+  {
+   "step": "walk to the pan",
+   "frames": 189,
+   "seconds": 6.3,
+   "penetrating_frames": 3,
+   "deepest_cm": 0.0,
+   "objects": {}
+  },
+  {
+   "step": "put the egg into the pan",
+   "frames": 45,
+   "seconds": 1.5,
+   "penetrating_frames": 0,
+   "deepest_cm": 0.0,
+   "objects": {}
+  },
+  {
+   "step": "let go of the egg",
+   "frames": 17,
+   "seconds": 0.57,
+   "penetrating_frames": 0,
+   "deepest_cm": 0.0,
+   "objects": {}
+  },
+  {
+   "step": "stand up",
+   "frames": 49,
+   "seconds": 1.63,
+   "penetrating_frames": 0,
+   "deepest_cm": 0.0,
+   "objects": {}
+  }
+ ],
+ "motion": {
+  "seconds": 28.87,
+  "generations": 28,
+  "before_foot_lock": {
+   "seconds": 28.87,
+   "planted_foot_speed_median_cmps": 6.07,
+   "planted_foot_speed_p90_cmps": 18.65,
+   "lowest_toe_joint_height_cm": -4.11,
+   "fastest_joint_mps": 5.69,
+   "max_hips_ground_speed_mps": 1.79
+  },
+  "after": {
+   "seconds": 28.87,
+   "planted_foot_speed_median_cmps": 0.72,
+   "planted_foot_speed_p90_cmps": 12.6,
+   "lowest_toe_joint_height_cm": 0.65,
+   "fastest_joint_mps": 5.69,
+   "max_hips_ground_speed_mps": 1.79
+  },
+  "foot_lock": {
+   "Left": {
+    "planted_frames": 724,
+    "heel_runs": 11,
+    "toe_runs": 10,
+    "heel_plantings_after_splitting": 29,
+    "toe_plantings_after_splitting": 40,
+    "largest_ankle_move_cm": 5.04,
+    "median_ankle_move_when_planted_cm": 1.04,
+    "swing_frames_lifted": 63,
+    "swing_lift_max_cm": 1.41,
+    "frames_out_of_reach": 10,
+    "largest_shortfall_cm": 0.11,
+    "solved_ankle_error_max_mm": 0.0
+   },
+   "Right": {
+    "planted_frames": 708,
+    "heel_runs": 11,
+    "toe_runs": 11,
+    "heel_plantings_after_splitting": 27,
+    "toe_plantings_after_splitting": 34,
+    "largest_ankle_move_cm": 3.35,
+    "median_ankle_move_when_planted_cm": 0.96,
+    "swing_frames_lifted": 76,
+    "swing_lift_max_cm": 1.41,
+    "frames_out_of_reach": 5,
+    "largest_shortfall_cm": 0.07,
+    "solved_ankle_error_max_mm": 0.0
+   },
+   "hips_lowered_frames": 354,
+   "hips_lowered_max_cm": 2.5,
+   "bone_length_change_max_mm": 0.0
+  },
+  "arm_corrections_shortfall_max_cm": 3.46,
+  "surface_hand_error_max_cm": 3.46
+ },
+ "contact_checks": {
+  "frames": 866,
+  "penetration_rate": 0.2032,
+  "penetration_rate_furniture_and_walls": 0.1848,
+  "penetration_rate_floor": 0.0185,
+  "deepest_penetration_cm": 3.65,
+  "penetration_sweep": {
+   "1 mm": 0.7044,
+   "2 mm": 0.3152,
+   "5 mm": 0.2032,
+   "10 mm": 0.0958,
+   "20 mm": 0.052,
+   "50 mm": 0.0
+  },
+  "frames_per_object": {
+   "Fridge_1": 57,
+   "StandardIslandHeight": 56,
+   "Fridge_1 door": 47,
+   "Floor": 16,
+   "Egg_1": 4
+  },
+  "floating_rate": 0.0139,
+  "largest_support_gap_cm": 0.94,
+  "lowest_body_point_cm": -0.95
+ },
+ "egg_support": {
+  "frames": 866,
+  "floating_rate": 0.0,
+  "held_frames": 558,
+  "resting_frames": 357,
+  "floating_frames": 0
+ },
+ "key_poses": {
+  "hand on the handle": {
+   "cost": 0.0162,
+   "evaluations": 46,
+   "hips_moved_cm": [
+    -0.1,
+    -2.3,
+    -1.8
+   ],
+   "spine_bend_deg": [
+    8.5,
+    6.8,
+    5.8
+   ],
+   "hands": {
+    "Right": {
+     "shortfall_cm": 0.0,
+     "wrist_deg": 50.0,
+     "surface_hand_error_cm": 0.0
+    }
+   },
+   "feet_shortfall_cm": [
+    0.0,
+    0.0
+   ],
+   "com_offset_cm": 3.2,
+   "smallest_capsule_clearance_cm": 1.3,
+   "solved_again_for_the_surface_hand": false
+  },
+  "door pulled open": {
+   "cost": 0.0854,
+   "evaluations": 150,
+   "hips_moved_cm": [
+    0.4,
+    -3.0,
+    -2.1
+   ],
+   "spine_bend_deg": [
+    20.4,
+    16.8,
+    13.4
+   ],
+   "hands": {
+    "Right": {
+     "shortfall_cm": 0.0,
+     "wrist_deg": 50.1,
+     "surface_hand_error_cm": 0.0
+    }
+   },
+   "feet_shortfall_cm": [
+    0.0,
+    0.0
+   ],
+   "com_offset_cm": 6.0,
+   "smallest_capsule_clearance_cm": -0.0,
+   "solved_again_for_the_surface_hand": false
+  },
+  "hand at the egg": {
+   "cost": 0.2655,
+   "evaluations": 44,
+   "hips_moved_cm": [
+    -4.0,
+    -6.4,
+    -1.2
+   ],
+   "spine_bend_deg": [
+    18.6,
+    17.1,
+    16.3
+   ],
+   "hands": {
+    "Right": {
+     "shortfall_cm": 0.5,
+     "wrist_deg": 48.6,
+     "surface_hand_error_cm": 0.5
+    }
+   },
+   "feet_shortfall_cm": [
+    0.0,
+    0.0
+   ],
+   "com_offset_cm": 6.0,
+   "smallest_capsule_clearance_cm": -0.5,
+   "solved_again_for_the_surface_hand": true
+  },
+  "egg lifted out": {
+   "cost": 0.0087,
+   "evaluations": 18,
+   "hips_moved_cm": [
+    -0.0,
+    0.0,
+    0.0
+   ],
+   "spine_bend_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "hands": {
+    "Right": {
+     "shortfall_cm": 0.0,
+     "wrist_deg": 34.8,
+     "surface_hand_error_cm": 0.0
+    }
+   },
+   "feet_shortfall_cm": [
+    0.0,
+    0.0
+   ],
+   "com_offset_cm": 2.7,
+   "smallest_capsule_clearance_cm": -0.1,
+   "solved_again_for_the_surface_hand": false
+  },
+  "left hand on the open door": {
+   "cost": 0.0358,
+   "evaluations": 93,
+   "hips_moved_cm": [
+    0.9,
+    -3.0,
+    -1.8
+   ],
+   "spine_bend_deg": [
+    12.9,
+    10.2,
+    6.9
+   ],
+   "hands": {
+    "Left": {
+     "shortfall_cm": 0.0,
+     "wrist_deg": 50.1,
+     "surface_hand_error_cm": 0.0
+    },
+    "Right": {
+     "shortfall_cm": 0.0,
+     "wrist_deg": 50.0,
+     "surface_hand_error_cm": 0.0
+    }
+   },
+   "feet_shortfall_cm": [
+    0.0,
+    0.0
+   ],
+   "com_offset_cm": 5.6,
+   "smallest_capsule_clearance_cm": 0.9,
+   "solved_again_for_the_surface_hand": false
+  },
+  "door pushed back": {
+   "cost": 0.01,
+   "evaluations": 150,
+   "hips_moved_cm": [
+    0.9,
+    -1.1,
+    0.0
+   ],
+   "spine_bend_deg": [
+    7.7,
+    7.1,
+    5.5
+   ],
+   "hands": {
+    "Left": {
+     "shortfall_cm": 0.0,
+     "wrist_deg": 50.0,
+     "surface_hand_error_cm": 0.0
+    },
+    "Right": {
+     "shortfall_cm": 0.0,
+     "wrist_deg": 50.0,
+     "surface_hand_error_cm": 0.0
+    }
+   },
+   "feet_shortfall_cm": [
+    0.0,
+    0.0
+   ],
+   "com_offset_cm": 2.8,
+   "smallest_capsule_clearance_cm": 1.4,
+   "solved_again_for_the_surface_hand": true
+  },
+  "egg in the pan": {
+   "cost": 0.2262,
+   "evaluations": 25,
+   "hips_moved_cm": [
+    -0.7,
+    -0.3,
+    -0.2
+   ],
+   "spine_bend_deg": [
+    6.8,
+    6.3,
+    5.9
+   ],
+   "hands": {
+    "Right": {
+     "shortfall_cm": 0.42,
+     "wrist_deg": 50.1,
+     "surface_hand_error_cm": 0.42
+    }
+   },
+   "feet_shortfall_cm": [
+    0.0,
+    0.0
+   ],
+   "com_offset_cm": 3.4,
+   "smallest_capsule_clearance_cm": -0.5,
+   "solved_again_for_the_surface_hand": true
+  }
+ },
+ "door_angles": {
+  "opening_reached": 45.0,
+  "closing_reached": 30.0,
+  "final": 0.0
+ },
+ "timing_seconds": {
+  "grasp_templates": 52.4,
+  "key_poses": 193.1,
+  "motionbricks": 6.67,
+  "foot_lock": 0.32,
+  "hands_on_objects": 15.33,
+  "body_surface": 1.27,
+  "checks": 680.1,
+  "rendering": 106.2,
+  "whole_run": 1100.1
+ },
+ "checks": {
+  "1_key_poses_reach_their_targets": true,
+  "2_egg_grasp_thumb_and_fingers_touch": true,
+  "3_door_opens_and_closes": true,
+  "4_egg_ends_in_the_pan": true,
+  "5_egg_never_floats": true,
+  "6_motion_faster_than_real_time": true
+ },
+ "all_checks_pass": true
+}

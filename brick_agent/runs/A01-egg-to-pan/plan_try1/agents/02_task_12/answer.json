@@ -1,0 +1,52 @@
+{
+  "done": false,
+  "reason": "The refrigerator is open and the person is positioned to retrieve Egg_1; the transfer remains unfinished.",
+  "task": {
+    "title": "Gently take the egg with the right hand",
+    "instruction": "Keep hips at (1.357, 1.237), facing 89.4 degrees, with feet planted and Fridge_1 door stationary at 90 degrees. Look toward Egg_1 at (2.038, 0.813, 1.244). Bend slightly at the hips and knees as needed and reach into the refrigerator with the right hand. Gently cradle the egg with the fingers and thumb, using only enough pressure to secure its intact shell. Lift it clear of its support, then withdraw through the open refrigerator entrance without brushing the shelves, frame, or door. Bring the egg close to the front of the torso in a supported right-hand hold and return to an upright, balanced posture. Keep the left hand empty and relaxed. Leave the door fully open; repositioning clear of its closing sweep must precede closing it in a later task.",
+    "start": {
+      "hips_xz": [1.357, 1.237],
+      "facing_deg": 89.4,
+      "posture": "Standing upright and balanced in front of the accessible refrigerator interior, feet comfortably planted, facing Egg_1.",
+      "left_hand": "Empty and relaxed.",
+      "right_hand": "Empty and relaxed."
+    },
+    "end": {
+      "hips_xz": [1.357, 1.237],
+      "facing_deg": 89.4,
+      "posture": "Standing upright and balanced in front of the refrigerator, feet planted, with the right elbow comfortably bent.",
+      "left_hand": "Empty and relaxed.",
+      "right_hand": "Gently cradling intact Egg_1 close to the front of the torso, completely withdrawn from the refrigerator interior."
+    },
+    "objects": [
+      {
+        "id": "Egg_1",
+        "position": [2.038, 0.813, 1.244],
+        "before": "Intact and untouched inside Fridge_1.",
+        "after": "Intact and securely supported in the right hand close to the torso, outside the refrigerator interior."
+      },
+      {
+        "id": "Fridge_1",
+        "position": [2.016, 0.973, 1.08],
+        "before": "Stationary with door open to 90 degrees; contains Egg_1.",
+        "after": "Stationary with door open to 90 degrees; Egg_1 has been removed."
+      },
+      {
+        "id": "Fridge_1 door",
+        "position": [1.762, 0.64, 1.081],
+        "before": "Stationary at 90 degrees; handle at (0.939, 0.95, 0.442), released.",
+        "after": "Unchanged at 90 degrees; untouched."
+      }
+    ],
+    "doors": [
+      {
+        "id": "Fridge_1 door",
+        "before_deg": 90,
+        "after_deg": 90
+      }
+    ],
+    "hands": "The right hand reaches, gently grasps, lifts, and withdraws Egg_1 into a secure supported hold. The left hand remains empty and relaxed.",
+    "success": "Egg_1 is completely outside the refrigerator interior and securely held intact in the right hand. Hips remain at (1.357, 1.237), facing 89.4 degrees. The left hand is empty, the door remains stationary at 90 degrees, and no other objects are disturbed.",
+    "duration_s": 4
+  }
+}

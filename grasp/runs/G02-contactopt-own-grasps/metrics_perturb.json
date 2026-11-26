@@ -1,0 +1,1593 @@
+[
+ {
+  "grasp": "mug",
+  "level": 1,
+  "draw": 0,
+  "shift_m": 0.01,
+  "turn_deg": 10.0,
+  "seed": 0,
+  "loss": 2.7470414638519287,
+  "timing": {
+   "deepcontact_s": 16.842161893844604,
+   "optimisation_s": 1140.5962972640991,
+   "batch": 27
+  },
+  "before": {
+   "penetration_max_mm": 1.3335402306904969,
+   "verts_pen_over_2mm": 0,
+   "intersection_cm3": 0.264,
+   "coverage_pct": 3.0848329048843186,
+   "parts_in_contact": [
+    "pinky"
+   ],
+   "n_fingers_in_contact": 1,
+   "fingertip_gap_mm": {
+    "index": 21.21528117063569,
+    "middle": 28.64879502709724,
+    "pinky": -1.3335402306904969,
+    "ring": 11.912195180800989,
+    "thumb": 5.124673135853806
+   },
+   "force_closure": true,
+   "epsilon": 0.0429485943231749
+  },
+  "after": {
+   "penetration_max_mm": 6.232724803444302,
+   "verts_pen_over_2mm": 28,
+   "intersection_cm3": 7.840000000000001,
+   "coverage_pct": 19.151670951156813,
+   "parts_in_contact": [
+    "index",
+    "middle",
+    "ring",
+    "thumb",
+    "palm"
+   ],
+   "n_fingers_in_contact": 4,
+   "fingertip_gap_mm": {
+    "index": -0.7458700977419731,
+    "middle": -6.232724803444302,
+    "pinky": 14.49765135726186,
+    "ring": -5.333742572954538,
+    "thumb": -0.659569222986743
+   },
+   "force_closure": true,
+   "epsilon": 0.2404222643649398
+  },
+  "hand_move_mm": 48.04629898071289
+ },
+ {
+  "grasp": "mug",
+  "level": 1,
+  "draw": 1,
+  "shift_m": 0.01,
+  "turn_deg": 10.0,
+  "seed": 0,
+  "loss": 2.7875747680664062,
+  "timing": {
+   "deepcontact_s": 16.842161893844604,
+   "optimisation_s": 1140.5962972640991,
+   "batch": 27
+  },
+  "before": {
+   "penetration_max_mm": 1.7860163939852365,
+   "verts_pen_over_2mm": 0,
+   "intersection_cm3": 0.42400000000000004,
+   "coverage_pct": 3.984575835475578,
+   "parts_in_contact": [
+    "pinky",
+    "palm"
+   ],
+   "n_fingers_in_contact": 1,
+   "fingertip_gap_mm": {
+    "index": 9.018992295382795,
+    "middle": 17.84810986991864,
+    "pinky": -1.7860163939852365,
+    "ring": 3.271998812299365,
+    "thumb": 7.165249859049518
+   },
+   "force_closure": true,
+   "epsilon": 0.03877017591682015
+  },
+  "after": {
+   "penetration_max_mm": 6.639376425221682,
+   "verts_pen_over_2mm": 33,
+   "intersection_cm3": 9.16,
+   "coverage_pct": 19.53727506426735,
+   "parts_in_contact": [
+    "index",
+    "middle",
+    "ring",
+    "thumb",
+    "palm"
+   ],
+   "n_fingers_in_contact": 4,
+   "fingertip_gap_mm": {
+    "index": -0.7944625849092455,
+    "middle": -6.49016728792296,
+    "pinky": 12.961191467983017,
+    "ring": -6.196735373339732,
+    "thumb": -0.3278568868505391
+   },
+   "force_closure": true,
+   "epsilon": 0.2568378698588705
+  },
+  "hand_move_mm": 36.14424133300781
+ },
+ {
+  "grasp": "mug",
+  "level": 1,
+  "draw": 2,
+  "shift_m": 0.01,
+  "turn_deg": 10.0,
+  "seed": 0,
+  "loss": 2.5786120891571045,
+  "timing": {
+   "deepcontact_s": 16.842161893844604,
+   "optimisation_s": 1140.5962972640991,
+   "batch": 27
+  },
+  "before": {
+   "penetration_max_mm": 1.4342669893357765,
+   "verts_pen_over_2mm": 0,
+   "intersection_cm3": 1.5360000000000003,
+   "coverage_pct": 2.956298200514139,
+   "parts_in_contact": [
+    "thumb",
+    "palm"
+   ],
+   "n_fingers_in_contact": 1,
+   "fingertip_gap_mm": {
+    "index": 10.090453965584096,
+    "middle": 19.863876351992772,
+    "pinky": 8.019414967407622,
+    "ring": 5.117218865222584,
+    "thumb": -0.07688045535740473
+   },
+   "force_closure": true,
+   "epsilon": 0.06942726032587533
+  },
+  "after": {
+   "penetration_max_mm": 6.139854640545048,
+   "verts_pen_over_2mm": 30,
+   "intersection_cm3": 8.68,
+   "coverage_pct": 24.164524421593832,
+   "parts_in_contact": [
+    "index",
+    "middle",
+    "pinky",
+    "ring",
+    "thumb",
+    "palm"
+   ],
+   "n_fingers_in_contact": 5,
+   "fingertip_gap_mm": {
+    "index": -1.056298459459508,
+    "middle": -6.103205455437389,
+    "pinky": -0.7759164776262596,
+    "ring": -6.139854640545048,
+    "thumb": -1.652263563420634
+   },
+   "force_closure": true,
+   "epsilon": 0.23485885983281352
+  },
+  "hand_move_mm": 27.926578521728516
+ },
+ {
+  "grasp": "mug",
+  "level": 2,
+  "draw": 0,
+  "shift_m": 0.02,
+  "turn_deg": 20.0,
+  "seed": 0,
+  "loss": 2.7330381870269775,
+  "timing": {
+   "deepcontact_s": 16.842161893844604,
+   "optimisation_s": 1140.5962972640991,
+   "batch": 27
+  },
+  "before": {
+   "penetration_max_mm": 0.0,
+   "verts_pen_over_2mm": 0,
+   "intersection_cm3": 0.008,
+   "coverage_pct": 0.12853470437017994,
+   "parts_in_contact": [
+    "thumb"
+   ],
+   "n_fingers_in_contact": 1,
+   "fingertip_gap_mm": {
+    "index": 25.936575036274704,
+    "middle": 35.72229293512757,
+    "pinky": 26.486598629740627,
+    "ring": 31.305166944720664,
+    "thumb": 8.640676006435202
+   },
+   "force_closure": false,
+   "epsilon": 0.0
+  },
+  "after": {
+   "penetration_max_mm": 9.037439765903764,
+   "verts_pen_over_2mm": 34,
+   "intersection_cm3": 6.752000000000001,
+   "coverage_pct": 18.123393316195372,
+   "parts_in_contact": [
+    "index",
+    "middle",
+    "pinky",
+    "ring",
+    "thumb",
+    "palm"
+   ],
+   "n_fingers_in_contact": 5,
+   "fingertip_gap_mm": {
+    "index": -0.669411547966231,
+    "middle": -2.7747304942897846,
+    "pinky": -2.7891172002024813,
+    "ring": -9.037439765903764,
+    "thumb": -0.909897928289505
+   },
+   "force_closure": true,
+   "epsilon": 0.238012451403528
+  },
+  "hand_move_mm": 36.84196472167969
+ },
+ {
+  "grasp": "mug",
+  "level": 2,
+  "draw": 1,
+  "shift_m": 0.02,
+  "turn_deg": 20.0,
+  "seed": 0,
+  "loss": 2.580185651779175,
+  "timing": {
+   "deepcontact_s": 16.842161893844604,
+   "optimisation_s": 1140.5962972640991,
+   "batch": 27
+  },
+  "before": {
+   "penetration_max_mm": 0.0,
+   "verts_pen_over_2mm": 0,
+   "intersection_cm3": 0.05600000000000001,
+   "coverage_pct": 0.6426735218508998,
+   "parts_in_contact": [
+    "palm"
+   ],
+   "n_fingers_in_contact": 0,
+   "fingertip_gap_mm": {
+    "index": 40.871327766564505,
+    "middle": 42.1792301652853,
+    "pinky": 3.359896020539667,
+    "ring": 28.171591031931253,
+    "thumb": 22.096660740281763
+   },
+   "force_closure": false,
+   "epsilon": 0.0
+  },
+  "after": {
+   "penetration_max_mm": 8.679524061440233,
+   "verts_pen_over_2mm": 35,
+   "intersection_cm3": 6.5760000000000005,
+   "coverage_pct": 18.380462724935732,
+   "parts_in_contact": [
+    "index",
+    "middle",
+    "pinky",
+    "ring",
+    "thumb"
+   ],
+   "n_fingers_in_contact": 5,
+   "fingertip_gap_mm": {
+    "index": -0.9184295876742158,
+    "middle": -7.239478958305834,
+    "pinky": -2.2637775680431504,
+    "ring": -8.679524061440233,
+    "thumb": -1.2474693360523126
+   },
+   "force_closure": true,
+   "epsilon": 0.25756391781989185
+  },
+  "hand_move_mm": 71.66773986816406
+ },
+ {
+  "grasp": "mug",
+  "level": 2,
+  "draw": 2,
+  "shift_m": 0.02,
+  "turn_deg": 20.0,
+  "seed": 0,
+  "loss": 2.5820040702819824,
+  "timing": {
+   "deepcontact_s": 16.842161893844604,
+   "optimisation_s": 1140.5962972640991,
+   "batch": 27
+  },
+  "before": {
+   "penetration_max_mm": 9.599898917628957,
+   "verts_pen_over_2mm": 65,
+   "intersection_cm3": 24.976000000000003,
+   "coverage_pct": 10.154241645244216,
+   "parts_in_contact": [
+    "index",
+    "middle",
+    "pinky",
+    "ring",
+    "thumb",
+    "palm"
+   ],
+   "n_fingers_in_contact": 5,
+   "fingertip_gap_mm": {
+    "index": -1.1571814287639994,
+    "middle": 6.191357173753256,
+    "pinky": 3.1005499591643764,
+    "ring": -9.599898917628957,
+    "thumb": 7.559091446145506
+   },
+   "force_closure": true,
+   "epsilon": 0.2626184510271571
+  },
+  "after": {
+   "penetration_max_mm": 7.224199465204835,
+   "verts_pen_over_2mm": 33,
+   "intersection_cm3": 11.144,
+   "coverage_pct": 19.794344473007712,
+   "parts_in_contact": [
+    "index",
+    "middle",
+    "ring",
+    "thumb"
+   ],
+   "n_fingers_in_contact": 4,
+   "fingertip_gap_mm": {
+    "index": -3.0138360679826968,
+    "middle": -7.224199465204835,
+    "pinky": 17.557741090375142,
+    "ring": -0.7206348670384266,
+    "thumb": -2.2420958038493746
+   },
+   "force_closure": true,
+   "epsilon": 0.24726510002544583
+  },
+  "hand_move_mm": 37.90122985839844
+ },
+ {
+  "grasp": "mug",
+  "level": 3,
+  "draw": 0,
+  "shift_m": 0.04,
+  "turn_deg": 30.0,
+  "seed": 0,
+  "loss": 2.726754903793335,
+  "timing": {
+   "deepcontact_s": 16.842161893844604,
+   "optimisation_s": 1140.5962972640991,
+   "batch": 27
+  },
+  "before": {
+   "penetration_max_mm": 6.885167048386235,
+   "verts_pen_over_2mm": 17,
+   "intersection_cm3": 0.7040000000000001,
+   "coverage_pct": 1.7994858611825193,
+   "parts_in_contact": [
+    "pinky",
+    "ring"
+   ],
+   "n_fingers_in_contact": 2,
+   "fingertip_gap_mm": {
+    "index": 15.102930778971036,
+    "middle": 8.717305454092958,
+    "pinky": 1.6291378150189273,
+    "ring": -6.885167048386235,
+    "thumb": 12.769238921910148
+   },
+   "force_closure": false,
+   "epsilon": 0.0
+  },
+  "after": {
+   "penetration_max_mm": 8.917010796243366,
+   "verts_pen_over_2mm": 48,
+   "intersection_cm3": 21.368000000000002,
+   "coverage_pct": 24.42159383033419,
+   "parts_in_contact": [
+    "index",
+    "middle",
+    "pinky",
+    "ring",
+    "thumb",
+    "palm"
+   ],
+   "n_fingers_in_contact": 5,
+   "fingertip_gap_mm": {
+    "index": -1.2958945473298866,
+    "middle": -5.7174072322298315,
+    "pinky": 1.33019305833479,
+    "ring": -4.816896223534811,
+    "thumb": -0.913400184373689
+   },
+   "force_closure": true,
+   "epsilon": 0.262650918228162
+  },
+  "hand_move_mm": 49.95142364501953
+ },
+ {
+  "grasp": "mug",
+  "level": 3,
+  "draw": 1,
+  "shift_m": 0.04,
+  "turn_deg": 30.0,
+  "seed": 0,
+  "loss": 2.6939163208007812,
+  "timing": {
+   "deepcontact_s": 16.842161893844604,
+   "optimisation_s": 1140.5962972640991,
+   "batch": 27
+  },
+  "before": {
+   "penetration_max_mm": 9.419129012759255,
+   "verts_pen_over_2mm": 74,
+   "intersection_cm3": 17.520000000000003,
+   "coverage_pct": 10.668380462724937,
+   "parts_in_contact": [
+    "pinky",
+    "ring",
+    "thumb",
+    "palm"
+   ],
+   "n_fingers_in_contact": 3,
+   "fingertip_gap_mm": {
+    "index": 6.893481844220208,
+    "middle": 8.654156032115575,
+    "pinky": -0.9635731265795767,
+    "ring": -9.334625248049704,
+    "thumb": -1.0701406714352046
+   },
+   "force_closure": true,
+   "epsilon": 0.24446250109394518
+  },
+  "after": {
+   "penetration_max_mm": 9.054386615885905,
+   "verts_pen_over_2mm": 49,
+   "intersection_cm3": 18.112000000000002,
+   "coverage_pct": 25.449871465295633,
+   "parts_in_contact": [
+    "index",
+    "middle",
+    "pinky",
+    "ring",
+    "thumb",
+    "palm"
+   ],
+   "n_fingers_in_contact": 5,
+   "fingertip_gap_mm": {
+    "index": -0.5909528269343032,
+    "middle": -4.366078525858548,
+    "pinky": -0.8263584501680681,
+    "ring": -3.4496293228182373,
+    "thumb": -1.1213691329253959
+   },
+   "force_closure": true,
+   "epsilon": 0.2492289295411061
+  },
+  "hand_move_mm": 15.605879783630371
+ },
+ {
+  "grasp": "mug",
+  "level": 3,
+  "draw": 2,
+  "shift_m": 0.04,
+  "turn_deg": 30.0,
+  "seed": 0,
+  "loss": 2.355036497116089,
+  "timing": {
+   "deepcontact_s": 16.842161893844604,
+   "optimisation_s": 1140.5962972640991,
+   "batch": 27
+  },
+  "before": {
+   "penetration_max_mm": 1.501366996602846,
+   "verts_pen_over_2mm": 0,
+   "intersection_cm3": 1.3760000000000001,
+   "coverage_pct": 4.4987146529562985,
+   "parts_in_contact": [
+    "thumb",
+    "palm"
+   ],
+   "n_fingers_in_contact": 1,
+   "fingertip_gap_mm": {
+    "index": 5.437331849936,
+    "middle": 15.059867254388319,
+    "pinky": 23.40009810130635,
+    "ring": 3.2945054396163176,
+    "thumb": -1.1414615321603319
+   },
+   "force_closure": true,
+   "epsilon": 0.10367088733879118
+  },
+  "after": {
+   "penetration_max_mm": 7.507849071021107,
+   "verts_pen_over_2mm": 42,
+   "intersection_cm3": 18.608,
+   "coverage_pct": 23.65038560411311,
+   "parts_in_contact": [
+    "index",
+    "middle",
+    "pinky",
+    "ring",
+    "thumb",
+    "palm"
+   ],
+   "n_fingers_in_contact": 5,
+   "fingertip_gap_mm": {
+    "index": -1.2966805350669781,
+    "middle": -4.080816635136937,
+    "pinky": 11.250514811478967,
+    "ring": -5.450409770577408,
+    "thumb": -0.9835911322867423
+   },
+   "force_closure": true,
+   "epsilon": 0.27563232753600575
+  },
+  "hand_move_mm": 18.573060989379883
+ },
+ {
+  "grasp": "drill",
+  "level": 1,
+  "draw": 0,
+  "shift_m": 0.01,
+  "turn_deg": 10.0,
+  "seed": 0,
+  "loss": 3.3501574993133545,
+  "timing": {
+   "deepcontact_s": 16.842161893844604,
+   "optimisation_s": 1140.5962972640991,
+   "batch": 27
+  },
+  "before": {
+   "penetration_max_mm": 17.22783815436336,
+   "verts_pen_over_2mm": 38,
+   "intersection_cm3": 29.296000000000003,
+   "coverage_pct": 3.7275064267352187,
+   "parts_in_contact": [
+    "pinky",
+    "thumb",
+    "palm"
+   ],
+   "n_fingers_in_contact": 2,
+   "fingertip_gap_mm": {
+    "index": 18.60664333456136,
+    "middle": 28.90130100499701,
+    "pinky": 1.9261581708292494,
+    "ring": 14.293847642337106,
+    "thumb": 4.517849545173297
+   },
+   "force_closure": true,
+   "epsilon": 0.10809128673435704
+  },
+  "after": {
+   "penetration_max_mm": 10.533472089573678,
+   "verts_pen_over_2mm": 61,
+   "intersection_cm3": 6.712000000000001,
+   "coverage_pct": 15.552699228791775,
+   "parts_in_contact": [
+    "index",
+    "middle",
+    "pinky",
+    "ring",
+    "thumb",
+    "palm"
+   ],
+   "n_fingers_in_contact": 5,
+   "fingertip_gap_mm": {
+    "index": -5.56261785573331,
+    "middle": -3.797184808070851,
+    "pinky": -4.295906520790797,
+    "ring": -5.551150992888629,
+    "thumb": -10.533472089573678
+   },
+   "force_closure": true,
+   "epsilon": 0.051738797941322245
+  },
+  "hand_move_mm": 63.44594192504883
+ },
+ {
+  "grasp": "drill",
+  "level": 1,
+  "draw": 1,
+  "shift_m": 0.01,
+  "turn_deg": 10.0,
+  "seed": 0,
+  "loss": 3.422863245010376,
+  "timing": {
+   "deepcontact_s": 16.842161893844604,
+   "optimisation_s": 1140.5962972640991,
+   "batch": 27
+  },
+  "before": {
+   "penetration_max_mm": 13.292258167657302,
+   "verts_pen_over_2mm": 78,
+   "intersection_cm3": 22.360000000000003,
+   "coverage_pct": 5.784061696658098,
+   "parts_in_contact": [
+    "pinky",
+    "thumb",
+    "palm"
+   ],
+   "n_fingers_in_contact": 2,
+   "fingertip_gap_mm": {
+    "index": 7.2592963418274,
+    "middle": 18.350678583300088,
+    "pinky": -3.0364732537095533,
+    "ring": 6.3682563397115635,
+    "thumb": -6.5924782652026295
+   },
+   "force_closure": true,
+   "epsilon": 0.16628400554879974
+  },
+  "after": {
+   "penetration_max_mm": 11.353224326052624,
+   "verts_pen_over_2mm": 83,
+   "intersection_cm3": 11.848,
+   "coverage_pct": 18.50899742930591,
+   "parts_in_contact": [
+    "index",
+    "middle",
+    "pinky",
+    "ring",
+    "thumb",
+    "palm"
+   ],
+   "n_fingers_in_contact": 5,
+   "fingertip_gap_mm": {
+    "index": -4.510561637691242,
+    "middle": -7.391725661321756,
+    "pinky": -4.760879323692486,
+    "ring": -9.447638776161451,
+    "thumb": -11.353224326052624
+   },
+   "force_closure": true,
+   "epsilon": 0.10009289113217508
+  },
+  "hand_move_mm": 47.59571075439453
+ },
+ {
+  "grasp": "drill",
+  "level": 1,
+  "draw": 2,
+  "shift_m": 0.01,
+  "turn_deg": 10.0,
+  "seed": 0,
+  "loss": 3.372107982635498,
+  "timing": {
+   "deepcontact_s": 16.842161893844604,
+   "optimisation_s": 1140.5962972640991,
+   "batch": 27
+  },
+  "before": {
+   "penetration_max_mm": 21.15147135678487,
+   "verts_pen_over_2mm": 95,
+   "intersection_cm3": 43.480000000000004,
+   "coverage_pct": 4.627249357326478,
+   "parts_in_contact": [
+    "pinky",
+    "thumb",
+    "palm"
+   ],
+   "n_fingers_in_contact": 2,
+   "fingertip_gap_mm": {
+    "index": 15.251689398431084,
+    "middle": 19.274296354871982,
+    "pinky": -9.862859863895647,
+    "ring": 3.7750082366897244,
+    "thumb": -3.49681935130258
+   },
+   "force_closure": true,
+   "epsilon": 0.16504570089821732
+  },
+  "after": {
+   "penetration_max_mm": 7.160780047573277,
+   "verts_pen_over_2mm": 86,
+   "intersection_cm3": 12.488000000000001,
+   "coverage_pct": 15.681233933161954,
+   "parts_in_contact": [
+    "index",
+    "middle",
+    "pinky",
+    "ring",
+    "thumb",
+    "palm"
+   ],
+   "n_fingers_in_contact": 5,
+   "fingertip_gap_mm": {
+    "index": -3.6632932489403247,
+    "middle": -5.492272002495955,
+    "pinky": -5.489590029614378,
+    "ring": -6.052162702287496,
+    "thumb": -4.507693581168766
+   },
+   "force_closure": true,
+   "epsilon": 0.08989132676735354
+  },
+  "hand_move_mm": 57.779510498046875
+ },
+ {
+  "grasp": "drill",
+  "level": 2,
+  "draw": 0,
+  "shift_m": 0.02,
+  "turn_deg": 20.0,
+  "seed": 0,
+  "loss": 3.1542699337005615,
+  "timing": {
+   "deepcontact_s": 16.842161893844604,
+   "optimisation_s": 1140.5962972640991,
+   "batch": 27
+  },
+  "before": {
+   "penetration_max_mm": 17.200961919924826,
+   "verts_pen_over_2mm": 228,
+   "intersection_cm3": 34.624,
+   "coverage_pct": 14.267352185089974,
+   "parts_in_contact": [
+    "index",
+    "middle",
+    "pinky",
+    "ring",
+    "thumb",
+    "palm"
+   ],
+   "n_fingers_in_contact": 5,
+   "fingertip_gap_mm": {
+    "index": -16.38993795656402,
+    "middle": 1.1165443191439552,
+    "pinky": -6.864940790163898,
+    "ring": -9.437439742920104,
+    "thumb": -17.200961919924826
+   },
+   "force_closure": true,
+   "epsilon": 0.15031392445915565
+  },
+  "after": {
+   "penetration_max_mm": 10.384600888643348,
+   "verts_pen_over_2mm": 83,
+   "intersection_cm3": 10.056,
+   "coverage_pct": 14.652956298200515,
+   "parts_in_contact": [
+    "index",
+    "middle",
+    "pinky",
+    "ring",
+    "thumb"
+   ],
+   "n_fingers_in_contact": 5,
+   "fingertip_gap_mm": {
+    "index": -2.646825338114848,
+    "middle": -4.834141852488551,
+    "pinky": -8.775183228104856,
+    "ring": -9.475035623841604,
+    "thumb": -10.384600888643348
+   },
+   "force_closure": true,
+   "epsilon": 0.10274184988919602
+  },
+  "hand_move_mm": 33.80206298828125
+ },
+ {
+  "grasp": "drill",
+  "level": 2,
+  "draw": 1,
+  "shift_m": 0.02,
+  "turn_deg": 20.0,
+  "seed": 0,
+  "loss": 2.930849552154541,
+  "timing": {
+   "deepcontact_s": 16.842161893844604,
+   "optimisation_s": 1140.5962972640991,
+   "batch": 27
+  },
+  "before": {
+   "penetration_max_mm": 17.572096057855177,
+   "verts_pen_over_2mm": 39,
+   "intersection_cm3": 22.951999999999998,
+   "coverage_pct": 2.6992287917737787,
+   "parts_in_contact": [
+    "thumb",
+    "palm"
+   ],
+   "n_fingers_in_contact": 1,
+   "fingertip_gap_mm": {
+    "index": 27.063118501245285,
+    "middle": 30.417899463053477,
+    "pinky": 16.970159620302265,
+    "ring": 17.959783626307406,
+    "thumb": -1.2327962916074136
+   },
+   "force_closure": true,
+   "epsilon": 0.08002597022828559
+  },
+  "after": {
+   "penetration_max_mm": 13.83354259016235,
+   "verts_pen_over_2mm": 65,
+   "intersection_cm3": 8.472000000000001,
+   "coverage_pct": 15.681233933161954,
+   "parts_in_contact": [
+    "index",
+    "middle",
+    "pinky",
+    "ring",
+    "thumb",
+    "palm"
+   ],
+   "n_fingers_in_contact": 5,
+   "fingertip_gap_mm": {
+    "index": -3.825993535949873,
+    "middle": -5.542193133441769,
+    "pinky": -4.029501620499973,
+    "ring": -5.770623673893103,
+    "thumb": -13.83354259016235
+   },
+   "force_closure": true,
+   "epsilon": 0.09029510895138368
+  },
+  "hand_move_mm": 53.51278305053711
+ },
+ {
+  "grasp": "drill",
+  "level": 2,
+  "draw": 2,
+  "shift_m": 0.02,
+  "turn_deg": 20.0,
+  "seed": 0,
+  "loss": 3.3027234077453613,
+  "timing": {
+   "deepcontact_s": 16.842161893844604,
+   "optimisation_s": 1140.5962972640991,
+   "batch": 27
+  },
+  "before": {
+   "penetration_max_mm": 14.955125973504247,
+   "verts_pen_over_2mm": 61,
+   "intersection_cm3": 27.688000000000002,
+   "coverage_pct": 3.0848329048843186,
+   "parts_in_contact": [
+    "thumb",
+    "palm"
+   ],
+   "n_fingers_in_contact": 1,
+   "fingertip_gap_mm": {
+    "index": 10.964133136070016,
+    "middle": 27.184420297299198,
+    "pinky": 14.660198690409342,
+    "ring": 19.174102930643564,
+    "thumb": -7.309317619202383
+   },
+   "force_closure": true,
+   "epsilon": 0.13364902875474244
+  },
+  "after": {
+   "penetration_max_mm": 13.392075206133597,
+   "verts_pen_over_2mm": 119,
+   "intersection_cm3": 20.240000000000002,
+   "coverage_pct": 17.866323907455012,
+   "parts_in_contact": [
+    "index",
+    "middle",
+    "pinky",
+    "ring",
+    "thumb",
+    "palm"
+   ],
+   "n_fingers_in_contact": 5,
+   "fingertip_gap_mm": {
+    "index": -4.0567358804253395,
+    "middle": -7.464523704159668,
+    "pinky": -4.0944055382083695,
+    "ring": -6.42814225733056,
+    "thumb": -13.392075206133597
+   },
+   "force_closure": true,
+   "epsilon": 0.15527674567854718
+  },
+  "hand_move_mm": 34.60603332519531
+ },
+ {
+  "grasp": "drill",
+  "level": 3,
+  "draw": 0,
+  "shift_m": 0.04,
+  "turn_deg": 30.0,
+  "seed": 0,
+  "loss": 2.5924792289733887,
+  "timing": {
+   "deepcontact_s": 16.842161893844604,
+   "optimisation_s": 1140.5962972640991,
+   "batch": 27
+  },
+  "before": {
+   "penetration_max_mm": 5.074929703913976,
+   "verts_pen_over_2mm": 2,
+   "intersection_cm3": 1.2000000000000002,
+   "coverage_pct": 1.2853470437017995,
+   "parts_in_contact": [
+    "ring",
+    "thumb"
+   ],
+   "n_fingers_in_contact": 2,
+   "fingertip_gap_mm": {
+    "index": 13.715176834890027,
+    "middle": 12.60302684439889,
+    "pinky": 9.099675233198894,
+    "ring": 1.0647695516256965,
+    "thumb": 6.20042342512529
+   },
+   "force_closure": false,
+   "epsilon": 0.0
+  },
+  "after": {
+   "penetration_max_mm": 10.187427840571253,
+   "verts_pen_over_2mm": 84,
+   "intersection_cm3": 13.608,
+   "coverage_pct": 9.897172236503856,
+   "parts_in_contact": [
+    "index",
+    "middle",
+    "ring",
+    "thumb"
+   ],
+   "n_fingers_in_contact": 4,
+   "fingertip_gap_mm": {
+    "index": -9.269156842399582,
+    "middle": -10.187427840571253,
+    "pinky": 13.218365738916573,
+    "ring": -9.504305696044778,
+    "thumb": -9.627247806256378
+   },
+   "force_closure": true,
+   "epsilon": 0.08316551624764294
+  },
+  "hand_move_mm": 43.0113410949707
+ },
+ {
+  "grasp": "drill",
+  "level": 3,
+  "draw": 1,
+  "shift_m": 0.04,
+  "turn_deg": 30.0,
+  "seed": 0,
+  "loss": 2.8124337196350098,
+  "timing": {
+   "deepcontact_s": 16.842161893844604,
+   "optimisation_s": 1140.5962972640991,
+   "batch": 27
+  },
+  "before": {
+   "penetration_max_mm": 17.340170425229072,
+   "verts_pen_over_2mm": 202,
+   "intersection_cm3": 27.336000000000002,
+   "coverage_pct": 8.611825192802057,
+   "parts_in_contact": [
+    "index",
+    "middle",
+    "ring",
+    "thumb"
+   ],
+   "n_fingers_in_contact": 4,
+   "fingertip_gap_mm": {
+    "index": -17.340170425229072,
+    "middle": -15.68045156030438,
+    "pinky": 12.98929817315181,
+    "ring": -13.903540798768967,
+    "thumb": -15.541591094762646
+   },
+   "force_closure": true,
+   "epsilon": 0.16675435807902578
+  },
+  "after": {
+   "penetration_max_mm": 10.721658827836407,
+   "verts_pen_over_2mm": 73,
+   "intersection_cm3": 10.088000000000001,
+   "coverage_pct": 14.010282776349614,
+   "parts_in_contact": [
+    "index",
+    "middle",
+    "pinky",
+    "ring",
+    "thumb"
+   ],
+   "n_fingers_in_contact": 5,
+   "fingertip_gap_mm": {
+    "index": -3.4811903808190032,
+    "middle": -4.08589805105658,
+    "pinky": -3.491115460854815,
+    "ring": -10.001766307920866,
+    "thumb": -10.721658827836407
+   },
+   "force_closure": true,
+   "epsilon": 0.09770759663547807
+  },
+  "hand_move_mm": 27.801231384277344
+ },
+ {
+  "grasp": "drill",
+  "level": 3,
+  "draw": 2,
+  "shift_m": 0.04,
+  "turn_deg": 30.0,
+  "seed": 0,
+  "loss": 2.9840404987335205,
+  "timing": {
+   "deepcontact_s": 16.842161893844604,
+   "optimisation_s": 1140.5962972640991,
+   "batch": 27
+  },
+  "before": {
+   "penetration_max_mm": 15.346450787233467,
+   "verts_pen_over_2mm": 172,
+   "intersection_cm3": 26.960000000000004,
+   "coverage_pct": 7.197943444730077,
+   "parts_in_contact": [
+    "index",
+    "middle",
+    "ring",
+    "thumb",
+    "palm"
+   ],
+   "n_fingers_in_contact": 4,
+   "fingertip_gap_mm": {
+    "index": -15.346450787233467,
+    "middle": -15.109693767012732,
+    "pinky": 28.717659552889724,
+    "ring": -5.084470577623661,
+    "thumb": -12.334042271853288
+   },
+   "force_closure": true,
+   "epsilon": 0.2607571561164448
+  },
+  "after": {
+   "penetration_max_mm": 11.57869756132946,
+   "verts_pen_over_2mm": 79,
+   "intersection_cm3": 9.448,
+   "coverage_pct": 12.082262210796916,
+   "parts_in_contact": [
+    "index",
+    "middle",
+    "ring",
+    "thumb",
+    "palm"
+   ],
+   "n_fingers_in_contact": 4,
+   "fingertip_gap_mm": {
+    "index": -6.479816240457817,
+    "middle": -4.0090861052433695,
+    "pinky": 21.403319615324232,
+    "ring": -11.57869756132946,
+    "thumb": -6.3971510738098445
+   },
+   "force_closure": true,
+   "epsilon": 0.11009513445896923
+  },
+  "hand_move_mm": 66.09317779541016
+ },
+ {
+  "grasp": "softball",
+  "level": 1,
+  "draw": 0,
+  "shift_m": 0.01,
+  "turn_deg": 10.0,
+  "seed": 0,
+  "loss": 2.5431511402130127,
+  "timing": {
+   "deepcontact_s": 16.842161893844604,
+   "optimisation_s": 1140.5962972640991,
+   "batch": 27
+  },
+  "before": {
+   "penetration_max_mm": 0.0,
+   "verts_pen_over_2mm": 0,
+   "intersection_cm3": 0.0,
+   "coverage_pct": 0.0,
+   "parts_in_contact": [],
+   "n_fingers_in_contact": 0,
+   "fingertip_gap_mm": {
+    "index": 42.73720784877852,
+    "middle": 33.46135362493379,
+    "pinky": 10.26776321272257,
+    "ring": 18.147011075076325,
+    "thumb": 12.854660926614718
+   },
+   "force_closure": false,
+   "epsilon": 0.0
+  },
+  "after": {
+   "penetration_max_mm": 8.687511744336785,
+   "verts_pen_over_2mm": 74,
+   "intersection_cm3": 9.912,
+   "coverage_pct": 15.938303341902312,
+   "parts_in_contact": [
+    "index",
+    "middle",
+    "pinky",
+    "ring",
+    "thumb",
+    "palm"
+   ],
+   "n_fingers_in_contact": 5,
+   "fingertip_gap_mm": {
+    "index": -6.82449769922678,
+    "middle": -5.411085550192085,
+    "pinky": -2.061221399416334,
+    "ring": -8.687511744336785,
+    "thumb": -6.826230046104433
+   },
+   "force_closure": true,
+   "epsilon": 0.14882239189174712
+  },
+  "hand_move_mm": 48.55997085571289
+ },
+ {
+  "grasp": "softball",
+  "level": 1,
+  "draw": 1,
+  "shift_m": 0.01,
+  "turn_deg": 10.0,
+  "seed": 0,
+  "loss": 2.437434673309326,
+  "timing": {
+   "deepcontact_s": 16.842161893844604,
+   "optimisation_s": 1140.5962972640991,
+   "batch": 27
+  },
+  "before": {
+   "penetration_max_mm": 2.258909414210747,
+   "verts_pen_over_2mm": 1,
+   "intersection_cm3": 0.47200000000000003,
+   "coverage_pct": 2.570694087403599,
+   "parts_in_contact": [
+    "pinky",
+    "thumb",
+    "palm"
+   ],
+   "n_fingers_in_contact": 2,
+   "fingertip_gap_mm": {
+    "index": 27.12890890834882,
+    "middle": 19.54418218841188,
+    "pinky": 6.173388701226433,
+    "ring": 6.6545764991635465,
+    "thumb": -2.258909414210747
+   },
+   "force_closure": false,
+   "epsilon": 0.0
+  },
+  "after": {
+   "penetration_max_mm": 6.60411661762714,
+   "verts_pen_over_2mm": 56,
+   "intersection_cm3": 6.992,
+   "coverage_pct": 12.596401028277635,
+   "parts_in_contact": [
+    "index",
+    "middle",
+    "pinky",
+    "ring",
+    "thumb"
+   ],
+   "n_fingers_in_contact": 5,
+   "fingertip_gap_mm": {
+    "index": -5.697028391932376,
+    "middle": -6.60411661762714,
+    "pinky": -1.9922544663756487,
+    "ring": -4.982198930223379,
+    "thumb": -4.15254452608517
+   },
+   "force_closure": true,
+   "epsilon": 0.14450796764234508
+  },
+  "hand_move_mm": 42.365478515625
+ },
+ {
+  "grasp": "softball",
+  "level": 1,
+  "draw": 2,
+  "shift_m": 0.01,
+  "turn_deg": 10.0,
+  "seed": 0,
+  "loss": 2.602975606918335,
+  "timing": {
+   "deepcontact_s": 16.842161893844604,
+   "optimisation_s": 1140.5962972640991,
+   "batch": 27
+  },
+  "before": {
+   "penetration_max_mm": 4.657939552235929,
+   "verts_pen_over_2mm": 10,
+   "intersection_cm3": 0.672,
+   "coverage_pct": 4.113110539845758,
+   "parts_in_contact": [
+    "pinky",
+    "palm"
+   ],
+   "n_fingers_in_contact": 1,
+   "fingertip_gap_mm": {
+    "index": 41.188615830415564,
+    "middle": 26.498000937578148,
+    "pinky": -4.657939552235929,
+    "ring": 7.521933046257053,
+    "thumb": 16.733957399797
+   },
+   "force_closure": false,
+   "epsilon": 0.0
+  },
+  "after": {
+   "penetration_max_mm": 6.093716919444077,
+   "verts_pen_over_2mm": 70,
+   "intersection_cm3": 11.472000000000001,
+   "coverage_pct": 17.223650385604113,
+   "parts_in_contact": [
+    "index",
+    "middle",
+    "pinky",
+    "ring",
+    "thumb",
+    "palm"
+   ],
+   "n_fingers_in_contact": 5,
+   "fingertip_gap_mm": {
+    "index": -4.666356159949683,
+    "middle": -5.630284819461328,
+    "pinky": -2.060539657327599,
+    "ring": -5.94766708504504,
+    "thumb": -6.093716919444077
+   },
+   "force_closure": true,
+   "epsilon": 0.1267397282007232
+  },
+  "hand_move_mm": 41.04712677001953
+ },
+ {
+  "grasp": "softball",
+  "level": 2,
+  "draw": 0,
+  "shift_m": 0.02,
+  "turn_deg": 20.0,
+  "seed": 0,
+  "loss": 2.6548380851745605,
+  "timing": {
+   "deepcontact_s": 16.842161893844604,
+   "optimisation_s": 1140.5962972640991,
+   "batch": 27
+  },
+  "before": {
+   "penetration_max_mm": 11.15352920995784,
+   "verts_pen_over_2mm": 62,
+   "intersection_cm3": 14.088000000000001,
+   "coverage_pct": 4.370179948586118,
+   "parts_in_contact": [
+    "pinky",
+    "palm"
+   ],
+   "n_fingers_in_contact": 1,
+   "fingertip_gap_mm": {
+    "index": 56.39308615866803,
+    "middle": 40.36548595039732,
+    "pinky": -8.308868073253693,
+    "ring": 18.653069582948735,
+    "thumb": 30.965507013642426
+   },
+   "force_closure": true,
+   "epsilon": 0.017090790965411273
+  },
+  "after": {
+   "penetration_max_mm": 7.353142057478644,
+   "verts_pen_over_2mm": 67,
+   "intersection_cm3": 10.816,
+   "coverage_pct": 15.038560411311053,
+   "parts_in_contact": [
+    "index",
+    "middle",
+    "pinky",
+    "ring",
+    "thumb",
+    "palm"
+   ],
+   "n_fingers_in_contact": 5,
+   "fingertip_gap_mm": {
+    "index": -5.136989359270251,
+    "middle": -5.2939369584178415,
+    "pinky": 1.0764568837761614,
+    "ring": -6.281424945618173,
+    "thumb": -7.353142057478644
+   },
+   "force_closure": true,
+   "epsilon": 0.17106196101008153
+  },
+  "hand_move_mm": 62.957122802734375
+ },
+ {
+  "grasp": "softball",
+  "level": 2,
+  "draw": 1,
+  "shift_m": 0.02,
+  "turn_deg": 20.0,
+  "seed": 0,
+  "loss": 2.5249433517456055,
+  "timing": {
+   "deepcontact_s": 16.842161893844604,
+   "optimisation_s": 1140.5962972640991,
+   "batch": 27
+  },
+  "before": {
+   "penetration_max_mm": 0.0,
+   "verts_pen_over_2mm": 0,
+   "intersection_cm3": 0.0,
+   "coverage_pct": 0.0,
+   "parts_in_contact": [],
+   "n_fingers_in_contact": 0,
+   "fingertip_gap_mm": {
+    "index": 31.88507495485416,
+    "middle": 33.21903817033236,
+    "pinky": 32.07555121717895,
+    "ring": 25.00809831065048,
+    "thumb": 2.2874619649594874
+   },
+   "force_closure": false,
+   "epsilon": 0.0
+  },
+  "after": {
+   "penetration_max_mm": 7.627770315097586,
+   "verts_pen_over_2mm": 50,
+   "intersection_cm3": 7.392,
+   "coverage_pct": 15.424164524421593,
+   "parts_in_contact": [
+    "index",
+    "middle",
+    "pinky",
+    "ring",
+    "thumb",
+    "palm"
+   ],
+   "n_fingers_in_contact": 5,
+   "fingertip_gap_mm": {
+    "index": -5.504147939295406,
+    "middle": -4.958317140112495,
+    "pinky": -2.9440732589568377,
+    "ring": -4.550693309177915,
+    "thumb": -7.627770315097586
+   },
+   "force_closure": true,
+   "epsilon": 0.10726045885891188
+  },
+  "hand_move_mm": 37.61198043823242
+ },
+ {
+  "grasp": "softball",
+  "level": 2,
+  "draw": 2,
+  "shift_m": 0.02,
+  "turn_deg": 20.0,
+  "seed": 0,
+  "loss": 2.6172125339508057,
+  "timing": {
+   "deepcontact_s": 16.842161893844604,
+   "optimisation_s": 1140.5962972640991,
+   "batch": 27
+  },
+  "before": {
+   "penetration_max_mm": 16.35151537574169,
+   "verts_pen_over_2mm": 31,
+   "intersection_cm3": 19.080000000000002,
+   "coverage_pct": 2.185089974293059,
+   "parts_in_contact": [
+    "pinky",
+    "palm"
+   ],
+   "n_fingers_in_contact": 1,
+   "fingertip_gap_mm": {
+    "index": 53.114150553199394,
+    "middle": 44.962709857517545,
+    "pinky": 10.956688994025173,
+    "ring": 28.324265308132894,
+    "thumb": 16.42930169730496
+   },
+   "force_closure": false,
+   "epsilon": 0.0
+  },
+  "after": {
+   "penetration_max_mm": 7.401380024960028,
+   "verts_pen_over_2mm": 58,
+   "intersection_cm3": 8.856000000000002,
+   "coverage_pct": 16.709511568123396,
+   "parts_in_contact": [
+    "index",
+    "middle",
+    "pinky",
+    "ring",
+    "thumb",
+    "palm"
+   ],
+   "n_fingers_in_contact": 5,
+   "fingertip_gap_mm": {
+    "index": -4.945776096361768,
+    "middle": -7.401380024960028,
+    "pinky": -2.6211282645147516,
+    "ring": -6.041676963274215,
+    "thumb": -7.2142264832508625
+   },
+   "force_closure": true,
+   "epsilon": 0.10473145305634211
+  },
+  "hand_move_mm": 57.98297882080078
+ },
+ {
+  "grasp": "softball",
+  "level": 3,
+  "draw": 0,
+  "shift_m": 0.04,
+  "turn_deg": 30.0,
+  "seed": 0,
+  "loss": 2.875483751296997,
+  "timing": {
+   "deepcontact_s": 16.842161893844604,
+   "optimisation_s": 1140.5962972640991,
+   "batch": 27
+  },
+  "before": {
+   "penetration_max_mm": 18.805399402305753,
+   "verts_pen_over_2mm": 47,
+   "intersection_cm3": 50.304,
+   "coverage_pct": 1.9280205655526992,
+   "parts_in_contact": [
+    "thumb",
+    "palm"
+   ],
+   "n_fingers_in_contact": 1,
+   "fingertip_gap_mm": {
+    "index": 61.918006340217545,
+    "middle": 65.01264145106956,
+    "pinky": 47.652889928239354,
+    "ring": 55.94209507073032,
+    "thumb": 11.412957177752856
+   },
+   "force_closure": false,
+   "epsilon": 0.0
+  },
+  "after": {
+   "penetration_max_mm": 8.31166986827,
+   "verts_pen_over_2mm": 83,
+   "intersection_cm3": 12.936000000000002,
+   "coverage_pct": 19.408740359897173,
+   "parts_in_contact": [
+    "index",
+    "middle",
+    "pinky",
+    "ring",
+    "thumb",
+    "palm"
+   ],
+   "n_fingers_in_contact": 5,
+   "fingertip_gap_mm": {
+    "index": -5.294129355395605,
+    "middle": -5.463769574735843,
+    "pinky": -4.944863264378648,
+    "ring": -6.048021625682476,
+    "thumb": -8.31166986827
+   },
+   "force_closure": true,
+   "epsilon": 0.13914328481632598
+  },
+  "hand_move_mm": 60.676185607910156
+ },
+ {
+  "grasp": "softball",
+  "level": 3,
+  "draw": 1,
+  "shift_m": 0.04,
+  "turn_deg": 30.0,
+  "seed": 0,
+  "loss": 2.5221877098083496,
+  "timing": {
+   "deepcontact_s": 16.842161893844604,
+   "optimisation_s": 1140.5962972640991,
+   "batch": 27
+  },
+  "before": {
+   "penetration_max_mm": 5.365331540367677,
+   "verts_pen_over_2mm": 8,
+   "intersection_cm3": 1.4160000000000001,
+   "coverage_pct": 1.4138817480719794,
+   "parts_in_contact": [
+    "thumb"
+   ],
+   "n_fingers_in_contact": 1,
+   "fingertip_gap_mm": {
+    "index": 20.060473922478444,
+    "middle": 33.801681369666625,
+    "pinky": 54.190743506396274,
+    "ring": 35.84556253826655,
+    "thumb": -5.365331540367677
+   },
+   "force_closure": false,
+   "epsilon": 0.0
+  },
+  "after": {
+   "penetration_max_mm": 5.595813029602315,
+   "verts_pen_over_2mm": 46,
+   "intersection_cm3": 7.12,
+   "coverage_pct": 16.323907455012854,
+   "parts_in_contact": [
+    "index",
+    "middle",
+    "pinky",
+    "ring",
+    "thumb",
+    "palm"
+   ],
+   "n_fingers_in_contact": 5,
+   "fingertip_gap_mm": {
+    "index": -4.284791901654758,
+    "middle": -5.38307001216439,
+    "pinky": -3.4248810511228456,
+    "ring": -5.595813029602315,
+    "thumb": -5.12266590255164
+   },
+   "force_closure": true,
+   "epsilon": 0.1672681748370875
+  },
+  "hand_move_mm": 50.01050567626953
+ },
+ {
+  "grasp": "softball",
+  "level": 3,
+  "draw": 2,
+  "shift_m": 0.04,
+  "turn_deg": 30.0,
+  "seed": 0,
+  "loss": 2.825561046600342,
+  "timing": {
+   "deepcontact_s": 16.842161893844604,
+   "optimisation_s": 1140.5962972640991,
+   "batch": 27
+  },
+  "before": {
+   "penetration_max_mm": 9.78024859508467,
+   "verts_pen_over_2mm": 27,
+   "intersection_cm3": 13.464,
+   "coverage_pct": 2.185089974293059,
+   "parts_in_contact": [
+    "thumb",
+    "palm"
+   ],
+   "n_fingers_in_contact": 1,
+   "fingertip_gap_mm": {
+    "index": 54.627111468675494,
+    "middle": 55.85775661719848,
+    "pinky": 37.83297703549856,
+    "ring": 45.466252912410134,
+    "thumb": 8.369353449679673
+   },
+   "force_closure": false,
+   "epsilon": 0.0
+  },
+  "after": {
+   "penetration_max_mm": 6.67902670099966,
+   "verts_pen_over_2mm": 65,
+   "intersection_cm3": 8.672,
+   "coverage_pct": 16.709511568123396,
+   "parts_in_contact": [
+    "index",
+    "middle",
+    "pinky",
+    "ring",
+    "thumb",
+    "palm"
+   ],
+   "n_fingers_in_contact": 5,
+   "fingertip_gap_mm": {
+    "index": -6.537778058416291,
+    "middle": -6.098469165767059,
+    "pinky": -2.272674050502681,
+    "ring": -5.38230467831181,
+    "thumb": -6.67902670099966
+   },
+   "force_closure": true,
+   "epsilon": 0.17239513239148851
+  },
+  "hand_move_mm": 66.50484466552734
+ }
+]

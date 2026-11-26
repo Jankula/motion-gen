@@ -1,0 +1,11 @@
+﻿{
+    "query":  "spots",
+    "point":  [
+                  1.695,
+                  0.95,
+                  1.494
+              ],
+    "doors":  {
+                  "Fridge_1 door":  0
+              }
+}

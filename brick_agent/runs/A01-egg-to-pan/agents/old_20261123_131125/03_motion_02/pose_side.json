@@ -1,0 +1,1 @@
+﻿{"name":"task2_handle_side","base":"task2_rest","hips_fixed":true,"hands":{"Right":{"palm_centre":[1.66,0.95,1.53],"palm_facing":[0,0,-1],"fingers_pointing":[1,0,0],"elbow_swivel_deg":0}},"joint_angles":{"spine_flexion":15,"spine_rotation":0,"spine_lateral":0},"look_at":[1.695,0.95,1.494],"doors":{"Fridge_1 door":0},"view":["front_right","right","hand_right"]}

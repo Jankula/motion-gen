@@ -23,3 +23,47 @@ stderr.txt
 
 # Downloaded datasets (iTHOR scenes from hssd/ai2thor-hab): kept local, re-download with the script
 data/
+
+# Only text is pushed (code, Markdown, JSON results, prompts, logs). Everything binary stays local:
+# motion arrays, model outputs, meshes, archives and other renders can be re-made by the scripts.
+*.npz
+*.npy
+*.pkl
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+*.zip
+*.tgz
+*.tar
+*.gz
+*.7z
+*.webp
+*.bmp
+*.mov
+*.avi
+*.webm
+*.pdf
+
+# 3D meshes and motion files (downloaded objects, exported bodies, clips)
+*.obj
+*.mtl
+*.ply
+*.stl
+*.dae
+*.glb
+*.gltf
+*.fbx
+*.bvh
+
+# Downloaded raw YCB objects for the grasp experiments
+grasp/objects/raw/
+
+# Profiler output
+*.out
+*.prof
+
+# Working files of the agent tool server (request/answer exchange, stop flag)
+.tools/
+.tools_stop

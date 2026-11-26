@@ -1,0 +1,1 @@
+﻿{"action":"add","step":{"type":"pose","label":"bend the left elbow for supported carrying","pose":"supported_left_arm_clear","seconds":0.8,"hands":{"Left":{"do":"reach"},"Right":"free"}}}

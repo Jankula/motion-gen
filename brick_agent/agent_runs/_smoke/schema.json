@@ -1,0 +1,2 @@
+{"type": "object", "additionalProperties": false, "required": ["tool_ran", "tool_output", "number_in_image", "how_you_saw_it"],
+ "properties": {"tool_ran": {"type": "boolean"}, "tool_output": {"type": "string"}, "number_in_image": {"type": "string"}, "how_you_saw_it": {"type": "string"}}}

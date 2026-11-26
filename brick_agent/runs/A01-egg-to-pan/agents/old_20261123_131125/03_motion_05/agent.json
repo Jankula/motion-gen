@@ -1,0 +1,58 @@
+{
+ "name": "03_motion_05",
+ "kind": "motion",
+ "model": "gpt-6.1-sol",
+ "effort": "high",
+ "server_load_s": 20.6,
+ "agent_s": 57.6,
+ "codex_exit": 0,
+ "usage": {
+  "input_tokens": 211796,
+  "cached_input_tokens": 177280,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 1044,
+  "reasoning_output_tokens": 216
+ },
+ "commit": {
+  "committed_frames": 0,
+  "total_frames": 162
+ },
+ "tool_calls": {
+  "count": 7,
+  "by_tool": {
+   "scene": {
+    "count": 4,
+    "seconds": 3.8,
+    "errors": 0
+   },
+   "view": {
+    "count": 1,
+    "seconds": 6.0,
+    "errors": 0
+   },
+   "motion": {
+    "count": 1,
+    "seconds": 0.0,
+    "errors": 0
+   },
+   "_commit": {
+    "count": 1,
+    "seconds": 0.0,
+    "errors": 0
+   }
+  }
+ },
+ "total_s": 84.2,
+ "answer": {
+  "done": false,
+  "summary": "Task 5 cannot proceed from the saved state; no motion was added.",
+  "steps": [
+   "Inspected the person, egg, fridge door and current pose."
+  ],
+  "known_problems": [
+   "Both hands are empty; Egg_1 remains inside the fridge.",
+   "Fridge_1 door is closed at 0\u00b0, rather than open at 50\u00b0.",
+   "Restore Task 4\u2019s completed state before animating the return carry."
+  ]
+ }
+}

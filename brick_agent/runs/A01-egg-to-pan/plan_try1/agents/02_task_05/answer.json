@@ -1,0 +1,52 @@
+{
+  "done": false,
+  "reason": "The refrigerator door must open farther before the egg can be retrieved.",
+  "task": {
+    "title": "Open the refrigerator door from 30 to 60 degrees",
+    "instruction": "Keep hips at (0.857, 1.462), facing 112 degrees, with feet planted clear of the door's swing. Maintain the left-hand grip and smoothly pull Fridge_1 door from 30 to 60 degrees, following the handle from (1.263, 0.95, 1.299) through (1.099, 0.95, 1.125) at 45 degrees to (0.986, 0.95, 0.914) at 60 degrees. Allow a comfortable upper-body turn toward the moving handle while keeping balance. Stop and hold the door at 60 degrees. Keep the right hand empty and relaxed and Egg_1 untouched. Opening farther requires another repositioning task.",
+    "start": {
+      "hips_xz": [0.857, 1.462],
+      "facing_deg": 112,
+      "posture": "Standing balanced outside the refrigerator door's swing, feet comfortably planted, facing the handle.",
+      "left_hand": "Gripping the handle at (1.263, 0.95, 1.299), holding the door stationary at 30 degrees.",
+      "right_hand": "Empty and relaxed."
+    },
+    "end": {
+      "hips_xz": [0.857, 1.462],
+      "facing_deg": 112,
+      "posture": "Standing balanced with feet planted clear of the door, upper body turned slightly toward the handle.",
+      "left_hand": "Gripping the handle at (0.986, 0.95, 0.914), holding the door stationary at 60 degrees.",
+      "right_hand": "Empty and relaxed."
+    },
+    "objects": [
+      {
+        "id": "Fridge_1 door",
+        "position": [1.762, 0.64, 1.081],
+        "before": "Open to 30 degrees about hinge xz (1.843, 0.59); handle at (1.263, 0.95, 1.299), held by the left hand.",
+        "after": "Open to 60 degrees about the same hinge; handle at (0.986, 0.95, 0.914), held by the left hand."
+      },
+      {
+        "id": "Fridge_1",
+        "position": [2.016, 0.973, 1.08],
+        "before": "Stationary with door open to 30 degrees; contains Egg_1.",
+        "after": "Stationary with door open to 60 degrees; still contains Egg_1."
+      },
+      {
+        "id": "Egg_1",
+        "position": [2.038, 0.813, 1.244],
+        "before": "Intact and untouched inside Fridge_1.",
+        "after": "Intact and untouched in its original position inside Fridge_1."
+      }
+    ],
+    "doors": [
+      {
+        "id": "Fridge_1 door",
+        "before_deg": 30,
+        "after_deg": 60
+      }
+    ],
+    "hands": "The left hand maintains its grip, follows the handle's arc, and holds the door at 60 degrees. The right hand remains empty and relaxed.",
+    "success": "The door reaches 60 degrees and stops under left-hand control. Hips remain at (0.857, 1.462), facing 112 degrees, with the body clear of the moving door. Egg_1 remains intact and untouched.",
+    "duration_s": 3
+  }
+}

@@ -1,0 +1,1 @@
+﻿{"action":"add","step":{"type":"walk","label":"move to the specified carry starting spot","seconds":0.8,"walk":{"to_xz":[1.05,1.65],"facing_deg":103.6}}}

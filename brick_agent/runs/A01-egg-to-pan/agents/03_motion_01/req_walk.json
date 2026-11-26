@@ -1,0 +1,1 @@
+﻿{"action":"add","step":{"type":"walk","label":"Walk through doorway waypoint to fridge operating area","seconds":3.0,"walk":{"to_xz":[1.05,1.65],"via":[[0.582,1.862]],"facing_deg":103.6},"hands":{"Left":"free","Right":"free"}}}
