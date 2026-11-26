@@ -15,6 +15,7 @@ Only right hands, as in ContactOpt; left hands are mirrored by the caller.
 """
 
 import math
+import os
 from pathlib import Path
 
 import numpy as np
@@ -22,7 +23,7 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-CONTACTOPT_ROOT = Path(r"C:\Projects\contactopt")
+CONTACTOPT_ROOT = Path(os.environ.get("CONTACTOPT_DIR", r"C:\Projects\contactopt"))
 MANO_DIR = Path(__file__).resolve().parents[2] / "data" / "mano_v1_2" / "mano_v1_2"     # MANO "Models & Code" (licence: mano.is.tue.mpg.de)
 SAMPLE_VERTS_NUM = 2048
 NUM_BINS = 10
