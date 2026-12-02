@@ -1,0 +1,23 @@
+{
+ "tolerance_m": 0.02,
+ "exit_m": 0.03,
+ "min_frames": 3,
+ "initial": [],
+ "events": [
+  {
+   "a": "right_hand",
+   "b": "Fridge_1 door",
+   "type": "start",
+   "frame": 120,
+   "time_s": 4.0
+  },
+  {
+   "a": "right_hand",
+   "b": "Fridge_1 door",
+   "type": "end",
+   "frame": 149,
+   "time_s": 4.967
+  }
+ ],
+ "motion": "brick_agent/runs/A01-egg-to-pan/motion/after_task_02.npz"
+}

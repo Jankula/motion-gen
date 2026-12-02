@@ -1,0 +1,26 @@
+{
+ "motion": "brick_agent/runs/A01-egg-to-pan/motion/after_task_02.npz",
+ "frames": 231,
+ "fps": 30.0,
+ "objects": [
+  "Egg_1",
+  "Fridge_1",
+  "Fridge_1 door",
+  "Pan_22",
+  "StandardCounterHeightWidth"
+ ],
+ "cap_m": 0.045,
+ "moving_objects": [
+  "Fridge_1 door"
+ ],
+ "frames_slice": null,
+ "seconds": {
+  "load_and_body": 22.4,
+  "index": 1.5,
+  "hand_object": 11.2,
+  "object_object": 0.1
+ },
+ "closest_mm": {
+  "right_hand - Fridge_1 door": 0.0
+ }
+}
