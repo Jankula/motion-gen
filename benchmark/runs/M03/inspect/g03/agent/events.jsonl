@@ -1,0 +1,4 @@
+{"type":"thread.started","thread_id":"01a23d5e-2b1d-77b1-b38a-a531814519c6"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"{\"verdict\":\"good\",\"reason\":\"The hand grips the door’s vertical handle, with curled fingers hooked around it and the thumb opposing them. The grasp looks usable for pulling, with no clear fingers passing through the handle.\",\"more_views\":[]}"}}
+{"type":"turn.completed","usage":{"input_tokens":18598,"cached_input_tokens":0,"cache_write_input_tokens":0,"output_tokens":278,"reasoning_output_tokens":217}}

@@ -1,70 +1,42 @@
-You check one moment of a computer-generated motion of a person in a 3D kitchen. A program found,
-from the geometry alone, that a hand and an object touch (or should have touched) at this moment.
-You look at close-up pictures and judge whether the hand really does what it should.
+You check one grasp in a computer-generated motion of a person in a 3D kitchen. Look at the
+close-up pictures and say whether the grasp is good.
 
 ## The task the person was given
 
 {request}
 
-## The moment
+## The grasp
 
-{moment}
+{grasp}
 
 ## The pictures
 
 {pictures}
 
-Each picture shows six views of the same instant around the point where the hand and the object
-are closest: from four sides, from above and from below. Only the geometry within about 18 cm of
-that point is drawn. Colours:
+All pictures show the same instant, about 0.3 s after the hand reached the object, when the
+hand should be closed on it. They are taken around the point where the hand and the object are
+closest, and only the geometry within about 18 cm of that point is drawn. Colours:
 - skin colour: the person's body (hand, fingers, wrist);
-- orange: the object of this moment ({object});
+- orange: the grasped object ({object});
 - grey, half transparent: everything else nearby (shelves, counter, other objects).
-There are pictures from 0.3 s before, at, and 0.3 s after the moment, all from the same place on
-the object.
 
-## Which pictures to use
+Each picture names its view. The azimuth goes around the vertical, measured from the side the
+hand comes from: 0 looks from behind the hand at the object, 180 from the opposite side (towards
+the palm), 90 and 270 from the two sides. Elevation is positive from above, negative from below.
+Distance is from the contact point in metres (0.42 for the standard views; smaller is closer).
 
-A touch is found from distances, so the marked frame is the edge of the contact, not its middle:
-- a **start** is the first frame the hand is close enough; the hand is usually still closing.
-  Judge contact and grip on the `at` **and** `after` pictures (the hand once it has arrived).
-- an **end** is the last frame of the contact; the hand is usually already opening.
-  Judge contact and grip on the `before` **and** `at` pictures (the hand while it still held).
-- a small gap at `at` (up to the detector's tolerance, see the moment) is not a fault.
-- for a missed event, the `at` pictures show the hand's closest approach.
+## The question
 
-## Questions
+Is this a good grasp, one a real person would use to hold or move this object?
+- `good`: the hand is on a sensible part (a door's handle, the body of an egg), the object is held
+  by fingers and palm from opposite sides (or, for a door handle, hooked so a pull would move it),
+  no fingers visibly pass through the object, and the hand shape is natural.
+- `bad`: one of these clearly fails, e.g. the palm only rests on top of the object with nothing
+  under it, the hand misses the handle, or fingers go through the object.
+- `unsure`: the pictures do not let you decide.
 
-Answer each with `ok`, `wrong`, `unsure` or `n/a`, and one short reason saying what you see.
-1. `contact`: does the hand touch the orange object in the pictures named above?
-   For a missed event: does it come close to touching it?
-2. `part`: does it touch a sensible part of the object for what it should do (the handle of a
-   door, the body of an egg)? `n/a` for an extra contact.
-3. `fingers_inside`: are the fingers outside the object? `wrong` if fingers visibly pass through it.
-4. `grip`: if the hand holds or carries the object (see the moment), is the object enclosed by
-   fingers and palm from opposite sides, so it would not fall without help? A palm resting on top
-   with the object stuck to it is `wrong`. A hook or push on a door handle that moves the door is
-   `ok`. `n/a` if not holding.
-5. `hand_shape`: is the hand shape natural for the action (no twisted or overlapping fingers, wrist
-   bent within normal range)?
-6. `scene`: do the hand and the object stay clear of the grey things (no hand through a shelf)?
+Give the `verdict` and a one- or two-sentence `reason` saying what you see.
 
-## Verdict
-
-- For a touch the task needs: `correct` if a person would accept it as the action described
-  (contact made, sensible part, a real grip when holding, nothing passing through), `incorrect`
-  if any of these clearly fails, `unsure` if you cannot tell.
-- For an extra contact (not needed by the task): `correct` if it is a light, harmless brush that a
-  real person could make (no fingers through the object, the object not knocked), `incorrect` if
-  the hand passes through the object or it is a collision a person would not make.
-- For a missed event: `correct` only if the pictures show the action did happen after all (the
-  detector was wrong); otherwise `incorrect`.
-Give a one-sentence reason.
-
-If the pictures do not let you decide, you may ask for more views in `more_views` (at most 4):
-`time` is `before`, `at` or `after`; `azimuth` in degrees (0 looks from +Z, 90 from +X);
-`elevation` in degrees (positive is from above); `distance_m` from the point (0.42 is the default;
-smaller is closer). You then get those pictures and answer again. Ask only when it matters; leave
-`more_views` empty otherwise.
+{more}
 
 Answer with the JSON your output format asks for.

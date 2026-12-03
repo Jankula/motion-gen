@@ -36,17 +36,14 @@ check how the kitchen looks at the end.
    counted as one, no order at all, **bumps** (extra hand contacts with objects that did not move,
    such as brushing the fridge while reaching in; reported apart, with precision without them),
    and the share of **end conditions** that hold. All of this at several tolerances (5, 10, 20, 30 mm).
-4. **VLM inspection (`run_inspect.py`, optional).** At fixed moments (every detected grasp and
-   release, every expected hand event that was missed) close-up pictures from six sides, 0.3 s
-   before, at and after, go to a Codex agent that answers six yes/no questions (is there contact,
-   on a sensible part, fingers outside the object, a real grip, a natural hand shape, clear of the
-   scene) and gives a verdict. It may ask once for up to four more views. The agent is told
-   whether the touch is one the reference needs (with the reference's reason; either hand counts)
-   or an extra contact (then "correct" means a harmless brush), the measured distance at that
-   frame, and which pictures show the hand in place (a start is the first frame within the
-   tolerance, so the grip shows in `at` and `after`; for an end, in `before` and `at`). The
-   first version of the prompt lacked this and judged 15 of 16 M03 moments wrong, mostly for a
-   gap that the tolerance allows.
+4. **VLM grasp check (`run_inspect.py`, optional).** For every grasp (a hand contact during which
+   the object moved with the hand), four close-up pictures of one instant, 0.3 s after the grasp
+   starts (when the hand should be closed), go to a Codex agent: both sides, from above and from
+   below. It answers good / unsure / bad with a short reason. If it cannot decide, it may ask once
+   for up to four more pictures, choosing each view's angle and distance, and then answers again.
+   Brushes and releases are not checked. (An earlier version checked every touch and release
+   with 18 pictures and six questions each; it was harder to read and its answers changed between
+   runs.)
 
 Not covered: changes of state (stove on, egg cracked or cooked). Our scene does not simulate them.
 FloorPlan1 has no egg carton: the egg lies loose on a fridge shelf.
@@ -74,16 +71,16 @@ FloorPlan1 has no egg carton: the egg lies loose on a fridge shelf.
 | `reference.py` | Runs both agents and writes `references/<id>/draft.json`, with a list of problems found (unknown IDs, a touch that ends without having started, an `after` that points forward, an end condition the events contradict, a hand still touching at the end). After a person checks it, `--freeze` copies it to `reference.json`, which is never overwritten. The kitchen facts given to the agents are cached in `scene/FloorPlan1.json`. |
 | `metric.py` | The score (see above). The order-respecting matching is a maximum clique of compatible (expected, detected) pairs, exact with networkx; the lists are short. |
 | `score.py` | Scores one motion's `contacts_<T>mm.json` and `final_state.json` against a frozen reference and writes `score_<id>.json`. |
-| `vlm/moments.py` | The fixed rule for which moments are inspected (same for every method), and whether each detected one matched a reference event (also with the other hand) or is extra. |
-| `vlm/render.py` | Close-up pictures with pyvista: only geometry within 18 cm of the contact point (so the fridge walls do not hide the egg), body in skin colour, the object orange, everything else grey and half transparent; six views; the camera follows the object. |
-| `prompts/inspect.md` | The inspector's questions. |
-| `../run_inspect.py` | Picks the moments, renders them, and (without `--render-only`) asks the agent. Writes `moments.json`, the pictures per moment, the agent folders, and `inspect.json` (the share of detected moments judged correct). |
+| `vlm/moments.py` | The fixed rule for which grasps are checked (every hold; same for every method) and at which frame (0.3 s after the start, at most the middle of the hold). |
+| `vlm/render.py` | Close-up pictures with pyvista: only geometry within 18 cm of the contact point (so the fridge walls do not hide the egg), body in skin colour, the object orange, everything else grey and half transparent. Angles are measured from the side the hand comes from, so a view means the same for every grasp. |
+| `prompts/inspect.md` | The inspector's question (good / unsure / bad) and what each verdict means. |
+| `../run_inspect.py` | Picks the grasps, renders them, and (without `--render-only`) asks the agent. Writes `grasps.json`, per grasp the pictures (`view_1-4.png`, `extra_*.png`) and agent folders, and `inspect.json` (the verdicts and the counts of good, unsure and bad). |
 
 ```
 python -m benchmark.reference --id cook_egg --request "Cook an egg."      # run by the user, like other agent stages
 python -m benchmark.reference --id cook_egg --freeze --by "<who checked it>"
 python -m benchmark.score --reference cook_egg --contacts benchmark/runs/M03/contacts
-python -m benchmark.run_inspect --motion brick_agent/runs/M03-egg-to-pan/motion.npz --contacts benchmark/runs/M03/contacts --reference cook_egg --render-only
+python -m benchmark.run_inspect --motion brick_agent/runs/M03-egg-to-pan/motion.npz --contacts benchmark/runs/M03/contacts --reference cook_egg --draft    # add --render-only for the pictures only
 ```
 
 `--reference` also takes the path of a reference .json file, for tests with a hand-written reference.
@@ -97,7 +94,7 @@ python -m benchmark.run_contacts --motion brick_agent/runs/M03-egg-to-pan/motion
 
 Measure only the task's objects (`--objects`): the score ignores all others anyway.
 Speed (laptop): A01 (231 frames) 2 s and M03 (866 frames) 24 s, plus about 20-40 s to load the body
-model. Pictures for one inspected moment: about 3-5 s.
+model. Pictures for one grasp: about 3 s; one agent answer: about 1-2 minutes.
 
 ## Copied code (`kitchen/`)
 

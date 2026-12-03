@@ -1,0 +1,24 @@
+{
+ "model": "gpt-6.1-sol",
+ "effort": "high",
+ "agent_s": 16.3,
+ "codex_exit": 0,
+ "images": [
+  "benchmark\\runs\\M03\\inspect\\g03\\view_1.png",
+  "benchmark\\runs\\M03\\inspect\\g03\\view_2.png",
+  "benchmark\\runs\\M03\\inspect\\g03\\view_3.png",
+  "benchmark\\runs\\M03\\inspect\\g03\\view_4.png"
+ ],
+ "usage": {
+  "input_tokens": 18598,
+  "cached_input_tokens": 0,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 278,
+  "reasoning_output_tokens": 217
+ },
+ "answer": {
+  "verdict": "good",
+  "reason": "The hand grips the door\u2019s vertical handle, with curled fingers hooked around it and the thumb opposing them. The grasp looks usable for pulling, with no clear fingers passing through the handle.",
+  "more_views": []
+ }
+}

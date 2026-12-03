@@ -1,240 +1,44 @@
 {
  "reference": "cook_egg",
+ "request": "Cook an egg.",
  "tolerance_mm": 10,
- "moments": 22,
- "detected_judged": 16,
- "detected_correct": 13,
- "share_correct": 0.8125,
- "expected": {
-  "judged": 4,
-  "correct": 1,
-  "share_correct": 0.25
- },
- "extra": {
-  "judged": 12,
-  "correct": 12,
-  "share_correct": 1.0
- },
- "per_moment": [
+ "grasps": 3,
+ "good": 2,
+ "unsure": 0,
+ "bad": 1,
+ "per_grasp": [
   {
-   "id": "m01",
-   "source": "detected",
-   "role": "expected",
+   "id": "g01",
    "hand": "right_hand",
    "object": "Fridge_1 door",
-   "type": "start",
-   "frame": 43,
-   "verdict": "correct"
+   "start": 43,
+   "end": 149,
+   "frame": 52,
+   "verdict": "good",
+   "reason": "The hand wraps around the fridge\u2019s vertical handle, with curled fingers hooked behind it so pulling would move the door. The grip looks natural, with no clear fingers passing through the handle.",
+   "asked_more": false
   },
   {
-   "id": "m02",
-   "source": "detected",
-   "role": "extra",
-   "hand": "right_hand",
-   "object": "Fridge_1 door",
-   "type": "end",
-   "frame": 149,
-   "verdict": "correct"
-  },
-  {
-   "id": "m03",
-   "source": "detected",
-   "role": "extra",
-   "hand": "right_hand",
-   "object": "Fridge_1",
-   "type": "start",
-   "frame": 244,
-   "verdict": "correct"
-  },
-  {
-   "id": "m04",
-   "source": "detected",
-   "role": "extra",
+   "id": "g02",
    "hand": "right_hand",
    "object": "Egg_1",
-   "type": "start",
-   "frame": 256,
-   "verdict": "correct"
+   "start": 269,
+   "end": 819,
+   "frame": 278,
+   "verdict": "bad",
+   "reason": "The egg sits under the base of the palm, while the fingers curl mostly beside it. The thumb and fingers do not wrap around opposing sides to secure the egg.",
+   "asked_more": false
   },
   {
-   "id": "m05",
-   "source": "detected",
-   "role": "extra",
-   "hand": "right_hand",
-   "object": "Fridge_1",
-   "type": "end",
-   "frame": 256,
-   "verdict": "correct"
-  },
-  {
-   "id": "m06",
-   "source": "detected",
-   "role": "extra",
-   "hand": "right_hand",
-   "object": "Egg_1",
-   "type": "end",
-   "frame": 264,
-   "verdict": "correct"
-  },
-  {
-   "id": "m07",
-   "source": "detected",
-   "role": "expected",
-   "hand": "right_hand",
-   "object": "Egg_1",
-   "type": "start",
-   "frame": 269,
-   "verdict": "incorrect"
-  },
-  {
-   "id": "m08",
-   "source": "detected",
-   "role": "extra",
-   "hand": "right_hand",
-   "object": "Fridge_1",
-   "type": "start",
-   "frame": 276,
-   "verdict": "correct"
-  },
-  {
-   "id": "m09",
-   "source": "detected",
-   "role": "extra",
-   "hand": "right_hand",
-   "object": "Fridge_1",
-   "type": "end",
-   "frame": 289,
-   "verdict": "correct"
-  },
-  {
-   "id": "m10",
-   "source": "detected",
-   "role": "extra",
-   "hand": "right_hand",
-   "object": "Fridge_1",
-   "type": "start",
-   "frame": 314,
-   "verdict": "correct"
-  },
-  {
-   "id": "m11",
-   "source": "detected",
-   "role": "extra",
-   "hand": "right_hand",
-   "object": "Fridge_1",
-   "type": "end",
-   "frame": 326,
-   "verdict": "correct"
-  },
-  {
-   "id": "m12",
-   "source": "detected",
-   "role": "extra",
+   "id": "g03",
    "hand": "left_hand",
    "object": "Fridge_1 door",
-   "type": "start",
-   "frame": 463,
-   "verdict": "correct"
-  },
-  {
-   "id": "m13",
-   "source": "detected",
-   "role": "expected",
-   "hand": "left_hand",
-   "object": "Fridge_1 door",
-   "type": "end",
-   "frame": 567,
-   "verdict": "incorrect"
-  },
-  {
-   "id": "m14",
-   "source": "detected",
-   "role": "extra",
-   "hand": "right_hand",
-   "object": "Pan_22",
-   "type": "start",
-   "frame": 802,
-   "verdict": "correct"
-  },
-  {
-   "id": "m15",
-   "source": "detected",
-   "role": "extra",
-   "hand": "right_hand",
-   "object": "Pan_22",
-   "type": "end",
-   "frame": 813,
-   "verdict": "correct"
-  },
-  {
-   "id": "m16",
-   "source": "detected",
-   "role": "expected",
-   "hand": "right_hand",
-   "object": "Egg_1",
-   "type": "end",
-   "frame": 819,
-   "verdict": "incorrect"
-  },
-  {
-   "id": "m17",
-   "source": "missed",
-   "role": null,
-   "hand": "right_hand",
-   "object": "StoveKnob_39559252",
-   "type": "start",
-   "frame": null,
-   "verdict": null
-  },
-  {
-   "id": "m18",
-   "source": "missed",
-   "role": null,
-   "hand": "right_hand",
-   "object": "StoveKnob_39559252",
-   "type": "end",
-   "frame": null,
-   "verdict": null
-  },
-  {
-   "id": "m19",
-   "source": "missed",
-   "role": null,
-   "hand": "right_hand",
-   "object": "Spatula_1",
-   "type": "start",
-   "frame": null,
-   "verdict": null
-  },
-  {
-   "id": "m20",
-   "source": "missed",
-   "role": null,
-   "hand": "right_hand",
-   "object": "Spatula_1",
-   "type": "end",
-   "frame": null,
-   "verdict": null
-  },
-  {
-   "id": "m21",
-   "source": "missed",
-   "role": null,
-   "hand": "right_hand",
-   "object": "StoveKnob_39559252",
-   "type": "start",
-   "frame": null,
-   "verdict": null
-  },
-  {
-   "id": "m22",
-   "source": "missed",
-   "role": null,
-   "hand": "right_hand",
-   "object": "StoveKnob_39559252",
-   "type": "end",
-   "frame": null,
-   "verdict": null
+   "start": 463,
+   "end": 567,
+   "frame": 472,
+   "verdict": "good",
+   "reason": "The hand grips the door\u2019s vertical handle, with curled fingers hooked around it and the thumb opposing them. The grasp looks usable for pulling, with no clear fingers passing through the handle.",
+   "asked_more": false
   }
  ]
 }

@@ -1,13 +1,17 @@
-"""Close-up pictures of one moment of a motion, from several sides, for the VLM inspector.
+"""Close-up pictures of one grasp, for the VLM inspector.
 
-For a hand and an object at a frame, around the point where they are closest:
+Around the point where the hand and the object are closest, at one frame:
 - only geometry within RADIUS of that point is drawn, so the walls of the fridge do not hide the
   egg inside it;
 - the body (skin colour), the object (orange, opaque) and every other object nearby (grey, half
   transparent) are drawn;
-- SIX_VIEWS: four sides, from above, and from below, in one 3 x 2 picture with each view labelled;
-- the camera follows the object: a moment 0.3 s earlier or later is seen from the same place on
-  the object (the egg carried along stays in the middle).
+- one picture per view. A view is (azimuth, elevation, distance). The azimuth is measured around
+  the vertical from the side the hand comes from: 0 looks from behind the hand at the object,
+  180 from the opposite side (towards the palm), 90 and 270 from the two sides. Elevation is
+  positive from above. So the same numbers mean the same thing for every grasp.
+- STANDARD_VIEWS: both sides, from above and from below (below shows whether fingers are under
+  the object or the palm only rests on top). Above and below are taken diagonally from the
+  hand's side (azimuth 45 and 315): from the far side, a door hides the hand on its handle.
 
 Pictures are made with pyvista off screen. The helpers _faces_pv and _font are copied from
 grasp/grasp_render.py.
@@ -18,17 +22,15 @@ import pyvista as pv
 from PIL import Image, ImageDraw, ImageFont
 
 from ..contact.recording import Recording
-from ..kitchen import quat as Q
 
 RADIUS = 0.18                   # m of geometry kept around the point
 CAMERA_DIST = 0.42              # m from the point
 SKIN = (224, 172, 105)
 TARGET = (235, 120, 40)
 OTHER = (150, 160, 175)
-TILE = (400, 400)
-# (name, azimuth, elevation) in degrees; azimuth 0 looks from +Z, 90 from +X; Y is up.
-SIX_VIEWS = [("front +Z", 0, 20), ("side +X", 90, 20), ("back -Z", 180, 20), ("side -X", 270, 20),
-             ("above", 30, 75), ("below", 210, -40)]
+TILE = (560, 560)
+# (name, azimuth, elevation), azimuth relative to the hand's approach (see above)
+STANDARD_VIEWS = [("side", 90, 15), ("other side", 270, 15), ("above", 45, 60), ("below", 315, -45)]
 
 
 def _faces_pv(f):
@@ -60,16 +62,6 @@ def _crop(v, f, centre, radius):
     return m if m.n_cells else None
 
 
-def follow(rec: Recording, oid, point, f_from, f_to):
-    """The point fixed on the object at frame f_from, where it is at frame f_to."""
-    if oid not in rec.poses:
-        return np.asarray(point, float)
-    q0, t0 = rec.pose_at(oid, f_from)
-    q1, t1 = rec.pose_at(oid, f_to)
-    local = Q.rotate(Q.inv(q0), np.asarray(point, float) - t0)
-    return Q.rotate(q1, local) + t1
-
-
 def nearby_objects(rec: Recording, f, centre, radius, skip=()):
     out = []
     for oid, (v, _) in rec.scene.items():
@@ -82,28 +74,31 @@ def nearby_objects(rec: Recording, f, centre, radius, skip=()):
     return out
 
 
-def views(rec: Recording, f, target, centre, label, view_list=SIX_VIEWS, radius=RADIUS, dist=CAMERA_DIST, tile=TILE):
-    """One picture: the views of view_list in a grid (3 per row), with a caption on top."""
+def approach_azimuth(hand_centre, centre):
+    """World azimuth (degrees, 0 = from +Z, 90 = from +X) of the side the hand comes from."""
+    d = np.asarray(hand_centre, float) - np.asarray(centre, float)
+    return float(np.degrees(np.arctan2(d[0], d[2])))
+
+
+def pictures(rec: Recording, f, target, centre, base_az, views, caption, radius=RADIUS, tile=TILE):
+    """One picture per view. views: [(name, azimuth, elevation, distance_m)] with the azimuth
+    relative to base_az (the hand's side). Returns a list of PIL images, each captioned."""
     centre = np.asarray(centre, float)
     body = _crop(rec.body_vertices[f], rec.body_faces, centre, radius)
-    tv, tf = rec.vertices_at(target, f), rec.scene[target][1]
-    obj = _crop(tv, tf, centre, radius)
-    others = []
+    obj = _crop(rec.vertices_at(target, f), rec.scene[target][1], centre, radius)
+    p = pv.Plotter(off_screen=True, window_size=tile)
+    p.set_background("white")
     for oid in nearby_objects(rec, f, centre, radius, skip=(target,)):
         m = _crop(rec.vertices_at(oid, f), rec.scene[oid][1], centre, radius)
         if m is not None:
-            others.append(m)
-    p = pv.Plotter(off_screen=True, window_size=tile)
-    p.set_background("white")
-    for m in others:
-        p.add_mesh(m, color=OTHER, opacity=0.35, smooth_shading=True)
+            p.add_mesh(m, color=OTHER, opacity=0.35, smooth_shading=True)
     if obj is not None:
         p.add_mesh(obj, color=TARGET, smooth_shading=True)
     if body is not None:
         p.add_mesh(body, color=SKIN, smooth_shading=True)
-    tiles = []
-    for name, az, el in view_list:
-        a, e = np.radians(az), np.radians(el)
+    out = []
+    for name, az, el, dist in views:
+        a, e = np.radians(base_az + az), np.radians(el)
         d = np.array([np.cos(e) * np.sin(a), np.sin(e), np.cos(e) * np.cos(a)])
         up = (0, 1, 0) if abs(el) < 70 else (-np.sin(a), 0, -np.cos(a))
         p.camera_position = [tuple(centre + d * dist), tuple(centre), up]
@@ -111,14 +106,10 @@ def views(rec: Recording, f, target, centre, label, view_list=SIX_VIEWS, radius=
         p.reset_camera_clipping_range()
         p.render()                              # without it every view repeats the first one
         img = Image.fromarray(p.screenshot(return_img=True))
-        ImageDraw.Draw(img).text((8, 6), name, fill=(0, 0, 0), font=_font(16))
-        tiles.append(img)
+        draw = ImageDraw.Draw(img)
+        draw.text((8, 6), caption, fill=(0, 0, 0), font=_font(16))
+        draw.text((8, 28), f"{name}: azimuth {az:.0f}, elevation {el:.0f}, distance {dist:.2f} m",
+                  fill=(0, 0, 0), font=_font(16))
+        out.append(img)
     p.close()
-    cols = min(3, len(tiles))
-    rows = (len(tiles) + cols - 1) // cols
-    w, h = tile
-    out = Image.new("RGB", (w * cols, h * rows + 34), "white")
-    for i, t in enumerate(tiles):
-        out.paste(t, ((i % cols) * w, 34 + (i // cols) * h))
-    ImageDraw.Draw(out).text((8, 8), label, fill=(0, 0, 0), font=_font(18))
     return out

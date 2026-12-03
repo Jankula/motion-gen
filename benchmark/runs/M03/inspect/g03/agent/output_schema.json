@@ -1,0 +1,45 @@
+{
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "verdict",
+  "reason",
+  "more_views"
+ ],
+ "properties": {
+  "verdict": {
+   "type": "string",
+   "enum": [
+    "good",
+    "unsure",
+    "bad"
+   ]
+  },
+  "reason": {
+   "type": "string"
+  },
+  "more_views": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "azimuth",
+     "elevation",
+     "distance_m"
+    ],
+    "properties": {
+     "azimuth": {
+      "type": "number"
+     },
+     "elevation": {
+      "type": "number"
+     },
+     "distance_m": {
+      "type": "number"
+     }
+    }
+   }
+  }
+ }
+}

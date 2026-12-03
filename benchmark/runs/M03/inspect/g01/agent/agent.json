@@ -1,0 +1,24 @@
+{
+ "model": "gpt-6.1-sol",
+ "effort": "high",
+ "agent_s": 15.5,
+ "codex_exit": 0,
+ "images": [
+  "benchmark\\runs\\M03\\inspect\\g01\\view_1.png",
+  "benchmark\\runs\\M03\\inspect\\g01\\view_2.png",
+  "benchmark\\runs\\M03\\inspect\\g01\\view_3.png",
+  "benchmark\\runs\\M03\\inspect\\g01\\view_4.png"
+ ],
+ "usage": {
+  "input_tokens": 18598,
+  "cached_input_tokens": 0,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 136,
+  "reasoning_output_tokens": 75
+ },
+ "answer": {
+  "verdict": "good",
+  "reason": "The hand wraps around the fridge\u2019s vertical handle, with curled fingers hooked behind it so pulling would move the door. The grip looks natural, with no clear fingers passing through the handle.",
+  "more_views": []
+ }
+}
