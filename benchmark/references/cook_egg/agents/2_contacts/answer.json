@@ -1,0 +1,185 @@
+{
+  "events": [
+    {
+      "a": "right_hand",
+      "b": "Pan_22",
+      "type": "start",
+      "after": [],
+      "why": "Grasp the pan."
+    },
+    {
+      "a": "Pan_22",
+      "b": "StandardCounterHeightWidth",
+      "type": "end",
+      "after": [1],
+      "why": "Lift the pan off the counter."
+    },
+    {
+      "a": "Pan_22",
+      "b": "Burner",
+      "type": "start",
+      "after": [2],
+      "why": "Set the pan on the burner."
+    },
+    {
+      "a": "right_hand",
+      "b": "Pan_22",
+      "type": "end",
+      "after": [3],
+      "why": "Release the supported pan."
+    },
+    {
+      "a": "left_hand",
+      "b": "Fridge_1 door",
+      "type": "start",
+      "after": [],
+      "why": "Grasp the door and open it to reach the egg."
+    },
+    {
+      "a": "right_hand",
+      "b": "Egg_1",
+      "type": "start",
+      "after": [4, 5],
+      "why": "Grasp the egg with the free right hand through the open door."
+    },
+    {
+      "a": "Egg_1",
+      "b": "Fridge_1",
+      "type": "end",
+      "after": [6],
+      "why": "Lift the egg off the shelf and withdraw it."
+    },
+    {
+      "a": "left_hand",
+      "b": "Fridge_1 door",
+      "type": "end",
+      "after": [7],
+      "why": "Close the fridge after retrieving the egg, then release the door."
+    },
+    {
+      "a": "Egg_1",
+      "b": "Pan_22",
+      "type": "start",
+      "after": [7],
+      "why": "Place the egg in the pan."
+    },
+    {
+      "a": "right_hand",
+      "b": "Egg_1",
+      "type": "end",
+      "after": [9],
+      "why": "Release the egg into the pan."
+    },
+    {
+      "a": "right_hand",
+      "b": "StoveKnob_39559252",
+      "type": "start",
+      "after": [10],
+      "why": "Mime turning on the burner."
+    },
+    {
+      "a": "right_hand",
+      "b": "StoveKnob_39559252",
+      "type": "end",
+      "after": [],
+      "why": "Release the knob."
+    },
+    {
+      "a": "right_hand",
+      "b": "Spatula_1",
+      "type": "start",
+      "after": [12],
+      "why": "Grasp the spatula."
+    },
+    {
+      "a": "Spatula_1",
+      "b": "StandardCounterHeightWidth",
+      "type": "end",
+      "after": [13],
+      "why": "Lift the spatula off the counter."
+    },
+    {
+      "a": "Spatula_1",
+      "b": "Pan_22",
+      "type": "start",
+      "after": [14],
+      "why": "Bring the spatula against the pan's cooking surface."
+    },
+    {
+      "a": "Spatula_1",
+      "b": "Egg_1",
+      "type": "start",
+      "after": [14],
+      "why": "Gently nudge the egg to mime cooking."
+    },
+    {
+      "a": "Spatula_1",
+      "b": "Egg_1",
+      "type": "end",
+      "after": [],
+      "why": "Withdraw the spatula from the egg."
+    },
+    {
+      "a": "Spatula_1",
+      "b": "Pan_22",
+      "type": "end",
+      "after": [],
+      "why": "Lift the spatula clear of the pan."
+    },
+    {
+      "a": "Spatula_1",
+      "b": "StandardCounterHeightWidth",
+      "type": "start",
+      "after": [17, 18],
+      "why": "Return the spatula to the counter."
+    },
+    {
+      "a": "right_hand",
+      "b": "Spatula_1",
+      "type": "end",
+      "after": [19],
+      "why": "Release the supported spatula."
+    },
+    {
+      "a": "right_hand",
+      "b": "StoveKnob_39559252",
+      "type": "start",
+      "after": [20],
+      "why": "Mime turning off the burner after cooking."
+    },
+    {
+      "a": "right_hand",
+      "b": "StoveKnob_39559252",
+      "type": "end",
+      "after": [],
+      "why": "Release the knob, leaving both hands free."
+    }
+  ],
+  "end_state": [
+    {
+      "predicate": "on",
+      "a": "Egg_1",
+      "b": "Pan_22",
+      "why": "The egg remains in the pan after the cooking mime."
+    },
+    {
+      "predicate": "on",
+      "a": "Pan_22",
+      "b": "Burner",
+      "why": "The burner supports the pan."
+    },
+    {
+      "predicate": "on",
+      "a": "Spatula_1",
+      "b": "StandardCounterHeightWidth",
+      "why": "The spatula has been put down after use."
+    },
+    {
+      "predicate": "closed",
+      "a": "Fridge_1 door",
+      "b": "",
+      "why": "The fridge is closed after retrieving the egg."
+    }
+  ],
+  "notes": "Opening and closing occur while the left hand holds the fridge door. The egg stays supported by the pan during spatula manipulation; no cracking or cooking state change is assumed."
+}

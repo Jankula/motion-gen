@@ -1,0 +1,49 @@
+{
+ "model": "gpt-6.1-sol",
+ "effort": "high",
+ "agent_s": 37.3,
+ "codex_exit": 0,
+ "images": [
+  "benchmark\\runs\\M03\\inspect\\m13\\before.png",
+  "benchmark\\runs\\M03\\inspect\\m13\\at.png",
+  "benchmark\\runs\\M03\\inspect\\m13\\after.png"
+ ],
+ "usage": {
+  "input_tokens": 21447,
+  "cached_input_tokens": 15616,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 755,
+  "reasoning_output_tokens": 567
+ },
+ "answer": {
+  "answers": {
+   "contact": {
+    "answer": "wrong",
+    "reason": "The hand touches the handle before, but is clearly separated at the marked frame by much more than the allowed tolerance."
+   },
+   "part": {
+    "answer": "ok",
+    "reason": "The hand engages the door\u2019s vertical handle."
+   },
+   "fingers_inside": {
+    "answer": "ok",
+    "reason": "The fingers appear outside the handle, without clear penetration."
+   },
+   "grip": {
+    "answer": "ok",
+    "reason": "Before release, the fingers hook around the handle sufficiently to move the door."
+   },
+   "hand_shape": {
+    "answer": "ok",
+    "reason": "The curled fingers and wrist look plausible for releasing a handle."
+   },
+   "scene": {
+    "answer": "ok",
+    "reason": "No collision with nearby scene geometry is visible."
+   }
+  },
+  "verdict": "incorrect",
+  "reason": "Although the preceding handle grasp looks plausible, the hand is already about 9 cm away at the stated last contact frame.",
+  "more_views": []
+ }
+}

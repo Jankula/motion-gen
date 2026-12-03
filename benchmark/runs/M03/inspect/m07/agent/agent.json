@@ -1,0 +1,49 @@
+{
+ "model": "gpt-6.1-sol",
+ "effort": "high",
+ "agent_s": 44.6,
+ "codex_exit": 0,
+ "images": [
+  "benchmark\\runs\\M03\\inspect\\m07\\before.png",
+  "benchmark\\runs\\M03\\inspect\\m07\\at.png",
+  "benchmark\\runs\\M03\\inspect\\m07\\after.png"
+ ],
+ "usage": {
+  "input_tokens": 21439,
+  "cached_input_tokens": 15616,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 1086,
+  "reasoning_output_tokens": 909
+ },
+ "answer": {
+  "answers": {
+   "contact": {
+    "answer": "ok",
+    "reason": "The palm and curled thumb reach the egg in the at and after views."
+   },
+   "part": {
+    "answer": "ok",
+    "reason": "Contact is on the body of the egg."
+   },
+   "fingers_inside": {
+    "answer": "ok",
+    "reason": "No fingers visibly pass through the egg."
+   },
+   "grip": {
+    "answer": "wrong",
+    "reason": "The egg remains beneath the palm, with fingers curling beside it rather than enclosing it from opposite sides."
+   },
+   "hand_shape": {
+    "answer": "ok",
+    "reason": "The wrist and finger bends look natural."
+   },
+   "scene": {
+    "answer": "unsure",
+    "reason": "The overlapping grey shelf rails obscure whether the lowered fingertips clear the shelf."
+   }
+  },
+  "verdict": "incorrect",
+  "reason": "The hand reaches the egg but does not form a convincing enclosing grip for carrying it.",
+  "more_views": []
+ }
+}

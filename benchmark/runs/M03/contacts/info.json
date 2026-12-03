@@ -7,7 +7,10 @@
   "Fridge_1",
   "Fridge_1 door",
   "Pan_22",
-  "StandardCounterHeightWidth"
+  "StandardCounterHeightWidth",
+  "Burner",
+  "StoveKnob_39559252",
+  "Spatula_1"
  ],
  "cap_m": 0.045,
  "moving_objects": [
@@ -16,11 +19,11 @@
  ],
  "frames_slice": null,
  "seconds": {
-  "load_and_body": 18.2,
+  "load_and_body": 18.3,
   "index": 0.1,
-  "hand_object": 20.0,
-  "object_object": 1.5,
-  "final_state": 0.2
+  "hand_object": 20.2,
+  "object_object": 2.7,
+  "final_state": 0.3
  },
  "closest_mm": {
   "Egg_1 - Fridge_1": 0.0,

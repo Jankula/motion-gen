@@ -16,7 +16,8 @@
    "frame": 41,
    "time_s": 1.367,
    "kind": "hold",
-   "moved_m": 0.3806
+   "moved_m": 0.3806,
+   "crossing_share": 0.963
   },
   {
    "a": "right_hand",
@@ -25,7 +26,8 @@
    "frame": 150,
    "time_s": 5.0,
    "kind": "hold",
-   "moved_m": 0.3806
+   "moved_m": 0.3806,
+   "crossing_share": 0.963
   },
   {
    "a": "right_hand",
@@ -34,7 +36,8 @@
    "frame": 242,
    "time_s": 8.067,
    "kind": "touch",
-   "moved_m": 0.0
+   "moved_m": 0.0,
+   "crossing_share": 0.136
   },
   {
    "a": "right_hand",
@@ -43,7 +46,8 @@
    "frame": 255,
    "time_s": 8.5,
    "kind": "hold",
-   "moved_m": 4.5545
+   "moved_m": 4.5545,
+   "crossing_share": 0.912
   },
   {
    "a": "right_hand",
@@ -52,7 +56,8 @@
    "frame": 264,
    "time_s": 8.8,
    "kind": "touch",
-   "moved_m": 0.0
+   "moved_m": 0.0,
+   "crossing_share": 0.136
   },
   {
    "a": "right_hand",
@@ -61,7 +66,8 @@
    "frame": 272,
    "time_s": 9.067,
    "kind": "touch",
-   "moved_m": 0.0
+   "moved_m": 0.0,
+   "crossing_share": 0.0
   },
   {
    "a": "right_hand",
@@ -70,7 +76,8 @@
    "frame": 293,
    "time_s": 9.767,
    "kind": "touch",
-   "moved_m": 0.0
+   "moved_m": 0.0,
+   "crossing_share": 0.0
   },
   {
    "a": "Egg_1",
@@ -86,7 +93,8 @@
    "frame": 311,
    "time_s": 10.367,
    "kind": "touch",
-   "moved_m": 0.0
+   "moved_m": 0.0,
+   "crossing_share": 0.5
   },
   {
    "a": "Egg_1",
@@ -109,7 +117,8 @@
    "frame": 329,
    "time_s": 10.967,
    "kind": "touch",
-   "moved_m": 0.0
+   "moved_m": 0.0,
+   "crossing_share": 0.5
   },
   {
    "a": "left_hand",
@@ -118,7 +127,8 @@
    "frame": 460,
    "time_s": 15.333,
    "kind": "hold",
-   "moved_m": 0.1298
+   "moved_m": 0.1298,
+   "crossing_share": 0.963
   },
   {
    "a": "left_hand",
@@ -127,7 +137,8 @@
    "frame": 567,
    "time_s": 18.9,
    "kind": "hold",
-   "moved_m": 0.1298
+   "moved_m": 0.1298,
+   "crossing_share": 0.963
   },
   {
    "a": "Egg_1",
@@ -150,7 +161,8 @@
    "frame": 794,
    "time_s": 26.467,
    "kind": "touch",
-   "moved_m": 0.0
+   "moved_m": 0.0,
+   "crossing_share": 0.0
   },
   {
    "a": "right_hand",
@@ -159,7 +171,8 @@
    "frame": 795,
    "time_s": 26.5,
    "kind": "touch",
-   "moved_m": 0.0
+   "moved_m": 0.0,
+   "crossing_share": 0.0
   },
   {
    "a": "right_hand",
@@ -168,7 +181,8 @@
    "frame": 819,
    "time_s": 27.3,
    "kind": "touch",
-   "moved_m": 0.0
+   "moved_m": 0.0,
+   "crossing_share": 0.0
   },
   {
    "a": "right_hand",
@@ -177,7 +191,8 @@
    "frame": 820,
    "time_s": 27.333,
    "kind": "touch",
-   "moved_m": 0.0
+   "moved_m": 0.0,
+   "crossing_share": 0.0
   },
   {
    "a": "right_hand",
@@ -186,7 +201,8 @@
    "frame": 824,
    "time_s": 27.467,
    "kind": "hold",
-   "moved_m": 4.5545
+   "moved_m": 4.5545,
+   "crossing_share": 0.912
   }
  ],
  "motion": "brick_agent/runs/M03-egg-to-pan/motion.npz"

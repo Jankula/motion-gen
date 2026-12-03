@@ -16,7 +16,8 @@
    "frame": 44,
    "time_s": 1.467,
    "kind": "hold",
-   "moved_m": 0.3806
+   "moved_m": 0.3806,
+   "crossing_share": 1.0
   },
   {
    "a": "right_hand",
@@ -25,7 +26,8 @@
    "frame": 149,
    "time_s": 4.967,
    "kind": "hold",
-   "moved_m": 0.3806
+   "moved_m": 0.3806,
+   "crossing_share": 1.0
   },
   {
    "a": "right_hand",
@@ -34,7 +36,8 @@
    "frame": 249,
    "time_s": 8.3,
    "kind": "touch",
-   "moved_m": 0.0
+   "moved_m": 0.0,
+   "crossing_share": 0.5
   },
   {
    "a": "right_hand",
@@ -43,7 +46,8 @@
    "frame": 255,
    "time_s": 8.5,
    "kind": "touch",
-   "moved_m": 0.0
+   "moved_m": 0.0,
+   "crossing_share": 0.5
   },
   {
    "a": "right_hand",
@@ -52,7 +56,8 @@
    "frame": 256,
    "time_s": 8.533,
    "kind": "touch",
-   "moved_m": 0.0
+   "moved_m": 0.0,
+   "crossing_share": 0.714
   },
   {
    "a": "right_hand",
@@ -61,7 +66,8 @@
    "frame": 263,
    "time_s": 8.767,
    "kind": "touch",
-   "moved_m": 0.0
+   "moved_m": 0.0,
+   "crossing_share": 0.714
   },
   {
    "a": "right_hand",
@@ -70,7 +76,8 @@
    "frame": 279,
    "time_s": 9.3,
    "kind": "hold",
-   "moved_m": 4.5545
+   "moved_m": 4.5545,
+   "crossing_share": 0.968
   },
   {
    "a": "Egg_1",
@@ -86,7 +93,8 @@
    "frame": 314,
    "time_s": 10.467,
    "kind": "touch",
-   "moved_m": 0.0
+   "moved_m": 0.0,
+   "crossing_share": 0.818
   },
   {
    "a": "right_hand",
@@ -95,7 +103,8 @@
    "frame": 325,
    "time_s": 10.833,
    "kind": "touch",
-   "moved_m": 0.0
+   "moved_m": 0.0,
+   "crossing_share": 0.818
   },
   {
    "a": "left_hand",
@@ -104,7 +113,8 @@
    "frame": 464,
    "time_s": 15.467,
    "kind": "hold",
-   "moved_m": 0.1298
+   "moved_m": 0.1298,
+   "crossing_share": 1.0
   },
   {
    "a": "left_hand",
@@ -113,7 +123,8 @@
    "frame": 567,
    "time_s": 18.9,
    "kind": "hold",
-   "moved_m": 0.1298
+   "moved_m": 0.1298,
+   "crossing_share": 1.0
   },
   {
    "a": "Egg_1",
@@ -129,7 +140,8 @@
    "frame": 810,
    "time_s": 27.0,
    "kind": "hold",
-   "moved_m": 4.5545
+   "moved_m": 4.5545,
+   "crossing_share": 0.968
   }
  ],
  "motion": "brick_agent/runs/M03-egg-to-pan/motion.npz"

@@ -1,0 +1,31 @@
+{
+  "answers": {
+    "contact": {
+      "answer": "unsure",
+      "reason": "Fingertips approach the shelf bars, but neither view clearly shows contact."
+    },
+    "part": {
+      "answer": "n/a",
+      "reason": "This is an extra contact."
+    },
+    "fingers_inside": {
+      "answer": "ok",
+      "reason": "No fingers visibly pass through the orange bars."
+    },
+    "grip": {
+      "answer": "n/a",
+      "reason": "The hand is not holding the fridge."
+    },
+    "hand_shape": {
+      "answer": "ok",
+      "reason": "The relaxed fingers and wrist look natural for reaching past the shelf."
+    },
+    "scene": {
+      "answer": "ok",
+      "reason": "No clear penetration of the nearby grey object is visible."
+    }
+  },
+  "verdict": "correct",
+  "reason": "The motion looks like a harmless brush or near-brush past the shelf, without visible penetration or displacement.",
+  "more_views": []
+}

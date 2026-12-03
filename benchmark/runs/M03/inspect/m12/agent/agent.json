@@ -1,0 +1,49 @@
+{
+ "model": "gpt-6.1-sol",
+ "effort": "high",
+ "agent_s": 17.7,
+ "codex_exit": 0,
+ "images": [
+  "benchmark\\runs\\M03\\inspect\\m12\\before.png",
+  "benchmark\\runs\\M03\\inspect\\m12\\at.png",
+  "benchmark\\runs\\M03\\inspect\\m12\\after.png"
+ ],
+ "usage": {
+  "input_tokens": 21470,
+  "cached_input_tokens": 0,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 317,
+  "reasoning_output_tokens": 141
+ },
+ "answer": {
+  "answers": {
+   "contact": {
+    "answer": "ok",
+    "reason": "The hand reaches the handle at onset and clearly contacts it afterward."
+   },
+   "part": {
+    "answer": "ok",
+    "reason": "The hand contacts the fridge door\u2019s vertical handle."
+   },
+   "fingers_inside": {
+    "answer": "ok",
+    "reason": "The fingers wrap around the handle without visible penetration."
+   },
+   "grip": {
+    "answer": "ok",
+    "reason": "The fingers hook around the handle, providing a plausible grip to move the door."
+   },
+   "hand_shape": {
+    "answer": "ok",
+    "reason": "The curled fingers and wrist position are plausible for grasping the handle."
+   },
+   "scene": {
+    "answer": "ok",
+    "reason": "No collisions with nearby scene geometry are visible."
+   }
+  },
+  "verdict": "correct",
+  "reason": "The hand approaches and grasps the fridge handle plausibly, with no visible penetration or obstruction.",
+  "more_views": []
+ }
+}

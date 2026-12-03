@@ -1,0 +1,1650 @@
+{
+ "reference": "cook_egg",
+ "frozen": false,
+ "contacts": "benchmark\\runs\\M03\\contacts",
+ "mean_over_tolerances": {
+  "ordered": {
+   "recall": 0.2273,
+   "precision": 0.2678,
+   "f1": 0.2439,
+   "precision_without_bumps": 0.4971
+  },
+  "strict": {
+   "recall": 0.2273,
+   "precision": 0.2678,
+   "f1": 0.2439
+  },
+  "ordered_any_hand": {
+   "recall": 0.2727,
+   "precision": 0.3214,
+   "f1": 0.2927
+  },
+  "unordered": {
+   "recall": 0.3409,
+   "precision": 0.3929,
+   "f1": 0.3624
+  },
+  "end_state": 0.75
+ },
+ "per_tolerance": {
+  "05mm": {
+   "tolerance_m": 0.005,
+   "window_frames": 3,
+   "ordered": {
+    "matched": 5,
+    "expected": 22,
+    "detected": 14,
+    "recall": 0.2273,
+    "precision": 0.3571,
+    "f1": 0.2778,
+    "complete": false,
+    "matches": [
+     {
+      "expected": 6,
+      "event": [
+       "right_hand",
+       "Egg_1",
+       "start"
+      ],
+      "frame": 279,
+      "kind": "hold"
+     },
+     {
+      "expected": 7,
+      "event": [
+       "Egg_1",
+       "Fridge_1",
+       "end"
+      ],
+      "frame": 289,
+      "kind": null
+     },
+     {
+      "expected": 8,
+      "event": [
+       "left_hand",
+       "Fridge_1 door",
+       "end"
+      ],
+      "frame": 567,
+      "kind": "hold"
+     },
+     {
+      "expected": 9,
+      "event": [
+       "Egg_1",
+       "Pan_22",
+       "start"
+      ],
+      "frame": 798,
+      "kind": null
+     },
+     {
+      "expected": 10,
+      "event": [
+       "right_hand",
+       "Egg_1",
+       "end"
+      ],
+      "frame": 810,
+      "kind": "hold"
+     }
+    ],
+    "missed": [
+     {
+      "expected": 1,
+      "event": [
+       "right_hand",
+       "Pan_22",
+       "start"
+      ]
+     },
+     {
+      "expected": 2,
+      "event": [
+       "Pan_22",
+       "StandardCounterHeightWidth",
+       "end"
+      ]
+     },
+     {
+      "expected": 3,
+      "event": [
+       "Pan_22",
+       "Burner",
+       "start"
+      ]
+     },
+     {
+      "expected": 4,
+      "event": [
+       "right_hand",
+       "Pan_22",
+       "end"
+      ]
+     },
+     {
+      "expected": 5,
+      "event": [
+       "left_hand",
+       "Fridge_1 door",
+       "start"
+      ]
+     },
+     {
+      "expected": 11,
+      "event": [
+       "right_hand",
+       "StoveKnob_39559252",
+       "start"
+      ]
+     },
+     {
+      "expected": 12,
+      "event": [
+       "right_hand",
+       "StoveKnob_39559252",
+       "end"
+      ]
+     },
+     {
+      "expected": 13,
+      "event": [
+       "right_hand",
+       "Spatula_1",
+       "start"
+      ]
+     },
+     {
+      "expected": 14,
+      "event": [
+       "Spatula_1",
+       "StandardCounterHeightWidth",
+       "end"
+      ]
+     },
+     {
+      "expected": 15,
+      "event": [
+       "Spatula_1",
+       "Pan_22",
+       "start"
+      ]
+     },
+     {
+      "expected": 16,
+      "event": [
+       "Spatula_1",
+       "Egg_1",
+       "start"
+      ]
+     },
+     {
+      "expected": 17,
+      "event": [
+       "Spatula_1",
+       "Egg_1",
+       "end"
+      ]
+     },
+     {
+      "expected": 18,
+      "event": [
+       "Spatula_1",
+       "Pan_22",
+       "end"
+      ]
+     },
+     {
+      "expected": 19,
+      "event": [
+       "Spatula_1",
+       "StandardCounterHeightWidth",
+       "start"
+      ]
+     },
+     {
+      "expected": 20,
+      "event": [
+       "right_hand",
+       "Spatula_1",
+       "end"
+      ]
+     },
+     {
+      "expected": 21,
+      "event": [
+       "right_hand",
+       "StoveKnob_39559252",
+       "start"
+      ]
+     },
+     {
+      "expected": 22,
+      "event": [
+       "right_hand",
+       "StoveKnob_39559252",
+       "end"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "a": "right_hand",
+      "b": "Fridge_1 door",
+      "type": "start",
+      "frame": 44,
+      "time_s": 1.467,
+      "kind": "hold",
+      "moved_m": 0.3806,
+      "crossing_share": 1.0
+     },
+     {
+      "a": "right_hand",
+      "b": "Fridge_1 door",
+      "type": "end",
+      "frame": 149,
+      "time_s": 4.967,
+      "kind": "hold",
+      "moved_m": 0.3806,
+      "crossing_share": 1.0
+     },
+     {
+      "a": "right_hand",
+      "b": "Fridge_1",
+      "type": "start",
+      "frame": 249,
+      "time_s": 8.3,
+      "kind": "touch",
+      "moved_m": 0.0,
+      "crossing_share": 0.5
+     },
+     {
+      "a": "right_hand",
+      "b": "Fridge_1",
+      "type": "end",
+      "frame": 255,
+      "time_s": 8.5,
+      "kind": "touch",
+      "moved_m": 0.0,
+      "crossing_share": 0.5
+     },
+     {
+      "a": "right_hand",
+      "b": "Egg_1",
+      "type": "start",
+      "frame": 256,
+      "time_s": 8.533,
+      "kind": "touch",
+      "moved_m": 0.0,
+      "crossing_share": 0.714
+     },
+     {
+      "a": "right_hand",
+      "b": "Egg_1",
+      "type": "end",
+      "frame": 263,
+      "time_s": 8.767,
+      "kind": "touch",
+      "moved_m": 0.0,
+      "crossing_share": 0.714
+     },
+     {
+      "a": "right_hand",
+      "b": "Fridge_1",
+      "type": "start",
+      "frame": 314,
+      "time_s": 10.467,
+      "kind": "touch",
+      "moved_m": 0.0,
+      "crossing_share": 0.818
+     },
+     {
+      "a": "right_hand",
+      "b": "Fridge_1",
+      "type": "end",
+      "frame": 325,
+      "time_s": 10.833,
+      "kind": "touch",
+      "moved_m": 0.0,
+      "crossing_share": 0.818
+     },
+     {
+      "a": "left_hand",
+      "b": "Fridge_1 door",
+      "type": "start",
+      "frame": 464,
+      "time_s": 15.467,
+      "kind": "hold",
+      "moved_m": 0.1298,
+      "crossing_share": 1.0
+     }
+    ],
+    "bumps": 6,
+    "precision_without_bumps": 0.625
+   },
+   "strict": {
+    "matched": 5,
+    "expected": 22,
+    "detected": 14,
+    "recall": 0.2273,
+    "precision": 0.3571,
+    "f1": 0.2778,
+    "complete": false
+   },
+   "ordered_any_hand": {
+    "matched": 6,
+    "expected": 22,
+    "detected": 14,
+    "recall": 0.2727,
+    "precision": 0.4286,
+    "f1": 0.3333,
+    "complete": false
+   },
+   "unordered": {
+    "matched": 6,
+    "expected": 22,
+    "detected": 14,
+    "recall": 0.2727,
+    "precision": 0.4286,
+    "f1": 0.3333,
+    "complete": false
+   },
+   "end_state": {
+    "satisfied": 3,
+    "conditions": 4,
+    "share": 0.75,
+    "details": [
+     {
+      "predicate": "on",
+      "a": "Egg_1",
+      "b": "Pan_22",
+      "holds": true,
+      "measured": "0.0 mm apart; highest surface under Egg_1: Pan_22"
+     },
+     {
+      "predicate": "on",
+      "a": "Pan_22",
+      "b": "Burner",
+      "holds": false,
+      "measured": "535.8 mm apart; highest surface under Pan_22: StandardCounterHeightWidth"
+     },
+     {
+      "predicate": "on",
+      "a": "Spatula_1",
+      "b": "StandardCounterHeightWidth",
+      "holds": true,
+      "measured": "0.9 mm apart; highest surface under Spatula_1: StandardCounterHeightWidth"
+     },
+     {
+      "predicate": "closed",
+      "a": "Fridge_1 door",
+      "b": "",
+      "holds": true,
+      "measured": "0.0 degrees open"
+     }
+    ]
+   }
+  },
+  "10mm": {
+   "tolerance_m": 0.01,
+   "window_frames": 3,
+   "ordered": {
+    "matched": 5,
+    "expected": 22,
+    "detected": 21,
+    "recall": 0.2273,
+    "precision": 0.2381,
+    "f1": 0.2326,
+    "complete": false,
+    "matches": [
+     {
+      "expected": 6,
+      "event": [
+       "right_hand",
+       "Egg_1",
+       "start"
+      ],
+      "frame": 269,
+      "kind": "hold"
+     },
+     {
+      "expected": 7,
+      "event": [
+       "Egg_1",
+       "Fridge_1",
+       "end"
+      ],
+      "frame": 321,
+      "kind": null
+     },
+     {
+      "expected": 8,
+      "event": [
+       "left_hand",
+       "Fridge_1 door",
+       "end"
+      ],
+      "frame": 567,
+      "kind": "hold"
+     },
+     {
+      "expected": 9,
+      "event": [
+       "Egg_1",
+       "Pan_22",
+       "start"
+      ],
+      "frame": 796,
+      "kind": null
+     },
+     {
+      "expected": 10,
+      "event": [
+       "right_hand",
+       "Egg_1",
+       "end"
+      ],
+      "frame": 819,
+      "kind": "hold"
+     }
+    ],
+    "missed": [
+     {
+      "expected": 1,
+      "event": [
+       "right_hand",
+       "Pan_22",
+       "start"
+      ]
+     },
+     {
+      "expected": 2,
+      "event": [
+       "Pan_22",
+       "StandardCounterHeightWidth",
+       "end"
+      ]
+     },
+     {
+      "expected": 3,
+      "event": [
+       "Pan_22",
+       "Burner",
+       "start"
+      ]
+     },
+     {
+      "expected": 4,
+      "event": [
+       "right_hand",
+       "Pan_22",
+       "end"
+      ]
+     },
+     {
+      "expected": 5,
+      "event": [
+       "left_hand",
+       "Fridge_1 door",
+       "start"
+      ]
+     },
+     {
+      "expected": 11,
+      "event": [
+       "right_hand",
+       "StoveKnob_39559252",
+       "start"
+      ]
+     },
+     {
+      "expected": 12,
+      "event": [
+       "right_hand",
+       "StoveKnob_39559252",
+       "end"
+      ]
+     },
+     {
+      "expected": 13,
+      "event": [
+       "right_hand",
+       "Spatula_1",
+       "start"
+      ]
+     },
+     {
+      "expected": 14,
+      "event": [
+       "Spatula_1",
+       "StandardCounterHeightWidth",
+       "end"
+      ]
+     },
+     {
+      "expected": 15,
+      "event": [
+       "Spatula_1",
+       "Pan_22",
+       "start"
+      ]
+     },
+     {
+      "expected": 16,
+      "event": [
+       "Spatula_1",
+       "Egg_1",
+       "start"
+      ]
+     },
+     {
+      "expected": 17,
+      "event": [
+       "Spatula_1",
+       "Egg_1",
+       "end"
+      ]
+     },
+     {
+      "expected": 18,
+      "event": [
+       "Spatula_1",
+       "Pan_22",
+       "end"
+      ]
+     },
+     {
+      "expected": 19,
+      "event": [
+       "Spatula_1",
+       "StandardCounterHeightWidth",
+       "start"
+      ]
+     },
+     {
+      "expected": 20,
+      "event": [
+       "right_hand",
+       "Spatula_1",
+       "end"
+      ]
+     },
+     {
+      "expected": 21,
+      "event": [
+       "right_hand",
+       "StoveKnob_39559252",
+       "start"
+      ]
+     },
+     {
+      "expected": 22,
+      "event": [
+       "right_hand",
+       "StoveKnob_39559252",
+       "end"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "a": "right_hand",
+      "b": "Fridge_1 door",
+      "type": "start",
+      "frame": 43,
+      "time_s": 1.433,
+      "kind": "hold",
+      "moved_m": 0.3806,
+      "crossing_share": 0.991
+     },
+     {
+      "a": "right_hand",
+      "b": "Fridge_1 door",
+      "type": "end",
+      "frame": 149,
+      "time_s": 4.967,
+      "kind": "hold",
+      "moved_m": 0.3806,
+      "crossing_share": 0.991
+     },
+     {
+      "a": "right_hand",
+      "b": "Fridge_1",
+      "type": "start",
+      "frame": 244,
+      "time_s": 8.133,
+      "kind": "touch",
+      "moved_m": 0.0,
+      "crossing_share": 0.25
+     },
+     {
+      "a": "right_hand",
+      "b": "Egg_1",
+      "type": "start",
+      "frame": 256,
+      "time_s": 8.533,
+      "kind": "touch",
+      "moved_m": 0.0,
+      "crossing_share": 0.625
+     },
+     {
+      "a": "right_hand",
+      "b": "Fridge_1",
+      "type": "end",
+      "frame": 256,
+      "time_s": 8.533,
+      "kind": "touch",
+      "moved_m": 0.0,
+      "crossing_share": 0.25
+     },
+     {
+      "a": "right_hand",
+      "b": "Egg_1",
+      "type": "end",
+      "frame": 264,
+      "time_s": 8.8,
+      "kind": "touch",
+      "moved_m": 0.0,
+      "crossing_share": 0.625
+     },
+     {
+      "a": "right_hand",
+      "b": "Fridge_1",
+      "type": "start",
+      "frame": 276,
+      "time_s": 9.2,
+      "kind": "touch",
+      "moved_m": 0.0,
+      "crossing_share": 0.0
+     },
+     {
+      "a": "right_hand",
+      "b": "Fridge_1",
+      "type": "end",
+      "frame": 289,
+      "time_s": 9.633,
+      "kind": "touch",
+      "moved_m": 0.0,
+      "crossing_share": 0.0
+     },
+     {
+      "a": "Egg_1",
+      "b": "Fridge_1",
+      "type": "end",
+      "frame": 291,
+      "time_s": 9.7
+     },
+     {
+      "a": "right_hand",
+      "b": "Fridge_1",
+      "type": "start",
+      "frame": 314,
+      "time_s": 10.467,
+      "kind": "touch",
+      "moved_m": 0.0,
+      "crossing_share": 0.75
+     },
+     {
+      "a": "Egg_1",
+      "b": "Fridge_1",
+      "type": "start",
+      "frame": 316,
+      "time_s": 10.533
+     },
+     {
+      "a": "right_hand",
+      "b": "Fridge_1",
+      "type": "end",
+      "frame": 326,
+      "time_s": 10.867,
+      "kind": "touch",
+      "moved_m": 0.0,
+      "crossing_share": 0.75
+     },
+     {
+      "a": "left_hand",
+      "b": "Fridge_1 door",
+      "type": "start",
+      "frame": 463,
+      "time_s": 15.433,
+      "kind": "hold",
+      "moved_m": 0.1298,
+      "crossing_share": 0.99
+     },
+     {
+      "a": "Egg_1",
+      "b": "StandardCounterHeightWidth",
+      "type": "start",
+      "frame": 798,
+      "time_s": 26.6
+     },
+     {
+      "a": "right_hand",
+      "b": "Pan_22",
+      "type": "start",
+      "frame": 802,
+      "time_s": 26.733,
+      "kind": "touch",
+      "moved_m": 0.0,
+      "crossing_share": 0.0
+     },
+     {
+      "a": "right_hand",
+      "b": "Pan_22",
+      "type": "end",
+      "frame": 813,
+      "time_s": 27.1,
+      "kind": "touch",
+      "moved_m": 0.0,
+      "crossing_share": 0.0
+     }
+    ],
+    "bumps": 10,
+    "precision_without_bumps": 0.4545
+   },
+   "strict": {
+    "matched": 5,
+    "expected": 22,
+    "detected": 21,
+    "recall": 0.2273,
+    "precision": 0.2381,
+    "f1": 0.2326,
+    "complete": false
+   },
+   "ordered_any_hand": {
+    "matched": 6,
+    "expected": 22,
+    "detected": 21,
+    "recall": 0.2727,
+    "precision": 0.2857,
+    "f1": 0.2791,
+    "complete": false
+   },
+   "unordered": {
+    "matched": 8,
+    "expected": 22,
+    "detected": 21,
+    "recall": 0.3636,
+    "precision": 0.381,
+    "f1": 0.3721,
+    "complete": false
+   },
+   "end_state": {
+    "satisfied": 3,
+    "conditions": 4,
+    "share": 0.75,
+    "details": [
+     {
+      "predicate": "on",
+      "a": "Egg_1",
+      "b": "Pan_22",
+      "holds": true,
+      "measured": "0.0 mm apart; highest surface under Egg_1: Pan_22"
+     },
+     {
+      "predicate": "on",
+      "a": "Pan_22",
+      "b": "Burner",
+      "holds": false,
+      "measured": "535.8 mm apart; highest surface under Pan_22: StandardCounterHeightWidth"
+     },
+     {
+      "predicate": "on",
+      "a": "Spatula_1",
+      "b": "StandardCounterHeightWidth",
+      "holds": true,
+      "measured": "0.9 mm apart; highest surface under Spatula_1: StandardCounterHeightWidth"
+     },
+     {
+      "predicate": "closed",
+      "a": "Fridge_1 door",
+      "b": "",
+      "holds": true,
+      "measured": "0.0 degrees open"
+     }
+    ]
+   }
+  },
+  "20mm": {
+   "tolerance_m": 0.02,
+   "window_frames": 3,
+   "ordered": {
+    "matched": 5,
+    "expected": 22,
+    "detected": 21,
+    "recall": 0.2273,
+    "precision": 0.2381,
+    "f1": 0.2326,
+    "complete": false,
+    "matches": [
+     {
+      "expected": 6,
+      "event": [
+       "right_hand",
+       "Egg_1",
+       "start"
+      ],
+      "frame": 256,
+      "kind": "hold"
+     },
+     {
+      "expected": 7,
+      "event": [
+       "Egg_1",
+       "Fridge_1",
+       "end"
+      ],
+      "frame": 323,
+      "kind": null
+     },
+     {
+      "expected": 8,
+      "event": [
+       "left_hand",
+       "Fridge_1 door",
+       "end"
+      ],
+      "frame": 567,
+      "kind": "hold"
+     },
+     {
+      "expected": 9,
+      "event": [
+       "Egg_1",
+       "Pan_22",
+       "start"
+      ],
+      "frame": 794,
+      "kind": null
+     },
+     {
+      "expected": 10,
+      "event": [
+       "right_hand",
+       "Egg_1",
+       "end"
+      ],
+      "frame": 822,
+      "kind": "hold"
+     }
+    ],
+    "missed": [
+     {
+      "expected": 1,
+      "event": [
+       "right_hand",
+       "Pan_22",
+       "start"
+      ]
+     },
+     {
+      "expected": 2,
+      "event": [
+       "Pan_22",
+       "StandardCounterHeightWidth",
+       "end"
+      ]
+     },
+     {
+      "expected": 3,
+      "event": [
+       "Pan_22",
+       "Burner",
+       "start"
+      ]
+     },
+     {
+      "expected": 4,
+      "event": [
+       "right_hand",
+       "Pan_22",
+       "end"
+      ]
+     },
+     {
+      "expected": 5,
+      "event": [
+       "left_hand",
+       "Fridge_1 door",
+       "start"
+      ]
+     },
+     {
+      "expected": 11,
+      "event": [
+       "right_hand",
+       "StoveKnob_39559252",
+       "start"
+      ]
+     },
+     {
+      "expected": 12,
+      "event": [
+       "right_hand",
+       "StoveKnob_39559252",
+       "end"
+      ]
+     },
+     {
+      "expected": 13,
+      "event": [
+       "right_hand",
+       "Spatula_1",
+       "start"
+      ]
+     },
+     {
+      "expected": 14,
+      "event": [
+       "Spatula_1",
+       "StandardCounterHeightWidth",
+       "end"
+      ]
+     },
+     {
+      "expected": 15,
+      "event": [
+       "Spatula_1",
+       "Pan_22",
+       "start"
+      ]
+     },
+     {
+      "expected": 16,
+      "event": [
+       "Spatula_1",
+       "Egg_1",
+       "start"
+      ]
+     },
+     {
+      "expected": 17,
+      "event": [
+       "Spatula_1",
+       "Egg_1",
+       "end"
+      ]
+     },
+     {
+      "expected": 18,
+      "event": [
+       "Spatula_1",
+       "Pan_22",
+       "end"
+      ]
+     },
+     {
+      "expected": 19,
+      "event": [
+       "Spatula_1",
+       "StandardCounterHeightWidth",
+       "start"
+      ]
+     },
+     {
+      "expected": 20,
+      "event": [
+       "right_hand",
+       "Spatula_1",
+       "end"
+      ]
+     },
+     {
+      "expected": 21,
+      "event": [
+       "right_hand",
+       "StoveKnob_39559252",
+       "start"
+      ]
+     },
+     {
+      "expected": 22,
+      "event": [
+       "right_hand",
+       "StoveKnob_39559252",
+       "end"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "a": "right_hand",
+      "b": "Fridge_1 door",
+      "type": "start",
+      "frame": 42,
+      "time_s": 1.4,
+      "kind": "hold",
+      "moved_m": 0.3806,
+      "crossing_share": 0.972
+     },
+     {
+      "a": "right_hand",
+      "b": "Fridge_1 door",
+      "type": "end",
+      "frame": 150,
+      "time_s": 5.0,
+      "kind": "hold",
+      "moved_m": 0.3806,
+      "crossing_share": 0.972
+     },
+     {
+      "a": "right_hand",
+      "b": "Fridge_1",
+      "type": "start",
+      "frame": 243,
+      "time_s": 8.1,
+      "kind": "touch",
+      "moved_m": 0.0,
+      "crossing_share": 0.188
+     },
+     {
+      "a": "right_hand",
+      "b": "Fridge_1",
+      "type": "end",
+      "frame": 259,
+      "time_s": 8.633,
+      "kind": "touch",
+      "moved_m": 0.0,
+      "crossing_share": 0.188
+     },
+     {
+      "a": "right_hand",
+      "b": "Fridge_1",
+      "type": "start",
+      "frame": 273,
+      "time_s": 9.1,
+      "kind": "touch",
+      "moved_m": 0.0,
+      "crossing_share": 0.0
+     },
+     {
+      "a": "right_hand",
+      "b": "Fridge_1",
+      "type": "end",
+      "frame": 291,
+      "time_s": 9.7,
+      "kind": "touch",
+      "moved_m": 0.0,
+      "crossing_share": 0.0
+     },
+     {
+      "a": "Egg_1",
+      "b": "Fridge_1",
+      "type": "end",
+      "frame": 292,
+      "time_s": 9.733
+     },
+     {
+      "a": "right_hand",
+      "b": "Fridge_1",
+      "type": "start",
+      "frame": 312,
+      "time_s": 10.4,
+      "kind": "touch",
+      "moved_m": 0.0,
+      "crossing_share": 0.562
+     },
+     {
+      "a": "Egg_1",
+      "b": "Fridge_1",
+      "type": "start",
+      "frame": 315,
+      "time_s": 10.5
+     },
+     {
+      "a": "right_hand",
+      "b": "Fridge_1",
+      "type": "end",
+      "frame": 328,
+      "time_s": 10.933,
+      "kind": "touch",
+      "moved_m": 0.0,
+      "crossing_share": 0.562
+     },
+     {
+      "a": "left_hand",
+      "b": "Fridge_1 door",
+      "type": "start",
+      "frame": 462,
+      "time_s": 15.4,
+      "kind": "hold",
+      "moved_m": 0.1298,
+      "crossing_share": 0.981
+     },
+     {
+      "a": "Egg_1",
+      "b": "StandardCounterHeightWidth",
+      "type": "start",
+      "frame": 795,
+      "time_s": 26.5
+     },
+     {
+      "a": "right_hand",
+      "b": "Pan_22",
+      "type": "start",
+      "frame": 796,
+      "time_s": 26.533,
+      "kind": "touch",
+      "moved_m": 0.0,
+      "crossing_share": 0.0
+     },
+     {
+      "a": "right_hand",
+      "b": "StandardCounterHeightWidth",
+      "type": "start",
+      "frame": 798,
+      "time_s": 26.6,
+      "kind": "touch",
+      "moved_m": 0.0,
+      "crossing_share": 0.0
+     },
+     {
+      "a": "right_hand",
+      "b": "StandardCounterHeightWidth",
+      "type": "end",
+      "frame": 815,
+      "time_s": 27.167,
+      "kind": "touch",
+      "moved_m": 0.0,
+      "crossing_share": 0.0
+     },
+     {
+      "a": "right_hand",
+      "b": "Pan_22",
+      "type": "end",
+      "frame": 816,
+      "time_s": 27.2,
+      "kind": "touch",
+      "moved_m": 0.0,
+      "crossing_share": 0.0
+     }
+    ],
+    "bumps": 10,
+    "precision_without_bumps": 0.4545
+   },
+   "strict": {
+    "matched": 5,
+    "expected": 22,
+    "detected": 21,
+    "recall": 0.2273,
+    "precision": 0.2381,
+    "f1": 0.2326,
+    "complete": false
+   },
+   "ordered_any_hand": {
+    "matched": 6,
+    "expected": 22,
+    "detected": 21,
+    "recall": 0.2727,
+    "precision": 0.2857,
+    "f1": 0.2791,
+    "complete": false
+   },
+   "unordered": {
+    "matched": 8,
+    "expected": 22,
+    "detected": 21,
+    "recall": 0.3636,
+    "precision": 0.381,
+    "f1": 0.3721,
+    "complete": false
+   },
+   "end_state": {
+    "satisfied": 3,
+    "conditions": 4,
+    "share": 0.75,
+    "details": [
+     {
+      "predicate": "on",
+      "a": "Egg_1",
+      "b": "Pan_22",
+      "holds": true,
+      "measured": "0.0 mm apart; highest surface under Egg_1: Pan_22"
+     },
+     {
+      "predicate": "on",
+      "a": "Pan_22",
+      "b": "Burner",
+      "holds": false,
+      "measured": "535.8 mm apart; highest surface under Pan_22: StandardCounterHeightWidth"
+     },
+     {
+      "predicate": "on",
+      "a": "Spatula_1",
+      "b": "StandardCounterHeightWidth",
+      "holds": true,
+      "measured": "0.9 mm apart; highest surface under Spatula_1: StandardCounterHeightWidth"
+     },
+     {
+      "predicate": "closed",
+      "a": "Fridge_1 door",
+      "b": "",
+      "holds": true,
+      "measured": "0.0 degrees open"
+     }
+    ]
+   }
+  },
+  "30mm": {
+   "tolerance_m": 0.03,
+   "window_frames": 3,
+   "ordered": {
+    "matched": 5,
+    "expected": 22,
+    "detected": 21,
+    "recall": 0.2273,
+    "precision": 0.2381,
+    "f1": 0.2326,
+    "complete": false,
+    "matches": [
+     {
+      "expected": 6,
+      "event": [
+       "right_hand",
+       "Egg_1",
+       "start"
+      ],
+      "frame": 255,
+      "kind": "hold"
+     },
+     {
+      "expected": 7,
+      "event": [
+       "Egg_1",
+       "Fridge_1",
+       "end"
+      ],
+      "frame": 325,
+      "kind": null
+     },
+     {
+      "expected": 8,
+      "event": [
+       "left_hand",
+       "Fridge_1 door",
+       "end"
+      ],
+      "frame": 567,
+      "kind": "hold"
+     },
+     {
+      "expected": 9,
+      "event": [
+       "Egg_1",
+       "Pan_22",
+       "start"
+      ],
+      "frame": 792,
+      "kind": null
+     },
+     {
+      "expected": 10,
+      "event": [
+       "right_hand",
+       "Egg_1",
+       "end"
+      ],
+      "frame": 824,
+      "kind": "hold"
+     }
+    ],
+    "missed": [
+     {
+      "expected": 1,
+      "event": [
+       "right_hand",
+       "Pan_22",
+       "start"
+      ]
+     },
+     {
+      "expected": 2,
+      "event": [
+       "Pan_22",
+       "StandardCounterHeightWidth",
+       "end"
+      ]
+     },
+     {
+      "expected": 3,
+      "event": [
+       "Pan_22",
+       "Burner",
+       "start"
+      ]
+     },
+     {
+      "expected": 4,
+      "event": [
+       "right_hand",
+       "Pan_22",
+       "end"
+      ]
+     },
+     {
+      "expected": 5,
+      "event": [
+       "left_hand",
+       "Fridge_1 door",
+       "start"
+      ]
+     },
+     {
+      "expected": 11,
+      "event": [
+       "right_hand",
+       "StoveKnob_39559252",
+       "start"
+      ]
+     },
+     {
+      "expected": 12,
+      "event": [
+       "right_hand",
+       "StoveKnob_39559252",
+       "end"
+      ]
+     },
+     {
+      "expected": 13,
+      "event": [
+       "right_hand",
+       "Spatula_1",
+       "start"
+      ]
+     },
+     {
+      "expected": 14,
+      "event": [
+       "Spatula_1",
+       "StandardCounterHeightWidth",
+       "end"
+      ]
+     },
+     {
+      "expected": 15,
+      "event": [
+       "Spatula_1",
+       "Pan_22",
+       "start"
+      ]
+     },
+     {
+      "expected": 16,
+      "event": [
+       "Spatula_1",
+       "Egg_1",
+       "start"
+      ]
+     },
+     {
+      "expected": 17,
+      "event": [
+       "Spatula_1",
+       "Egg_1",
+       "end"
+      ]
+     },
+     {
+      "expected": 18,
+      "event": [
+       "Spatula_1",
+       "Pan_22",
+       "end"
+      ]
+     },
+     {
+      "expected": 19,
+      "event": [
+       "Spatula_1",
+       "StandardCounterHeightWidth",
+       "start"
+      ]
+     },
+     {
+      "expected": 20,
+      "event": [
+       "right_hand",
+       "Spatula_1",
+       "end"
+      ]
+     },
+     {
+      "expected": 21,
+      "event": [
+       "right_hand",
+       "StoveKnob_39559252",
+       "start"
+      ]
+     },
+     {
+      "expected": 22,
+      "event": [
+       "right_hand",
+       "StoveKnob_39559252",
+       "end"
+      ]
+     }
+    ],
+    "extra": [
+     {
+      "a": "right_hand",
+      "b": "Fridge_1 door",
+      "type": "start",
+      "frame": 41,
+      "time_s": 1.367,
+      "kind": "hold",
+      "moved_m": 0.3806,
+      "crossing_share": 0.963
+     },
+     {
+      "a": "right_hand",
+      "b": "Fridge_1 door",
+      "type": "end",
+      "frame": 150,
+      "time_s": 5.0,
+      "kind": "hold",
+      "moved_m": 0.3806,
+      "crossing_share": 0.963
+     },
+     {
+      "a": "right_hand",
+      "b": "Fridge_1",
+      "type": "start",
+      "frame": 242,
+      "time_s": 8.067,
+      "kind": "touch",
+      "moved_m": 0.0,
+      "crossing_share": 0.136
+     },
+     {
+      "a": "right_hand",
+      "b": "Fridge_1",
+      "type": "end",
+      "frame": 264,
+      "time_s": 8.8,
+      "kind": "touch",
+      "moved_m": 0.0,
+      "crossing_share": 0.136
+     },
+     {
+      "a": "right_hand",
+      "b": "Fridge_1",
+      "type": "start",
+      "frame": 272,
+      "time_s": 9.067,
+      "kind": "touch",
+      "moved_m": 0.0,
+      "crossing_share": 0.0
+     },
+     {
+      "a": "right_hand",
+      "b": "Fridge_1",
+      "type": "end",
+      "frame": 293,
+      "time_s": 9.767,
+      "kind": "touch",
+      "moved_m": 0.0,
+      "crossing_share": 0.0
+     },
+     {
+      "a": "Egg_1",
+      "b": "Fridge_1",
+      "type": "end",
+      "frame": 304,
+      "time_s": 10.133
+     },
+     {
+      "a": "right_hand",
+      "b": "Fridge_1",
+      "type": "start",
+      "frame": 311,
+      "time_s": 10.367,
+      "kind": "touch",
+      "moved_m": 0.0,
+      "crossing_share": 0.5
+     },
+     {
+      "a": "Egg_1",
+      "b": "Fridge_1",
+      "type": "start",
+      "frame": 314,
+      "time_s": 10.467
+     },
+     {
+      "a": "right_hand",
+      "b": "Fridge_1",
+      "type": "end",
+      "frame": 329,
+      "time_s": 10.967,
+      "kind": "touch",
+      "moved_m": 0.0,
+      "crossing_share": 0.5
+     },
+     {
+      "a": "left_hand",
+      "b": "Fridge_1 door",
+      "type": "start",
+      "frame": 460,
+      "time_s": 15.333,
+      "kind": "hold",
+      "moved_m": 0.1298,
+      "crossing_share": 0.963
+     },
+     {
+      "a": "Egg_1",
+      "b": "StandardCounterHeightWidth",
+      "type": "start",
+      "frame": 793,
+      "time_s": 26.433
+     },
+     {
+      "a": "right_hand",
+      "b": "Pan_22",
+      "type": "start",
+      "frame": 794,
+      "time_s": 26.467,
+      "kind": "touch",
+      "moved_m": 0.0,
+      "crossing_share": 0.0
+     },
+     {
+      "a": "right_hand",
+      "b": "StandardCounterHeightWidth",
+      "type": "start",
+      "frame": 795,
+      "time_s": 26.5,
+      "kind": "touch",
+      "moved_m": 0.0,
+      "crossing_share": 0.0
+     },
+     {
+      "a": "right_hand",
+      "b": "StandardCounterHeightWidth",
+      "type": "end",
+      "frame": 819,
+      "time_s": 27.3,
+      "kind": "touch",
+      "moved_m": 0.0,
+      "crossing_share": 0.0
+     },
+     {
+      "a": "right_hand",
+      "b": "Pan_22",
+      "type": "end",
+      "frame": 820,
+      "time_s": 27.333,
+      "kind": "touch",
+      "moved_m": 0.0,
+      "crossing_share": 0.0
+     }
+    ],
+    "bumps": 10,
+    "precision_without_bumps": 0.4545
+   },
+   "strict": {
+    "matched": 5,
+    "expected": 22,
+    "detected": 21,
+    "recall": 0.2273,
+    "precision": 0.2381,
+    "f1": 0.2326,
+    "complete": false
+   },
+   "ordered_any_hand": {
+    "matched": 6,
+    "expected": 22,
+    "detected": 21,
+    "recall": 0.2727,
+    "precision": 0.2857,
+    "f1": 0.2791,
+    "complete": false
+   },
+   "unordered": {
+    "matched": 8,
+    "expected": 22,
+    "detected": 21,
+    "recall": 0.3636,
+    "precision": 0.381,
+    "f1": 0.3721,
+    "complete": false
+   },
+   "end_state": {
+    "satisfied": 3,
+    "conditions": 4,
+    "share": 0.75,
+    "details": [
+     {
+      "predicate": "on",
+      "a": "Egg_1",
+      "b": "Pan_22",
+      "holds": true,
+      "measured": "0.0 mm apart; highest surface under Egg_1: Pan_22"
+     },
+     {
+      "predicate": "on",
+      "a": "Pan_22",
+      "b": "Burner",
+      "holds": false,
+      "measured": "535.8 mm apart; highest surface under Pan_22: StandardCounterHeightWidth"
+     },
+     {
+      "predicate": "on",
+      "a": "Spatula_1",
+      "b": "StandardCounterHeightWidth",
+      "holds": true,
+      "measured": "0.9 mm apart; highest surface under Spatula_1: StandardCounterHeightWidth"
+     },
+     {
+      "predicate": "closed",
+      "a": "Fridge_1 door",
+      "b": "",
+      "holds": true,
+      "measured": "0.0 degrees open"
+     }
+    ]
+   }
+  }
+ }
+}

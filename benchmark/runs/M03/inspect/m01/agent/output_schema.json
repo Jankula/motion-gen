@@ -1,0 +1,201 @@
+{
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "answers",
+  "verdict",
+  "reason",
+  "more_views"
+ ],
+ "properties": {
+  "answers": {
+   "type": "object",
+   "additionalProperties": false,
+   "required": [
+    "contact",
+    "part",
+    "fingers_inside",
+    "grip",
+    "hand_shape",
+    "scene"
+   ],
+   "properties": {
+    "contact": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "answer",
+      "reason"
+     ],
+     "properties": {
+      "answer": {
+       "type": "string",
+       "enum": [
+        "ok",
+        "wrong",
+        "unsure",
+        "n/a"
+       ]
+      },
+      "reason": {
+       "type": "string"
+      }
+     }
+    },
+    "part": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "answer",
+      "reason"
+     ],
+     "properties": {
+      "answer": {
+       "type": "string",
+       "enum": [
+        "ok",
+        "wrong",
+        "unsure",
+        "n/a"
+       ]
+      },
+      "reason": {
+       "type": "string"
+      }
+     }
+    },
+    "fingers_inside": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "answer",
+      "reason"
+     ],
+     "properties": {
+      "answer": {
+       "type": "string",
+       "enum": [
+        "ok",
+        "wrong",
+        "unsure",
+        "n/a"
+       ]
+      },
+      "reason": {
+       "type": "string"
+      }
+     }
+    },
+    "grip": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "answer",
+      "reason"
+     ],
+     "properties": {
+      "answer": {
+       "type": "string",
+       "enum": [
+        "ok",
+        "wrong",
+        "unsure",
+        "n/a"
+       ]
+      },
+      "reason": {
+       "type": "string"
+      }
+     }
+    },
+    "hand_shape": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "answer",
+      "reason"
+     ],
+     "properties": {
+      "answer": {
+       "type": "string",
+       "enum": [
+        "ok",
+        "wrong",
+        "unsure",
+        "n/a"
+       ]
+      },
+      "reason": {
+       "type": "string"
+      }
+     }
+    },
+    "scene": {
+     "type": "object",
+     "additionalProperties": false,
+     "required": [
+      "answer",
+      "reason"
+     ],
+     "properties": {
+      "answer": {
+       "type": "string",
+       "enum": [
+        "ok",
+        "wrong",
+        "unsure",
+        "n/a"
+       ]
+      },
+      "reason": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  },
+  "verdict": {
+   "type": "string",
+   "enum": [
+    "correct",
+    "incorrect",
+    "unsure"
+   ]
+  },
+  "reason": {
+   "type": "string"
+  },
+  "more_views": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+     "time",
+     "azimuth",
+     "elevation",
+     "distance_m"
+    ],
+    "properties": {
+     "time": {
+      "type": "string",
+      "enum": [
+       "before",
+       "at",
+       "after"
+      ]
+     },
+     "azimuth": {
+      "type": "number"
+     },
+     "elevation": {
+      "type": "number"
+     },
+     "distance_m": {
+      "type": "number"
+     }
+    }
+   }
+  }
+ }
+}

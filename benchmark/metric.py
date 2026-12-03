@@ -131,6 +131,9 @@ def score(reference, detected, objects, window=WINDOW):
         ref_keys = [key(e["a"], e["b"], e["type"], merge) for e in reference]
         pairs = match(ref_keys, det, precedence(reference, strict), window, merge)
         res = _prf(len(pairs), len(reference), len(det))
+        if name == "ordered_any_hand":
+            res["matches"] = [{"expected": r + 1, "frame": det[d]["frame"], "a": det[d]["a"], "b": det[d]["b"],
+                               "type": det[d]["type"]} for r, d in pairs]
         if name == "ordered":
             matched_ref = {r for r, _ in pairs}
             matched_det = {d for _, d in pairs}

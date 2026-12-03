@@ -40,7 +40,13 @@ check how the kitchen looks at the end.
    release, every expected hand event that was missed) close-up pictures from six sides, 0.3 s
    before, at and after, go to a Codex agent that answers six yes/no questions (is there contact,
    on a sensible part, fingers outside the object, a real grip, a natural hand shape, clear of the
-   scene) and gives a verdict. It may ask once for up to four more views.
+   scene) and gives a verdict. It may ask once for up to four more views. The agent is told
+   whether the touch is one the reference needs (with the reference's reason; either hand counts)
+   or an extra contact (then "correct" means a harmless brush), the measured distance at that
+   frame, and which pictures show the hand in place (a start is the first frame within the
+   tolerance, so the grip shows in `at` and `after`; for an end, in `before` and `at`). The
+   first version of the prompt lacked this and judged 15 of 16 M03 moments wrong, mostly for a
+   gap that the tolerance allows.
 
 Not covered: changes of state (stove on, egg cracked or cooked). Our scene does not simulate them.
 FloorPlan1 has no egg carton: the egg lies loose on a fridge shelf.
@@ -68,7 +74,7 @@ FloorPlan1 has no egg carton: the egg lies loose on a fridge shelf.
 | `reference.py` | Runs both agents and writes `references/<id>/draft.json`, with a list of problems found (unknown IDs, a touch that ends without having started, an `after` that points forward, an end condition the events contradict, a hand still touching at the end). After a person checks it, `--freeze` copies it to `reference.json`, which is never overwritten. The kitchen facts given to the agents are cached in `scene/FloorPlan1.json`. |
 | `metric.py` | The score (see above). The order-respecting matching is a maximum clique of compatible (expected, detected) pairs, exact with networkx; the lists are short. |
 | `score.py` | Scores one motion's `contacts_<T>mm.json` and `final_state.json` against a frozen reference and writes `score_<id>.json`. |
-| `vlm/moments.py` | The fixed rule for which moments are inspected (same for every method). |
+| `vlm/moments.py` | The fixed rule for which moments are inspected (same for every method), and whether each detected one matched a reference event (also with the other hand) or is extra. |
 | `vlm/render.py` | Close-up pictures with pyvista: only geometry within 18 cm of the contact point (so the fridge walls do not hide the egg), body in skin colour, the object orange, everything else grey and half transparent; six views; the camera follows the object. |
 | `prompts/inspect.md` | The inspector's questions. |
 | `../run_inspect.py` | Picks the moments, renders them, and (without `--render-only`) asks the agent. Writes `moments.json`, the pictures per moment, the agent folders, and `inspect.json` (the share of detected moments judged correct). |

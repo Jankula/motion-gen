@@ -1,0 +1,37 @@
+{
+  "objects": [
+    {
+      "id": "Egg_1",
+      "why": "Retrieved from the fridge and placed in the pan to mime cooking."
+    },
+    {
+      "id": "Fridge_1",
+      "why": "The egg initially touches the fridge and stops touching it when retrieved."
+    },
+    {
+      "id": "Fridge_1 door",
+      "why": "Opened to reach the egg."
+    },
+    {
+      "id": "Pan_22",
+      "why": "Picked up and placed on a burner to hold the egg."
+    },
+    {
+      "id": "StandardCounterHeightWidth",
+      "why": "The pan and spatula initially touch this counter and leave it when picked up."
+    },
+    {
+      "id": "Burner",
+      "why": "Supports the pan during the cooking action."
+    },
+    {
+      "id": "StoveKnob_39559252",
+      "why": "Touched to mime operating the stove."
+    },
+    {
+      "id": "Spatula_1",
+      "why": "Picked up to manipulate the egg in the pan, touching the egg and pan."
+    }
+  ],
+  "notes": "Assumes frying the egg using the front-left burner. No cooking oil or butter is listed. Plate_1 is inaccessible behind a cabinet door that stays shut. Stove operation, egg cracking, and cooking can only be mimed because states do not change."
+}

@@ -1,0 +1,49 @@
+{
+ "model": "gpt-6.1-sol",
+ "effort": "high",
+ "agent_s": 27.1,
+ "codex_exit": 0,
+ "images": [
+  "benchmark\\runs\\M03\\inspect\\m06\\before.png",
+  "benchmark\\runs\\M03\\inspect\\m06\\at.png",
+  "benchmark\\runs\\M03\\inspect\\m06\\after.png"
+ ],
+ "usage": {
+  "input_tokens": 21443,
+  "cached_input_tokens": 0,
+  "cache_write_input_tokens": 0,
+  "output_tokens": 585,
+  "reasoning_output_tokens": 341
+ },
+ "answer": {
+  "answers": {
+   "contact": {
+    "answer": "wrong",
+    "reason": "Before and at release, the hand remains visibly separated from the egg; the measured gap exceeds tolerance."
+   },
+   "part": {
+    "answer": "n/a",
+    "reason": "This is an extra contact."
+   },
+   "fingers_inside": {
+    "answer": "ok",
+    "reason": "No fingers visibly penetrate the egg."
+   },
+   "grip": {
+    "answer": "n/a",
+    "reason": "The egg is not held or carried."
+   },
+   "hand_shape": {
+    "answer": "ok",
+    "reason": "The loosely curved fingers and wrist look natural."
+   },
+   "scene": {
+    "answer": "ok",
+    "reason": "No visible penetration of the grey shelf geometry."
+   }
+  },
+  "verdict": "correct",
+  "reason": "The reported extra contact appears to be a harmless near pass, with no penetration, egg displacement, or implausible collision.",
+  "more_views": []
+ }
+}

@@ -1,0 +1,31 @@
+{
+  "answers": {
+    "contact": {
+      "answer": "ok",
+      "reason": "Before release, the palm visibly contacts the top of the egg."
+    },
+    "part": {
+      "answer": "ok",
+      "reason": "The hand contacts the egg's body."
+    },
+    "fingers_inside": {
+      "answer": "ok",
+      "reason": "No fingers visibly pass through the egg."
+    },
+    "grip": {
+      "answer": "wrong",
+      "reason": "The egg sits beneath the palm without fingers enclosing it from opposite sides."
+    },
+    "hand_shape": {
+      "answer": "ok",
+      "reason": "The fingers open naturally as the hand withdraws."
+    },
+    "scene": {
+      "answer": "ok",
+      "reason": "No clear penetration of the pan or surrounding surfaces is visible."
+    }
+  },
+  "verdict": "incorrect",
+  "reason": "The hand withdraws and leaves the egg in the pan, but the preceding hold lacks a secure opposing grip.",
+  "more_views": []
+}

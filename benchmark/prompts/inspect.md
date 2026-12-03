@@ -23,22 +23,43 @@ that point is drawn. Colours:
 There are pictures from 0.3 s before, at, and 0.3 s after the moment, all from the same place on
 the object.
 
+## Which pictures to use
+
+A touch is found from distances, so the marked frame is the edge of the contact, not its middle:
+- a **start** is the first frame the hand is close enough; the hand is usually still closing.
+  Judge contact and grip on the `at` **and** `after` pictures (the hand once it has arrived).
+- an **end** is the last frame of the contact; the hand is usually already opening.
+  Judge contact and grip on the `before` **and** `at` pictures (the hand while it still held).
+- a small gap at `at` (up to the detector's tolerance, see the moment) is not a fault.
+- for a missed event, the `at` pictures show the hand's closest approach.
+
 ## Questions
 
 Answer each with `ok`, `wrong`, `unsure` or `n/a`, and one short reason saying what you see.
-1. `contact`: does the hand actually touch the orange object at the moment (no visible gap)?
+1. `contact`: does the hand touch the orange object in the pictures named above?
    For a missed event: does it come close to touching it?
 2. `part`: does it touch a sensible part of the object for what it should do (the handle of a
-   door, the body of an egg), not an edge or a random spot?
+   door, the body of an egg)? `n/a` for an extra contact.
 3. `fingers_inside`: are the fingers outside the object? `wrong` if fingers visibly pass through it.
-4. `grip`: if the hand holds or carries the object (see the moment's description), is the object
-   enclosed by fingers and palm from opposite sides, so it would not fall? `n/a` if not holding.
+4. `grip`: if the hand holds or carries the object (see the moment), is the object enclosed by
+   fingers and palm from opposite sides, so it would not fall without help? A palm resting on top
+   with the object stuck to it is `wrong`. A hook or push on a door handle that moves the door is
+   `ok`. `n/a` if not holding.
 5. `hand_shape`: is the hand shape natural for the action (no twisted or overlapping fingers, wrist
    bent within normal range)?
 6. `scene`: do the hand and the object stay clear of the grey things (no hand through a shelf)?
 
-Then the overall `verdict` for this moment: `correct` (a person would accept this as the action
-described), `incorrect`, or `unsure`, with a one-sentence reason.
+## Verdict
+
+- For a touch the task needs: `correct` if a person would accept it as the action described
+  (contact made, sensible part, a real grip when holding, nothing passing through), `incorrect`
+  if any of these clearly fails, `unsure` if you cannot tell.
+- For an extra contact (not needed by the task): `correct` if it is a light, harmless brush that a
+  real person could make (no fingers through the object, the object not knocked), `incorrect` if
+  the hand passes through the object or it is a collision a person would not make.
+- For a missed event: `correct` only if the pictures show the action did happen after all (the
+  detector was wrong); otherwise `incorrect`.
+Give a one-sentence reason.
 
 If the pictures do not let you decide, you may ask for more views in `more_views` (at most 4):
 `time` is `before`, `at` or `after`; `azimuth` in degrees (0 looks from +Z, 90 from +X);

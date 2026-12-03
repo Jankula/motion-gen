@@ -11,7 +11,8 @@
    "frame": 121,
    "time_s": 4.033,
    "kind": "touch",
-   "moved_m": 0.0
+   "moved_m": 0.0,
+   "crossing_share": 0.964
   },
   {
    "a": "right_hand",
@@ -20,7 +21,8 @@
    "frame": 149,
    "time_s": 4.967,
    "kind": "touch",
-   "moved_m": 0.0
+   "moved_m": 0.0,
+   "crossing_share": 0.964
   }
  ],
  "motion": "brick_agent/runs/A01-egg-to-pan/motion/after_task_02.npz"
