@@ -35,8 +35,9 @@ FloorPlan1 has no egg carton: the egg lies loose on a fridge shelf.
 | File | What it does |
 |---|---|
 | `recording.py` | Loads a motion into one common form: the body surface per frame, which body vertices are the left and right hand, every object's resting mesh, and a pose per frame for each object that moves. Loaders exist for agent-pipeline runs (`MotionState`) and for M03. |
-| `geometry.py` | Exact surface-to-surface distance. One side is points spread over a surface at most 2 mm apart; the other side is a mesh index (a KD-tree over small triangles plus an exact point-to-triangle distance). Where two surfaces cross (a finger inside the egg), the distance reads about 0, so penetration counts as touching without any "inside" test. Open iTHOR meshes would not support an inside test anyway. |
-| `hand_object.py` | Per frame, per hand, per object: the hand surface's distance to the object surface (up to 5 cm). The whole hand counts, fingers included; there is no palm-only or surface-normal filter. |
+| `fcl_backend.py` | The distance engine: FCL (`python-fcl`, 1.1 MB, installed in `walking/.venv`) finds the exact closest pair of triangles between two meshes with bounding-volume trees. Touching or intersecting meshes give 0, so a finger pushed into the egg counts as touching without any "inside" test (open iTHOR meshes would not support one anyway). |
+| `geometry.py` | Our own exact search (point-to-triangle distance, refinement down to 2 mm pieces). It is too slow near dense geometry (an egg inside the fridge: about 15 s per frame), so it is now only the independent reference the tests check FCL against. |
+| `hand_object.py` | Per frame, per hand, per object: the hand surface's distance to the object surface (up to the cap, 1.5 x the largest tolerance = 45 mm). The whole hand counts, fingers included; there is no palm-only or surface-normal filter. |
 | `object_object.py` | The same for pairs of objects, but only for pairs that can change: at least one of the two moves (carried, or a door). A door and the appliance it was cut from count as one object. |
 | `events.py` | Turns the distances into start/end events for one tolerance. Contact starts at distance ≤ tolerance and ends above 1.5 × tolerance (hysteresis against jitter). Gaps and touches shorter than 3 frames (0.1 s) are removed. Contacts already present at frame 0 are listed as the initial state; their first event is an end. |
 | `../run_contacts.py` | Runs all of the above on one motion and writes `tracks.npz` (all distances), `contacts_<T>mm.json` per tolerance, and `info.json`. |
@@ -57,8 +58,11 @@ python -m benchmark.reference --id cook_egg --freeze --by "<who checked it>"
 python -m benchmark.score --reference cook_egg --contacts benchmark/runs/M03/contacts
 ```
 
+Speed (laptop, task objects only): A01 (231 frames) 2 s and M03 (866 frames) 23 s, plus about 20 s to load the body model.
+Measure only the task's objects (`--objects`): the score ignores all others anyway.
+
 Tests: `python -m benchmark.tests.test_metric` (the score on made-up lists),
-`python -m benchmark.tests.test_geometry` (distances against trimesh and against known cases)
+`python -m benchmark.tests.test_geometry` (our search against trimesh and brute force; FCL against our search, 300 random placements)
 and `python -m benchmark.tests.test_events` (event logic on made-up distance tracks).
 
 ```

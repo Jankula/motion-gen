@@ -6,9 +6,8 @@ for the whole motion, so they can never produce an event.
 
 Per pair and frame:
 1. Broad phase: the two world boxes, padded by the cap, must overlap.
-2. The smaller object (by surface area) is refined down to 2 mm pieces where it comes near (geometry.Surface)
-   after being moved into the larger object's rest frame; exact distance to the larger
-   object's surface (geometry.MeshIndex). Crossing surfaces (an egg sunk into a pan) read as ~0.
+2. Exact distance between the two surfaces with FCL (fcl_backend.py): 0 when they touch or
+   intersect (an egg sunk into a pan).
 3. If the two objects did not move relative to each other since the last measured frame, the
    last result is reused.
 
@@ -20,8 +19,8 @@ Output: {(object id, object id): (F,) distances in metres, inf beyond the cap}, 
 import numpy as np
 
 from . import paths  # noqa: F401
-from .geometry import MeshIndex, Surface
-from .hand_object import CAP, object_indexes, world_box
+from .fcl_backend import distance
+from .hand_object import CAP, ObjectMeshes
 from .recording import Recording
 
 
@@ -37,15 +36,6 @@ def same_appliance(a, b):
     return a.startswith(b + " ") or b.startswith(a + " ")
 
 
-def _area(v, f):
-    return float(np.linalg.norm(np.cross(v[f[:, 1]] - v[f[:, 0]], v[f[:, 2]] - v[f[:, 0]]), axis=1).sum() / 2)
-
-
-def _surface(rec: Recording, oid, spacing):
-    v, f = rec.scene[oid]
-    return v, Surface(v, f, spacing=spacing)
-
-
 def pairs_to_check(rec: Recording, objects=None):
     moving = moving_objects(rec)
     allowed = set(objects) if objects else set(rec.scene)
@@ -57,42 +47,31 @@ def pairs_to_check(rec: Recording, objects=None):
     return sorted(pairs)
 
 
-def detect(rec: Recording, objects=None, cap=CAP, indexes=None, spacing=0.002, progress=False):
-    from brickenv import quat as Q
+def detect(rec: Recording, objects=None, cap=CAP, meshes=None, progress=False):
     pairs = pairs_to_check(rec, objects)
     need = sorted({o for p in pairs for o in p})
-    indexes = indexes or {}
+    meshes = meshes or ObjectMeshes(rec, need)
     for o in need:
-        if o not in indexes:
-            indexes[o] = MeshIndex(*rec.scene[o])
-    area = {o: _area(*rec.scene[o]) for o in need}
-    surfaces = {}
+        if o not in meshes.mesh:
+            meshes.mesh.update(ObjectMeshes(rec, [o]).mesh)
+            meshes.box.update(ObjectMeshes(rec, [o]).box)
     F = rec.frames
     tracks = {}
     for n, (a, b) in enumerate(pairs):
-        small, big = (a, b) if area[a] <= area[b] else (b, a)
         track = np.full(F, np.inf)
         last_rel, last_d = None, np.inf
         for f in range(F):
-            lo_a, hi_a = world_box(rec, indexes[a], a, f)
-            lo_b, hi_b = world_box(rec, indexes[b], b, f)
+            lo_a, hi_a = meshes.world_box(a, f)
+            lo_b, hi_b = meshes.world_box(b, f)
             if (lo_a - cap > hi_b).any() or (hi_a + cap < lo_b).any():
                 last_rel = None
                 continue
-            qs, ts = rec.pose_at(small, f)
-            qb, tb = rec.pose_at(big, f)
-            rel = np.concatenate([qs, ts, qb, tb])
-            if last_rel is not None and np.abs(rel - last_rel).max() < 1e-7:
+            rel = np.concatenate([*rec.pose_at(a, f), *rec.pose_at(b, f)])
+            if last_rel is None or np.abs(rel - last_rel).max() >= 1e-7:
+                last_d = distance(meshes.at(a, f), meshes.at(b, f))
+                last_rel = rel
+            if last_d <= cap:
                 track[f] = last_d
-                continue
-            if small not in surfaces:                       # built only once a pair comes near
-                surfaces[small] = _surface(rec, small, spacing)
-            sv, surf = surfaces[small]
-            world = Q.rotate(qs[None], sv) + ts
-            local = Q.rotate_inv(qb[None], world - tb)
-            last_d = surf.distance_to(local, indexes[big], cap)
-            last_rel = rel
-            track[f] = last_d
         if np.isfinite(track).any():
             tracks[(a, b)] = track
         if progress:

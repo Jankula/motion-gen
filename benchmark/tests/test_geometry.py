@@ -83,9 +83,41 @@ def test_pruned_search_equals_brute_force():
     print(f"pruned search: 40 random finger placements ({n_near} within 5 cm, {n_touch} touching), same as brute force (max diff {worst:.1e} m)")
 
 
+def test_fcl_matches_reference():
+    """FCL (the engine the detectors use) against our own search (exact on one side, 2 mm samples
+    on the other): FCL is exact on both sides, so it may be up to ~1 mm lower, never higher."""
+    from benchmark.contact import paths  # noqa: F401
+    from brickenv import quat as Q
+    from benchmark.contact.fcl_backend import FclMesh, distance, quat_to_matrix
+    rng = np.random.default_rng(3)
+    q = Q.normalize(rng.normal(size=4))
+    v = rng.normal(size=(5, 3))
+    assert np.allclose(Q.rotate(q[None], v), v @ quat_to_matrix(q).T), "quaternion convention"
+    ring = trimesh.creation.annulus(r_min=0.1, r_max=0.14, height=0.04)
+    finger = trimesh.creation.capsule(height=0.06, radius=0.01)
+    idx = MeshIndex(ring.vertices, ring.faces, max_edge=0.03)
+    surf = Surface(finger.vertices, finger.faces, spacing=0.002)
+    fr = FclMesh(ring.vertices, ring.faces)
+    ff = FclMesh(finger.vertices, finger.faces)
+    n, worst = 0, 0.0
+    for _ in range(300):
+        q = Q.normalize(rng.normal(size=4))
+        t = rng.uniform(-0.17, 0.17, 3) * [1, 0.3, 1]
+        ref = surf.distance_to(Q.rotate(q[None], finger.vertices) + t, idx, 0.05)
+        d = distance(ff.set_pose(q, t).obj, fr.set_pose(Q.IDENTITY, np.zeros(3)).obj)
+        if np.isinf(ref):
+            assert d > 0.05 - 1e-9, d
+            continue
+        n += 1
+        assert d <= ref + 1e-9 and ref - d <= 0.0012, (d, ref)
+        worst = max(worst, ref - d)
+    print(f"FCL vs our search: {n} placements within 5 cm, FCL never higher, at most {worst * 1000:.2f} mm lower")
+
+
 if __name__ == "__main__":
     test_point_triangle_vs_trimesh()
     test_mesh_index_vs_trimesh()
     test_surface_distance()
     test_pruned_search_equals_brute_force()
+    test_fcl_matches_reference()
     print("all geometry tests passed")

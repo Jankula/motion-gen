@@ -1,0 +1,35 @@
+{
+ "motion": "brick_agent/runs/M03-egg-to-pan/motion.npz",
+ "frames": 866,
+ "fps": 30.0,
+ "objects": [
+  "Egg_1",
+  "Fridge_1",
+  "Fridge_1 door",
+  "Pan_22",
+  "StandardCounterHeightWidth"
+ ],
+ "cap_m": 0.045,
+ "moving_objects": [
+  "Egg_1",
+  "Fridge_1 door"
+ ],
+ "frames_slice": null,
+ "seconds": {
+  "load_and_body": 19.4,
+  "index": 0.1,
+  "hand_object": 20.8,
+  "object_object": 1.7
+ },
+ "closest_mm": {
+  "Egg_1 - Fridge_1": 0.0,
+  "Egg_1 - Pan_22": 0.0,
+  "Egg_1 - StandardCounterHeightWidth": 5.59,
+  "left_hand - Fridge_1 door": 0.0,
+  "right_hand - Egg_1": 0.0,
+  "right_hand - Fridge_1": 0.0,
+  "right_hand - Fridge_1 door": 0.0,
+  "right_hand - Pan_22": 6.86,
+  "right_hand - StandardCounterHeightWidth": 12.56
+ }
+}

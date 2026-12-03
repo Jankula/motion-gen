@@ -26,8 +26,6 @@ import subprocess
 import time
 from pathlib import Path
 
-import numpy as np
-
 from .contact import paths  # noqa: F401
 
 HERE = Path(__file__).resolve().parent
@@ -57,30 +55,30 @@ def scene_facts(refresh=False):
     if SCENE_CACHE.exists() and not refresh:
         return json.loads(SCENE_CACHE.read_text())
     from agentenv.world import World
-    from .contact.geometry import MeshIndex, Surface, split_large
+    from .contact.fcl_backend import FclMesh, distance
     from .contact.recording import SKIP_CATEGORIES
     world = World()
     s = world.summary()
     rows = [r for r in s["objects"] if not r["category"].startswith(SKIP_CATEGORIES)]
     objs = {o.id: o for o in world.scene.objects if not o.category.startswith(SKIP_CATEGORIES)}
+    meshes = {}
+
+    def mesh(o):
+        if o not in meshes:
+            meshes[o] = FclMesh(objs[o].vertices, objs[o].faces).obj
+        return meshes[o]
     # Touching at rest: every pickable object against every other object (5 mm or closer).
     touching = []
-    index = {}
     for m in world.movable:
-        tris = split_large(objs[m].vertices, objs[m].faces, 0.02)
-        v = tris.reshape(-1, 3)
-        surf = Surface(v, np.arange(len(v)).reshape(-1, 3))
-        lo, hi = v.min(0) - REST_TOUCH, v.max(0) + REST_TOUCH
+        lo, hi = objs[m].bbox
         for o, ob in objs.items():
             if o == m or (o in world.movable and o < m):
                 continue
             blo, bhi = ob.bbox
-            if (lo > bhi).any() or (hi < blo).any():
+            if (lo - REST_TOUCH > bhi).any() or (hi + REST_TOUCH < blo).any():
                 continue
-            if o not in index:
-                index[o] = MeshIndex(ob.vertices, ob.faces)
-            d = surf.distance_to(v, index[o], REST_TOUCH)
-            if np.isfinite(d):
+            d = distance(mesh(m), mesh(o))
+            if d <= REST_TOUCH:
                 touching.append({"a": m, "b": o, "gap_mm": round(float(d) * 1000, 1)})
     facts = {"scene": s["scene"], "units": s["units"], "objects": rows, "touching_at_rest": touching,
              "movable": world.movable, "opening_doors": list(world.hinges)}

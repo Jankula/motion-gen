@@ -51,16 +51,16 @@ def main():
 
     t0 = time.perf_counter()
     cap = EV.EXIT_FACTOR * max(tolerances)          # beyond the largest exit distance nothing changes
-    indexes = hand_object.object_indexes(rec, objects)
+    meshes = hand_object.ObjectMeshes(rec, objects)
     t_index = time.perf_counter() - t0
 
     t0 = time.perf_counter()
-    tracks = hand_object.detect(rec, objects, cap=cap, indexes=indexes, progress=True)
+    tracks = hand_object.detect(rec, objects, cap=cap, meshes=meshes, progress=True)
     t_hand = time.perf_counter() - t0
     print(f"hand-object: {len(tracks)} pairs came within {cap * 1000:.0f} mm ({t_hand:.0f} s)")
 
     t0 = time.perf_counter()
-    oo = object_object.detect(rec, objects, cap=cap, indexes=indexes, progress=True)
+    oo = object_object.detect(rec, objects, cap=cap, meshes=meshes, progress=True)
     t_obj = time.perf_counter() - t0
     print(f"object-object: {len(oo)} pairs came within {cap * 1000:.0f} mm ({t_obj:.0f} s)")
     tracks.update(oo)

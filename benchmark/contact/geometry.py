@@ -128,32 +128,64 @@ class MeshIndex:
         The k nearest triangle centres are tested exactly. The answer is proven when every other
         triangle is farther: the k-th centre's distance minus the largest triangle radius is at
         least the best found (or fewer than k centres lie within reach, so all were tested).
-        The few points not proven this way get a full search of every triangle within reach."""
+        Points not proven with 16 neighbours are tried with 128, then 1024 (all vectorised); a
+        full search of every triangle within reach is the last resort."""
         points = np.asarray(points, np.float64)
         out = np.full(len(points), np.inf)
         if not len(points) or not len(self.tris):
             return out
         near = ((points >= self.lo - cap) & (points <= self.hi + cap)).all(1)
-        idx = np.flatnonzero(near)
-        if not len(idx):
-            return out
-        reach = cap + self.r_max
-        dk, tk = self.tree.query(points[idx], k=self.k, distance_upper_bound=reach)
-        dk, tk = dk.reshape(len(idx), -1), tk.reshape(len(idx), -1)
-        ok = np.isfinite(dk)
-        best = np.full(len(idx), np.inf)
-        if ok.any():
-            r, c = np.nonzero(ok)
-            T = self.tris[tk[r, c]]
-            d = point_triangle_distance(points[idx[r]], T[:, 0], T[:, 1], T[:, 2])
-            np.minimum.at(best, r, d)
-        proven = ~np.isfinite(dk[:, -1]) | (dk[:, -1] - self.r_max >= np.minimum(best, cap))
-        out[idx] = best
-        rest = idx[~proven]
-        if len(rest):
-            out[rest] = self._ball(points[rest], np.minimum(best[~proven], cap))
+        todo = np.flatnonzero(near)
+        best = np.full(len(points), np.inf)
+        for k in (self.k, 128, 1024):
+            if not len(todo):
+                break
+            k = min(k, len(self.tris))
+            proven, d = self._knn(points[todo], k, np.minimum(best[todo], cap))
+            best[todo] = np.minimum(best[todo], d)
+            todo = todo[~proven]
+            if k == len(self.tris):              # every triangle was tested
+                todo = todo[:0]
+        if len(todo):
+            best[todo] = np.minimum(best[todo], self._ball(points[todo], np.minimum(best[todo], cap)))
+        out[near] = best[near]
         out[out > cap] = np.inf
         return out
+
+    def _knn(self, points, k, limit):
+        """Exact distance to the k nearest triangles (by centre), and whether that is proven to be
+        the distance to the whole surface (up to `limit`)."""
+        limit = np.broadcast_to(np.asarray(limit, np.float64), (len(points),))
+        dk, tk = self.tree.query(points, k=k, distance_upper_bound=float(limit.max(initial=0.0)) + self.r_max)
+        dk, tk = dk.reshape(len(points), -1), tk.reshape(len(points), -1)
+        best = np.full(len(points), np.inf)
+        r, c = np.nonzero(np.isfinite(dk))
+        for s in range(0, len(r), 400_000):                          # bound memory
+            r_, c_ = r[s:s + 400_000], c[s:s + 400_000]
+            T = self.tris[tk[r_, c_]]
+            np.minimum.at(best, r_, point_triangle_distance(points[r_], T[:, 0], T[:, 1], T[:, 2]))
+        proven = ~np.isfinite(dk[:, -1]) | (dk[:, -1] - self.r_max >= np.minimum(best, limit))
+        return proven, best
+
+    def min_distance(self, points, limit):
+        """Smallest exact distance from any of the points (inf if more than limit). Points are
+        taken nearest first, in chunks, and each chunk only needs to beat the best so far."""
+        points = np.asarray(points, np.float64)
+        if not len(points):
+            return np.inf
+        lb, ub = self.bounds(points, limit)
+        best = min(float(ub.min()), limit)
+        order = np.argsort(lb)
+        for s in range(0, len(order), 1024):
+            c = order[s:s + 1024]
+            c = c[lb[c] < best]
+            if not len(c):
+                break
+            d = self.distance(points[c], best)
+            if len(d):
+                best = min(best, float(d.min()))
+        exact = best if best < limit or np.isfinite(ub).any() and float(ub.min()) <= limit else np.inf
+        return exact
 
     def bounds(self, points, reach):
         """Cheap lower and upper bounds (N,) of each point's distance, from the k nearest triangle
@@ -247,12 +279,7 @@ class Surface:
                 break
             bary, owner = _bisect(bary[split], owner[split], el[split].argmax(1))
         pts = np.concatenate(final) if final else np.zeros((0, 3))
-        limit = min(best, cap)
-        if len(pts):
-            lb, _ = index.bounds(pts, limit)
-            pts = pts[lb <= limit]
-        exact = index.distance(pts, limit) if len(pts) else np.zeros(0)
-        out = float(exact.min()) if len(exact) else np.inf
+        out = index.min_distance(pts, min(best, cap))
         return out if out <= cap else np.inf
 
     def points(self, vertices):
