@@ -86,8 +86,7 @@ def test_pruned_search_equals_brute_force():
 def test_fcl_matches_reference():
     """FCL (the engine the detectors use) against our own search (exact on one side, 2 mm samples
     on the other): FCL is exact on both sides, so it may be up to ~1 mm lower, never higher."""
-    from benchmark.contact import paths  # noqa: F401
-    from brickenv import quat as Q
+    from benchmark.kitchen import quat as Q
     from benchmark.contact.fcl_backend import FclMesh, distance, quat_to_matrix
     rng = np.random.default_rng(3)
     q = Q.normalize(rng.normal(size=4))

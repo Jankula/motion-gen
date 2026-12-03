@@ -18,7 +18,6 @@ Output: {(object id, object id): (F,) distances in metres, inf beyond the cap}, 
 
 import numpy as np
 
-from . import paths  # noqa: F401
 from .fcl_backend import distance
 from .hand_object import CAP, ObjectMeshes
 from .recording import Recording

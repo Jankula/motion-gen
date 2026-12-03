@@ -12,7 +12,7 @@ Recording:
 The detectors use only this: geometry, never a method's own "the hand holds the egg" flags.
 
 Loaders for our own outputs:
-  from_motion_state(path)  agent pipeline runs (brick_agent/runs/<ID>/motion/after_task_NN.npz)
+  from_motion_state(path)  agent pipeline runs (brick_agent/runs/<ID>/motion/after_task_NN.npz; reader in kitchen/world.py)
   from_m03(path)           brick_agent/runs/M03-egg-to-pan/motion.npz
 """
 
@@ -21,7 +21,7 @@ from pathlib import Path
 
 import numpy as np
 
-from . import paths  # noqa: F401  (puts brick_agent on sys.path)
+from ..kitchen import quat as Q
 
 HAND_JOINT_PREFIX = {"left_hand": "LeftHand", "right_hand": "RightHand"}
 SKIP_CATEGORIES = ("CeilingLight", "LightFixture", "Window", "LightSwitch")   # out of reach, never touched
@@ -36,6 +36,7 @@ class Recording:
     scene: dict
     poses: dict
     categories: dict
+    doors: dict              # door id -> (F,) opening angle in degrees (0 = closed)
 
     @property
     def frames(self):
@@ -45,7 +46,6 @@ class Recording:
         v, _ = self.scene[oid]
         if oid not in self.poses:
             return v
-        from brickenv import quat as Q
         q, t = self.poses[oid]
         return Q.rotate(q[f][None], v) + t[f]
 
@@ -58,9 +58,9 @@ class Recording:
 
 
 def _scene_and_body():
-    from agentenv.world import World
-    from brickenv.soma_body import SomaBody
-    world = World()
+    from ..kitchen.soma_body import SomaBody
+    from ..kitchen.world import Kitchen
+    world = Kitchen()
     scene = {o.id: (o.vertices.copy(), o.faces.copy()) for o in world.scene.objects if not o.category.startswith(SKIP_CATEGORIES)}
     cats = {o.id: o.category for o in world.scene.objects}
     body = SomaBody(sole_lift=True)                       # as the pipeline and its renderer use it
@@ -84,12 +84,13 @@ def _door_poses(world, door_deg):
 
 
 def from_motion_state(path) -> Recording:
-    from agentenv.world import FPS, MotionState
-    st = MotionState.load(Path(path))
+    from ..kitchen.world import FPS, load_motion_state
+    st = load_motion_state(Path(path))
     world, scene, cats, body = _scene_and_body()
     poses = _door_poses(world, st.doors)
     poses.update({k: (np.asarray(q), np.asarray(t)) for k, (q, t) in st.objects.items()})
-    return Recording(FPS, body.vertices(st.pos, st.quat), body.faces, hand_vertex_ids(body), scene, poses, cats)
+    doors = {k: np.asarray(v, float) for k, v in st.doors.items()}
+    return Recording(FPS, body.vertices(st.pos, st.quat), body.faces, hand_vertex_ids(body), scene, poses, cats, doors)
 
 
 def from_m03(path) -> Recording:
@@ -97,7 +98,8 @@ def from_m03(path) -> Recording:
     world, scene, cats, body = _scene_and_body()
     poses = _door_poses(world, {"Fridge_1 door": d["door_deg"]})
     poses["Egg_1"] = (d["egg_q"], d["egg_t"])
-    return Recording(float(d["fps"]), body.vertices(d["pos"], d["quat"]), body.faces, hand_vertex_ids(body), scene, poses, cats)
+    doors = {"Fridge_1 door": np.asarray(d["door_deg"], float)}
+    return Recording(float(d["fps"]), body.vertices(d["pos"], d["quat"]), body.faces, hand_vertex_ids(body), scene, poses, cats, doors)
 
 
 def load(path) -> Recording:

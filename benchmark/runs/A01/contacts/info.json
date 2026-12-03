@@ -15,10 +15,11 @@
  ],
  "frames_slice": null,
  "seconds": {
-  "load_and_body": 17.7,
+  "load_and_body": 17.9,
   "index": 0.1,
   "hand_object": 1.4,
-  "object_object": 0.2
+  "object_object": 0.2,
+  "final_state": 0.2
  },
  "closest_mm": {
   "right_hand - Fridge_1 door": 0.0

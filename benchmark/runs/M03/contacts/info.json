@@ -16,10 +16,11 @@
  ],
  "frames_slice": null,
  "seconds": {
-  "load_and_body": 19.4,
+  "load_and_body": 18.2,
   "index": 0.1,
-  "hand_object": 20.8,
-  "object_object": 1.7
+  "hand_object": 20.0,
+  "object_object": 1.5,
+  "final_state": 0.2
  },
  "closest_mm": {
   "Egg_1 - Fridge_1": 0.0,

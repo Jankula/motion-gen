@@ -13,7 +13,7 @@ Output: {("left_hand", object id): (F,) distances in metres, inf beyond the cap}
 
 import numpy as np
 
-from . import paths  # noqa: F401
+from ..kitchen import quat as Q
 from .fcl_backend import FclMesh, distance, hand_mesh
 from .recording import Recording
 
@@ -37,7 +37,6 @@ class ObjectMeshes:
         return self.mesh[oid].set_pose(*self.rec.pose_at(oid, f)).obj
 
     def world_box(self, oid, f):
-        from brickenv import quat as Q
         lo, hi = self.box[oid]
         if oid not in self.rec.poses:
             return lo, hi

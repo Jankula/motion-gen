@@ -27,7 +27,7 @@ def _bvh(vertices, faces):
 
 
 def quat_to_matrix(q):
-    """Rotation matrix of a quaternion (x, y, z, w), the convention of brickenv.quat."""
+    """Rotation matrix of a quaternion (x, y, z, w), the convention of kitchen/quat.py."""
     x, y, z, w = np.asarray(q, np.float64) / np.linalg.norm(q)
     return np.array([[1 - 2 * (y * y + z * z), 2 * (x * y - z * w), 2 * (x * z + y * w)],
                      [2 * (x * y + z * w), 1 - 2 * (x * x + z * z), 2 * (y * z - x * w)],
@@ -55,3 +55,23 @@ def distance(a, b):
     """Exact surface distance between two CollisionObjects (0 when they touch or intersect)."""
     d = fcl.distance(a, b, _REQ, fcl.DistanceResult())
     return max(float(d), 0.0)
+
+
+_REQ_POINTS = fcl.DistanceRequest(enable_nearest_points=True)
+_REQ_CONTACT = fcl.CollisionRequest(enable_contact=True, num_max_contacts=200)
+
+
+def contact_point(a, b):
+    """(distance, world point) where two meshes are closest: the midpoint of the two nearest points,
+    or, when they intersect, the mean of the triangle intersection points."""
+    res = fcl.DistanceResult()
+    d = fcl.distance(a, b, _REQ_POINTS, res)
+    if d > 0:
+        p, q = res.nearest_points
+        return float(d), (np.asarray(p) + np.asarray(q)) / 2
+    cr = fcl.CollisionResult()
+    fcl.collide(a, b, _REQ_CONTACT, cr)
+    if cr.contacts:
+        return 0.0, np.mean([c.pos for c in cr.contacts], axis=0)
+    p, q = res.nearest_points
+    return 0.0, (np.asarray(p) + np.asarray(q)) / 2

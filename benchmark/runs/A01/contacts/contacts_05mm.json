@@ -9,14 +9,18 @@
    "b": "Fridge_1 door",
    "type": "start",
    "frame": 121,
-   "time_s": 4.033
+   "time_s": 4.033,
+   "kind": "touch",
+   "moved_m": 0.0
   },
   {
    "a": "right_hand",
    "b": "Fridge_1 door",
    "type": "end",
    "frame": 149,
-   "time_s": 4.967
+   "time_s": 4.967,
+   "kind": "touch",
+   "moved_m": 0.0
   }
  ],
  "motion": "brick_agent/runs/A01-egg-to-pan/motion/after_task_02.npz"

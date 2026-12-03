@@ -61,7 +61,7 @@ their sites (table above) with your own logins.
 cd motion-gen/walking && python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt                 # numpy scipy torch smplx pyvista imageio pillow ...
 pip install onnxruntime-gpu py-soma-x huggingface_hub
-pip install trimesh rtree python-fcl              # benchmark/ (contact detection)
+pip install trimesh rtree python-fcl networkx pyvista   # benchmark/ (contacts, score, inspection pictures)
 ```
 
 Install the CUDA build of torch that matches the node (see pytorch.org). pyvista renders off-screen;

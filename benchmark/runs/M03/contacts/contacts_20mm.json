@@ -14,49 +14,63 @@
    "b": "Fridge_1 door",
    "type": "start",
    "frame": 42,
-   "time_s": 1.4
+   "time_s": 1.4,
+   "kind": "hold",
+   "moved_m": 0.3806
   },
   {
    "a": "right_hand",
    "b": "Fridge_1 door",
    "type": "end",
    "frame": 150,
-   "time_s": 5.0
+   "time_s": 5.0,
+   "kind": "hold",
+   "moved_m": 0.3806
   },
   {
    "a": "right_hand",
    "b": "Fridge_1",
    "type": "start",
    "frame": 243,
-   "time_s": 8.1
+   "time_s": 8.1,
+   "kind": "touch",
+   "moved_m": 0.0
   },
   {
    "a": "right_hand",
    "b": "Egg_1",
    "type": "start",
    "frame": 256,
-   "time_s": 8.533
+   "time_s": 8.533,
+   "kind": "hold",
+   "moved_m": 4.5545
   },
   {
    "a": "right_hand",
    "b": "Fridge_1",
    "type": "end",
    "frame": 259,
-   "time_s": 8.633
+   "time_s": 8.633,
+   "kind": "touch",
+   "moved_m": 0.0
   },
   {
    "a": "right_hand",
    "b": "Fridge_1",
    "type": "start",
    "frame": 273,
-   "time_s": 9.1
+   "time_s": 9.1,
+   "kind": "touch",
+   "moved_m": 0.0
   },
   {
    "a": "right_hand",
    "b": "Fridge_1",
    "type": "end",
    "frame": 291,
-   "time_s": 9.7
+   "time_s": 9.7,
+   "kind": "touch",
+   "moved_m": 0.0
   },
   {
    "a": "Egg_1",
@@ -70,7 +84,9 @@
    "b": "Fridge_1",
    "type": "start",
    "frame": 312,
-   "time_s": 10.4
+   "time_s": 10.4,
+   "kind": "touch",
+   "moved_m": 0.0
   },
   {
    "a": "Egg_1",
@@ -91,21 +107,27 @@
    "b": "Fridge_1",
    "type": "end",
    "frame": 328,
-   "time_s": 10.933
+   "time_s": 10.933,
+   "kind": "touch",
+   "moved_m": 0.0
   },
   {
    "a": "left_hand",
    "b": "Fridge_1 door",
    "type": "start",
    "frame": 462,
-   "time_s": 15.4
+   "time_s": 15.4,
+   "kind": "hold",
+   "moved_m": 0.1298
   },
   {
    "a": "left_hand",
    "b": "Fridge_1 door",
    "type": "end",
    "frame": 567,
-   "time_s": 18.9
+   "time_s": 18.9,
+   "kind": "hold",
+   "moved_m": 0.1298
   },
   {
    "a": "Egg_1",
@@ -126,35 +148,45 @@
    "b": "Pan_22",
    "type": "start",
    "frame": 796,
-   "time_s": 26.533
+   "time_s": 26.533,
+   "kind": "touch",
+   "moved_m": 0.0
   },
   {
    "a": "right_hand",
    "b": "StandardCounterHeightWidth",
    "type": "start",
    "frame": 798,
-   "time_s": 26.6
+   "time_s": 26.6,
+   "kind": "touch",
+   "moved_m": 0.0
   },
   {
    "a": "right_hand",
    "b": "StandardCounterHeightWidth",
    "type": "end",
    "frame": 815,
-   "time_s": 27.167
+   "time_s": 27.167,
+   "kind": "touch",
+   "moved_m": 0.0
   },
   {
    "a": "right_hand",
    "b": "Pan_22",
    "type": "end",
    "frame": 816,
-   "time_s": 27.2
+   "time_s": 27.2,
+   "kind": "touch",
+   "moved_m": 0.0
   },
   {
    "a": "right_hand",
    "b": "Egg_1",
    "type": "end",
    "frame": 822,
-   "time_s": 27.4
+   "time_s": 27.4,
+   "kind": "hold",
+   "moved_m": 4.5545
   }
  ],
  "motion": "brick_agent/runs/M03-egg-to-pan/motion.npz"

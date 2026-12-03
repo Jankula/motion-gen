@@ -1,0 +1,37 @@
+{
+ "frame": 230,
+ "distances_m": {
+  "Egg_1|left_hand": 0.88022,
+  "Fridge_1|left_hand": 0.63388,
+  "Fridge_1 door|left_hand": 0.13991,
+  "Pan_22|left_hand": 4.04362,
+  "StandardCounterHeightWidth|left_hand": 1.01932,
+  "Egg_1|right_hand": 1.02096,
+  "Fridge_1|right_hand": 0.70511,
+  "Fridge_1 door|right_hand": 0.61242,
+  "Pan_22|right_hand": 4.49778,
+  "StandardCounterHeightWidth|right_hand": 1.44535,
+  "Egg_1|Fridge_1": 0.0,
+  "Egg_1|Fridge_1 door": 0.58494,
+  "Egg_1|Pan_22": 4.42883,
+  "Egg_1|StandardCounterHeightWidth": 0.78575,
+  "Fridge_1|Pan_22": 3.77696,
+  "Fridge_1|StandardCounterHeightWidth": 0.15709,
+  "Fridge_1 door|Pan_22": 3.70596,
+  "Fridge_1 door|StandardCounterHeightWidth": 0.09549,
+  "Pan_22|StandardCounterHeightWidth": 9e-05
+ },
+ "doors_deg": {
+  "Fridge_1 door": 50.0
+ },
+ "support": {
+  "Egg_1": {
+   "id": "Fridge_1",
+   "gap_m": -0.0008
+  },
+  "Pan_22": {
+   "id": "StandardCounterHeightWidth",
+   "gap_m": 0.0001
+  }
+ }
+}
