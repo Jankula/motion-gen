@@ -1,3 +1,7 @@
+runs/
+*.egg-info/
+.pytest_cache/
+
 # SMPL-X is licence-restricted: never commit the model files or the download
 models_smplx_v1_1/
 models_smplx_v1_1.zip
